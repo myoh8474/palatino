@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>심사와 선정 | 팔라티노 멤버스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F4EC; --bg-deep:#161C2B; --bg-alt:#2B3D33;
+    --text:#1A2233; --text-muted:#5B6472;
+    --on-dark:#EFE9DA; --on-dark-muted:#B2AA97;
+    --line:#DAD3C1; --line-dark:#3A4150;
+    --brass:#9C7A3C; --brass-light:#CDA765;
+    --serif:'Gowun Batang','Noto Serif KR',serif;
+    --sans:'IBM Plex Sans KR','Noto Sans KR',sans-serif;
+    --max:1180px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#14171C; --bg-deep:#0A0C10; --bg-alt:#1A241F;
+      --text:#EAE4D6; --text-muted:#A79E8C;
+      --on-dark:#EAE4D6; --on-dark-muted:#93917f;
+      --line:#2A2D31; --line-dark:#2A2D31;
+      --brass:#C9A768; --brass-light:#DFC28B;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#14171C; --bg-deep:#0A0C10; --bg-alt:#1A241F;
+    --text:#EAE4D6; --text-muted:#A79E8C;
+    --on-dark:#EAE4D6; --on-dark-muted:#93917f;
+    --line:#2A2D31; --line-dark:#2A2D31;
+    --brass:#C9A768; --brass-light:#DFC28B;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+  h1,h2,h3{ font-family:var(--serif); font-weight:700; margin:0; letter-spacing:-0.01em; }
+  p{ margin:0; }
+  .site-header{ position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:14px 32px; background:var(--bg); border-bottom:1px solid var(--line); }
+  .brand{ font-family:var(--serif); font-weight:700; font-size:19px; color:var(--text); display:flex; align-items:center; gap:9px; }
+  .brand .mark{ width:20px; height:20px; }
+  .brand .mark circle{ stroke:var(--brass); }
+  nav.main-nav{ display:flex; align-items:center; gap:34px; }
+  nav.main-nav a.nav-link{ font-size:14.5px; color:var(--text-muted); transition:color .2s; }
+  nav.main-nav a.nav-link.active{ color:var(--brass); }
+  nav.main-nav a.nav-link:hover{ color:var(--brass); }
+  .nav-cta{ font-size:13.5px; padding:9px 18px; border:1px solid var(--brass); color:var(--text); white-space:nowrap; }
+  .nav-cta:hover{ background:var(--brass); color:var(--bg); }
+  .menu-toggle{ display:none; }
+  @media (max-width:900px){
+    nav.main-nav{ display:none; }
+    .menu-toggle{ display:block; background:none; border:1px solid var(--brass); color:var(--text); font-size:13px; padding:7px 14px; cursor:pointer; font-family:var(--sans); }
+    .mobile-nav{ position:fixed; inset:0; background:var(--bg-deep); z-index:99; display:none; flex-direction:column; align-items:flex-start; justify-content:center; padding:40px; gap:26px; }
+    .mobile-nav.open{ display:flex; }
+    .mobile-nav a{ font-family:var(--serif); font-size:26px; color:var(--on-dark); }
+    .mobile-nav .close-btn{ position:absolute; top:24px; right:28px; background:none; border:none; color:var(--on-dark); font-size:28px; cursor:pointer; }
+  }
+  .page-hero{ background:var(--bg-deep); color:var(--on-dark); padding:168px 0 90px; }
+  .eyebrow{ font-size:13px; color:var(--brass); margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .page-hero .eyebrow{ color:var(--brass-light); }
+  .eyebrow .rule{ width:28px; height:1px; background:currentColor; }
+  .page-hero h1{ font-size:clamp(28px,4vw,44px); line-height:1.4; max-width:760px; }
+  .page-hero p.lead{ margin-top:22px; font-size:15.5px; line-height:1.85; color:var(--on-dark-muted); max-width:600px; }
+  .placeholder-tag{ display:inline-block; font-size:11.5px; color:var(--brass); border:1px solid var(--brass); padding:3px 10px; margin-bottom:14px; }
+  section.dark .placeholder-tag{ color:var(--brass-light); border-color:var(--brass-light); }
+  section{ padding:100px 0; }
+  @media (max-width:640px){ section{ padding:70px 0; } }
+  .section-head{ max-width:660px; margin-bottom:50px; }
+  .section-title{ font-size:clamp(22px,3vw,32px); line-height:1.45; }
+  .section-lead{ margin-top:16px; font-size:15px; line-height:1.85; color:var(--text-muted); }
+  section.dark{ background:var(--bg-deep); color:var(--on-dark); }
+  section.dark .section-lead{ color:var(--on-dark-muted); }
+
+  /* 배점표 */
+  .score-table{ border-top:1px solid var(--line); }
+  .score-row{ display:grid; grid-template-columns:1fr 80px; gap:20px; align-items:center; padding:20px 0; border-bottom:1px solid var(--line); }
+  .score-row .name{ font-family:var(--serif); font-size:16px; }
+  .score-row .bar-wrap{ display:flex; align-items:center; gap:14px; }
+  .score-row .bar{ height:5px; background:var(--line); flex:1; position:relative; margin-top:8px; }
+  .score-row .bar span{ position:absolute; left:0; top:0; height:100%; background:var(--brass); }
+  .score-row .pt{ font-family:var(--serif); font-size:20px; color:var(--brass); text-align:right; }
+
+  /* 세부 항목 아코디언 느낌 (정적) */
+  .criteria-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:10px; }
+  @media (max-width:760px){ .criteria-grid{ grid-template-columns:1fr; } }
+  .criteria-cell{ background:var(--bg); padding:30px 26px; }
+  .criteria-cell h3{ font-size:16px; margin-bottom:14px; }
+  .criteria-cell ul{ margin:0; padding-left:18px; }
+  .criteria-cell li{ font-size:13.5px; color:var(--text-muted); line-height:1.85; }
+
+  /* 프로세스 */
+  .process-flow{ display:flex; flex-wrap:wrap; gap:0; margin-top:10px; }
+  .process-step{ flex:1 1 150px; padding:26px 20px; border-top:1px solid var(--line-dark); position:relative; }
+  .process-step .num{ font-family:var(--serif); font-size:14px; color:var(--brass-light); }
+  .process-step .label{ font-family:var(--serif); font-size:15.5px; margin-top:10px; line-height:1.5; }
+
+  /* 콜아웃 */
+  .callout{ border:1px solid var(--brass); padding:28px 30px; margin-top:44px; font-size:14.5px; line-height:1.85; }
+  section.dark .callout{ border-color:var(--brass-light); }
+
+  /* 유지/박탈 */
+  .status-list{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); margin-top:10px; }
+  @media (max-width:720px){ .status-list{ grid-template-columns:1fr; } }
+  .status-block{ background:var(--bg); padding:30px 26px; }
+  .status-block h3{ font-size:15.5px; margin-bottom:14px; }
+  .status-block ul{ margin:0; padding-left:18px; }
+  .status-block li{ font-size:13.5px; color:var(--text-muted); line-height:1.9; }
+
+  footer{ background:var(--bg-deep); color:var(--on-dark-muted); padding:60px 0 36px; font-size:13.5px; }
+  .footer-top{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px; padding-bottom:36px; border-bottom:1px solid var(--line-dark); }
+  .footer-brand{ font-family:var(--serif); color:var(--on-dark); font-size:17px; }
+  .footer-links{ display:flex; gap:28px; flex-wrap:wrap; }
+  .footer-bottom{ padding-top:26px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="https://claude.ai/artifact/R5fj9WAhMR2mEYTCqUo7P6"><svg class="mark" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke-width="1"/><circle cx="12" cy="12" r="3.2" stroke-width="1"/></svg>팔라티노 멤버스</a>
+  <nav class="main-nav">
+    <a class="nav-link" href="https://claude.ai/artifact/8g1mN6Y7CExvPQuza7LppX">소개</a>
+    <a class="nav-link active" href="https://claude.ai/artifact/3KSocavNDxeNneZLHv3g1a">심사와 선정</a>
+    <a class="nav-link" href="https://claude.ai/artifact/DY32H1XeBVEPFz9yckN8yS">가입혜택</a>
+    <a class="nav-link" href="https://claude.ai/artifact/GYXSobMXwZMuVZw7HsFn8U">선정 브랜드</a>
+    <a class="nav-cta" href="https://claude.ai/artifact/TSGKGRuWtyDPX5h1pLntti">기업회원 심사 신청</a>
+  </nav>
+  <button class="menu-toggle" id="menuOpen">메뉴</button>
+</header>
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-btn" id="menuClose">×</button>
+  <a href="https://claude.ai/artifact/8g1mN6Y7CExvPQuza7LppX">소개</a><a href="https://claude.ai/artifact/3KSocavNDxeNneZLHv3g1a">심사와 선정</a><a href="https://claude.ai/artifact/DY32H1XeBVEPFz9yckN8yS">가입혜택</a><a href="https://claude.ai/artifact/GYXSobMXwZMuVZw7HsFn8U">선정 브랜드</a><a href="https://claude.ai/artifact/TSGKGRuWtyDPX5h1pLntti">신청문의</a>
+</div>
+
+<header class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="rule"></span>심사와 선정</div>
+    <h1>무엇을 기준으로,<br>누가 심사하는가</h1>
+    <p class="lead">프리미엄 정체성, 기업 건전성, 대표자 품격, 시장 대표성. 네 가지 영역을 종합해 업종별 단 하나의 브랜드를 선정합니다.</p>
+  </div>
+</header>
+
+<section id="criteria">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="rule"></span>평가 배점</div>
+      <h2 class="section-title">100점 만점 심사 체계</h2>
+    </div>
+    <div class="score-table">
+      <div class="score-row"><div><div class="name">프리미엄 정체성</div><div class="bar-wrap"><div class="bar"><span style="width:30%"></span></div></div></div><div class="pt">30</div></div>
+      <div class="score-row"><div><div class="name">제품·서비스 경쟁력</div><div class="bar-wrap"><div class="bar"><span style="width:25%"></span></div></div></div><div class="pt">25</div></div>
+      <div class="score-row"><div><div class="name">기업 성과와 지속성</div><div class="bar-wrap"><div class="bar"><span style="width:20%"></span></div></div></div><div class="pt">20</div></div>
+      <div class="score-row"><div><div class="name">대표자 청렴성·경영 철학</div><div class="bar-wrap"><div class="bar"><span style="width:15%"></span></div></div></div><div class="pt">15</div></div>
+      <div class="score-row"><div><div class="name">시장 대표성과 성장성</div><div class="bar-wrap"><div class="bar"><span style="width:10%"></span></div></div></div><div class="pt">10</div></div>
+    </div>
+    <div class="callout">매출은 명품성의 증거가 아니라, 지속성과 시장 검증을 확인하는 보조 지표로 다룹니다.</div>
+  </div>
+</section>
+
+<section class="dark" id="detail">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="rule"></span>세부 심사 항목</div>
+      <h2 class="section-title">네 가지 평가 영역</h2>
+    </div>
+    <div class="criteria-grid">
+      <div class="criteria-cell">
+        <h3>① 프리미엄 정체성</h3>
+        <ul>
+          <li>실제 목표 고객이 프리미엄·상위 소비시장인가</li>
+          <li>가격에 상응하는 품질과 경험을 제공하는가</li>
+          <li>독자적인 기술, 디자인, 서비스 또는 헤리티지가 있는가</li>
+          <li>일반 시장과 구분되는 브랜드 포지셔닝이 명확한가</li>
+        </ul>
+      </div>
+      <div class="criteria-cell">
+        <h3>② 기업 건전성</h3>
+        <ul>
+          <li>업력과 사업 지속성</li>
+          <li>매출 규모 및 성장성</li>
+          <li>재무 건전성</li>
+          <li>품질관리 및 고객 대응 체계</li>
+          <li>법적·행정적 중대 결격 사유 여부</li>
+        </ul>
+      </div>
+      <div class="criteria-cell">
+        <h3>③ 대표자 품격</h3>
+        <ul>
+          <li>법령 및 조세 준수 여부</li>
+          <li>중대한 형사·행정 제재 여부</li>
+          <li>사회적 물의 및 평판 리스크</li>
+          <li>거래처·임직원에 대한 책임성</li>
+          <li>기업가정신과 장기적 경영 철학</li>
+        </ul>
+      </div>
+      <div class="criteria-cell">
+        <h3>④ 시장 대표성</h3>
+        <ul>
+          <li>해당 업종 내 인지도와 영향력</li>
+          <li>주요 고객 및 거래 실적</li>
+          <li>수상·인증·지식재산권</li>
+          <li>국내외 유통 및 시장 확장 가능성</li>
+          <li>업종 대표 브랜드로서의 상징성</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="rule"></span>심사 프로세스</div>
+      <h2 class="section-title">심사와 회원비는, 분리되어 있습니다</h2>
+      <p class="section-lead">회비를 내면 선정되는 구조가 아닙니다. 심사를 통과한 브랜드에 한해 회원 자격이 주어집니다.</p>
+    </div>
+    <div class="process-flow">
+      <div class="process-step"><div class="num">01</div><div class="label">브랜드 심사 신청</div></div>
+      <div class="process-step"><div class="num">02</div><div class="label">서류·평판 검증</div></div>
+      <div class="process-step"><div class="num">03</div><div class="label">대표자 인터뷰</div></div>
+      <div class="process-step"><div class="num">04</div><div class="label">전문위원 평가</div></div>
+      <div class="process-step"><div class="num">05</div><div class="label">최종 선정</div></div>
+      <div class="process-step"><div class="num">06</div><div class="label">기업회원 승인 및<br>탑브랜드협회 자격 부여</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="status">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="rule"></span>자격 유지와 종료</div>
+      <h2 class="section-title">선정은 1년 단위로 갱신됩니다</h2>
+      <p class="section-lead">선정일로부터 1년간 자격이 유지되며, 매년 유지심사를 실시합니다. 기존 회원사가 갱신 심사를 통과하면 지위를 유지하고, 탈락 또는 자진 탈퇴 시 해당 업종은 신규 심사로 전환됩니다.</p>
+    </div>
+    <div class="status-list">
+      <div class="status-block">
+        <h3>평가 탈락에 따른 선정 지위 상실</h3>
+        <ul>
+          <li>허위자료 제출</li>
+          <li>중대한 법 위반</li>
+          <li>소비자 피해</li>
+          <li>대표자 비위</li>
+          <li>브랜드 품질의 현저한 저하</li>
+        </ul>
+      </div>
+      <div class="status-block">
+        <h3>회원비 미납에 따른 멤버십 종료</h3>
+        <ul>
+          <li>선정 지위와는 별개로, 회원비 미납 시 멤버십 혜택 제공이 중단됩니다</li>
+          <li>평가 탈락과 달리 재심사 없이 납부 시 복원 가능</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">팔라티노 멤버스</div>
+      <div class="footer-links"><a href="https://claude.ai/artifact/8g1mN6Y7CExvPQuza7LppX">소개</a><a href="https://claude.ai/artifact/3KSocavNDxeNneZLHv3g1a">심사와 선정</a><a href="https://claude.ai/artifact/DY32H1XeBVEPFz9yckN8yS">가입혜택</a><a href="https://claude.ai/artifact/GYXSobMXwZMuVZw7HsFn8U">선정 브랜드</a><a href="https://claude.ai/artifact/TSGKGRuWtyDPX5h1pLntti">신청문의</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2027 Palatino Members. All rights reserved.</span><span>한국경제인협회 심사 기준 공동 개발 협력</span></div>
+  </div>
+</footer>
+
+<script>
+  var menuOpen=document.getElementById('menuOpen'),menuClose=document.getElementById('menuClose'),mobileNav=document.getElementById('mobileNav');
+  if(menuOpen)menuOpen.addEventListener('click',function(){mobileNav.classList.add('open');});
+  if(menuClose)menuClose.addEventListener('click',function(){mobileNav.classList.remove('open');});
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { findActiveChild } from "../config/nav";
+
+export default function SubPageHeader({ label, title, subtitle, hideBanner }) {
+  const pathname = usePathname();
+  const child = findActiveChild(pathname);
+  const textRef = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = textRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  return (
+    <>
+      {(label || title || subtitle) && (
+        <div className="sub-page-header">
+          <div className={`wrap sub-page-header-inner${visible ? " visible" : ""}`} ref={textRef}>
+            {label && <div className="label">{label}</div>}
+            {title && <div className="title">{title}</div>}
+            {subtitle && <p className="subtitle">{subtitle}</p>}
+          </div>
+        </div>
+      )}
+      {!hideBanner && child && (
+        <div className="sub-banner">
+          <div
+            className="ph"
+            style={child.image ? { backgroundImage: `url(${child.image})` } : undefined}
+          />
+        </div>
+      )}
+    </>
+  );
+}

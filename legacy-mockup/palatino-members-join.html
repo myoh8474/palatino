@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>개인회원가입 | 팔라티노 멤버스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F4EC; --bg-deep:#161C2B; --bg-alt:#2B3D33;
+    --text:#1A2233; --text-muted:#5B6472;
+    --on-dark:#EFE9DA; --on-dark-muted:#B2AA97;
+    --line:#DAD3C1; --line-dark:#3A4150;
+    --brass:#9C7A3C; --brass-light:#CDA765;
+    --serif:'Gowun Batang','Noto Serif KR',serif;
+    --sans:'IBM Plex Sans KR','Noto Sans KR',sans-serif;
+    --max:1180px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#14171C; --bg-deep:#0A0C10; --bg-alt:#1A241F;
+      --text:#EAE4D6; --text-muted:#A79E8C;
+      --on-dark:#EAE4D6; --on-dark-muted:#93917f;
+      --line:#2A2D31; --line-dark:#2A2D31;
+      --brass:#C9A768; --brass-light:#DFC28B;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#14171C; --bg-deep:#0A0C10; --bg-alt:#1A241F;
+    --text:#EAE4D6; --text-muted:#A79E8C;
+    --on-dark:#EAE4D6; --on-dark-muted:#93917f;
+    --line:#2A2D31; --line-dark:#2A2D31;
+    --brass:#C9A768; --brass-light:#DFC28B;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+  h1,h2,h3{ font-family:var(--serif); font-weight:700; margin:0; letter-spacing:-0.01em; }
+  p{ margin:0; }
+  .site-header{ position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:14px 32px; background:var(--bg); border-bottom:1px solid var(--line); }
+  .brand{ font-family:var(--serif); font-weight:700; font-size:19px; color:var(--text); display:flex; align-items:center; gap:9px; }
+  .brand .mark{ width:20px; height:20px; }
+  .brand .mark circle{ stroke:var(--brass); }
+  nav.main-nav{ display:flex; align-items:center; gap:34px; }
+  nav.main-nav a.nav-link{ font-size:14.5px; color:var(--text-muted); }
+  .nav-cta{ font-size:13.5px; padding:9px 18px; border:1px solid var(--brass); color:var(--text); white-space:nowrap; }
+  .menu-toggle{ display:none; }
+  @media (max-width:900px){
+    nav.main-nav{ display:none; }
+    .menu-toggle{ display:block; background:none; border:1px solid var(--brass); color:var(--text); font-size:13px; padding:7px 14px; cursor:pointer; font-family:var(--sans); }
+    .mobile-nav{ position:fixed; inset:0; background:var(--bg-deep); z-index:99; display:none; flex-direction:column; align-items:flex-start; justify-content:center; padding:40px; gap:26px; }
+    .mobile-nav.open{ display:flex; }
+    .mobile-nav a{ font-family:var(--serif); font-size:26px; color:var(--on-dark); }
+    .mobile-nav .close-btn{ position:absolute; top:24px; right:28px; background:none; border:none; color:var(--on-dark); font-size:28px; cursor:pointer; }
+  }
+  section{ padding:0; }
+  .join-hero{
+    background:var(--bg-deep); color:var(--on-dark); padding:150px 0 0; min-height:100vh;
+  }
+  .join-grid{ display:grid; grid-template-columns:1fr 1fr; min-height:calc(100vh - 150px); }
+  @media (max-width:900px){ .join-grid{ grid-template-columns:1fr; min-height:auto; } }
+  .join-left{ padding:40px 60px 80px; display:flex; flex-direction:column; justify-content:center; }
+  @media (max-width:900px){ .join-left{ padding:20px 20px 50px; } }
+  .eyebrow{ font-size:13px; color:var(--brass-light); margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .eyebrow .rule{ width:28px; height:1px; background:currentColor; }
+  .join-left h1{ font-size:clamp(26px,3.4vw,38px); line-height:1.45; max-width:440px; }
+  .join-left p.lead{ margin-top:20px; font-size:14.5px; line-height:1.85; color:var(--on-dark-muted); max-width:420px; }
+  .layer-list{ margin-top:40px; max-width:420px; }
+  .layer{ padding:16px 0; border-top:1px solid var(--line-dark); }
+  .layer .lt{ font-family:var(--serif); font-size:15px; }
+  .layer .ld{ font-size:13px; color:var(--on-dark-muted); margin-top:5px; line-height:1.7; }
+  .price-tag{ margin-top:36px; font-family:var(--serif); font-size:28px; color:var(--brass-light); }
+  .price-tag small{ font-size:14px; font-family:var(--sans); color:var(--on-dark-muted); }
+
+  .join-right{ background:var(--bg); padding:60px 60px 80px; display:flex; align-items:center; }
+  @media (max-width:900px){ .join-right{ padding:40px 20px 60px; } }
+  .join-form{ width:100%; max-width:440px; margin:0 auto; }
+  .join-form h2{ font-size:20px; margin-bottom:30px; }
+  .f-field{ margin-bottom:20px; }
+  .f-field label{ display:block; font-size:13px; color:var(--text-muted); margin-bottom:8px; }
+  .f-field input{ width:100%; border:1px solid var(--line); background:var(--bg); color:var(--text); padding:12px 14px; font-family:var(--sans); font-size:14.5px; }
+  .interest-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+  .interest-tags span{ font-size:12.5px; border:1px solid var(--line); padding:7px 12px; color:var(--text-muted); }
+  .submit-btn{ margin-top:14px; width:100%; background:var(--brass); color:var(--bg-deep); border:none; padding:15px 32px; font-size:14.5px; font-family:var(--sans); cursor:pointer; }
+  .fine-print{ margin-top:16px; font-size:12px; color:var(--text-muted); line-height:1.7; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="https://claude.ai/artifact/R5fj9WAhMR2mEYTCqUo7P6"><svg class="mark" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke-width="1"/><circle cx="12" cy="12" r="3.2" stroke-width="1"/></svg>팔라티노 멤버스</a>
+  <nav class="main-nav">
+    <a class="nav-link" href="https://claude.ai/artifact/8g1mN6Y7CExvPQuza7LppX">소개</a>
+    <a class="nav-link" href="https://claude.ai/artifact/3KSocavNDxeNneZLHv3g1a">심사와 선정</a>
+    <a class="nav-link" href="https://claude.ai/artifact/DY32H1XeBVEPFz9yckN8yS">가입혜택</a>
+    <a class="nav-link" href="https://claude.ai/artifact/GYXSobMXwZMuVZw7HsFn8U">선정 브랜드</a>
+    <a class="nav-cta" href="https://claude.ai/artifact/TSGKGRuWtyDPX5h1pLntti">기업회원 심사 신청</a>
+  </nav>
+  <button class="menu-toggle" id="menuOpen">메뉴</button>
+</header>
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-btn" id="menuClose">×</button>
+  <a href="https://claude.ai/artifact/8g1mN6Y7CExvPQuza7LppX">소개</a><a href="https://claude.ai/artifact/3KSocavNDxeNneZLHv3g1a">심사와 선정</a><a href="https://claude.ai/artifact/DY32H1XeBVEPFz9yckN8yS">가입혜택</a><a href="https://claude.ai/artifact/GYXSobMXwZMuVZw7HsFn8U">선정 브랜드</a><a href="https://claude.ai/artifact/TSGKGRuWtyDPX5h1pLntti">신청문의</a>
+</div>
+
+<section class="join-hero">
+  <div class="join-grid">
+    <div class="join-left">
+      <div class="eyebrow"><span class="rule"></span>개인회원가입</div>
+      <h1>수많은 광고 대신,<br>업종별로 검증된 하나를 만나세요</h1>
+      <p class="lead">검색할수록 어려운 선택, 팔라티노 멤버스가 검증했습니다.</p>
+      <div class="layer-list">
+        <div class="layer"><div class="lt">선택 비용 절감</div><div class="ld">무엇을 살지 조사하는 시간을 줄입니다</div></div>
+        <div class="layer"><div class="lt">실패 위험 감소</div><div class="ld">일정 기준을 통과한 브랜드만 제시합니다</div></div>
+        <div class="layer"><div class="lt">회원 전용 경험</div><div class="ld">혜택, 초청, 신제품, 프라이빗 행사</div></div>
+      </div>
+      <div class="price-tag">연 100,000<small>원</small></div>
+    </div>
+    <div class="join-right">
+      <form class="join-form" onsubmit="return false;">
+        <h2>회원 정보 입력</h2>
+        <div class="f-field"><label>이름</label><input type="text" placeholder="홍길동"></div>
+        <div class="f-field"><label>이메일</label><input type="email" placeholder="you@email.com"></div>
+        <div class="f-field"><label>연락처</label><input type="text" placeholder="010-0000-0000"></div>
+        <div class="f-field">
+          <label>관심 업종 (복수 선택 가능)</label>
+          <div class="interest-tags">
+            <span>뷰티·코스메틱</span><span>F&B·외식</span><span>패션·잡화</span><span>웨딩·이벤트</span><span>리빙·홈퍼니싱</span>
+          </div>
+        </div>
+        <button class="submit-btn" type="submit">연 100,000원 결제하고 가입하기</button>
+        <p class="fine-print">결제 및 환불 정책은 [확정 예정]이며, 가입 즉시 업종별 큐레이션 콘텐츠 이용이 가능합니다.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  var menuOpen=document.getElementById('menuOpen'),menuClose=document.getElementById('menuClose'),mobileNav=document.getElementById('mobileNav');
+  if(menuOpen)menuOpen.addEventListener('click',function(){mobileNav.classList.add('open');});
+  if(menuClose)menuClose.addEventListener('click',function(){mobileNav.classList.remove('open');});
+</script>
+</body>
+</html>

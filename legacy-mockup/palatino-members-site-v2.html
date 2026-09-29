@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>팔라티노 멤버스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ---- from home ---- */
+
+  :root{
+    --bg:#F7F4EC; --bg-deep:#15161A; --line:#E3DDCC; --line-dark:#33343A;
+    --text:#1D1B17; --text-muted:#68635A;
+    --on-dark:#F3EFE4; --on-dark-muted:#A9A398;
+    --brass:#9C7A3C; --brass-light:#D3AF77;
+    --serif:'Gowun Batang','Noto Serif KR',serif;
+    --sans:'IBM Plex Sans KR','Noto Sans KR',sans-serif;
+    --max:1240px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#121316; --bg-deep:#0A0A0C; --line:#2B2C30; --line-dark:#2B2C30;
+      --text:#EDE9DD; --text-muted:#9C978C;
+      --on-dark:#EDE9DD; --on-dark-muted:#8B8579;
+      --brass:#C9A768; --brass-light:#E1C592;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#121316; --bg-deep:#0A0A0C; --line:#2B2C30; --line-dark:#2B2C30;
+    --text:#EDE9DD; --text-muted:#9C978C;
+    --on-dark:#EDE9DD; --on-dark-muted:#8B8579;
+    --brass:#C9A768; --brass-light:#E1C592;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } *{ animation-duration:.001ms!important; transition-duration:.001ms!important; } }
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ max-width:100%; display:block; }
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 40px; }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+  h1,h2,h3{ font-family:var(--serif); font-weight:700; margin:0; letter-spacing:-0.01em; }
+  p{ margin:0; }
+  :focus-visible{ outline:2px solid var(--brass); outline-offset:3px; }
+  /* ---------- Header / GNB ---------- */
+  .site-header{
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: calc(20px + env(safe-area-inset-top,0px)) 40px 20px;
+    transition:background .35s ease, padding .35s ease, border-color .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  .site-header.scrolled{ background:var(--bg); border-color:var(--line); padding: calc(14px + env(safe-area-inset-top,0px)) 40px 14px; }
+  @media (max-width:640px){ .site-header{ padding: calc(16px + env(safe-area-inset-top,0px)) 20px 16px; } }
+  .brand{ font-family:var(--serif); font-weight:700; font-size:19px; color:var(--on-dark); letter-spacing:.02em; }
+  .site-header.scrolled .brand{ color:var(--text); }
+  nav.gnb{ display:flex; align-items:center; gap:6px; }
+  @media (max-width:980px){ nav.gnb{ display:none; } }
+  .gnb-item{ position:relative; }
+  .gnb-link{ display:block; padding:10px 18px; font-size:14px; color:var(--on-dark-muted); }
+  .site-header.scrolled .gnb-link{ color:var(--text-muted); }
+  .gnb-item:hover .gnb-link{ color:var(--on-dark); }
+  .site-header.scrolled .gnb-item:hover .gnb-link{ color:var(--text); }
+  .gnb-drop{
+    position:absolute; top:100%; left:0; min-width:200px; padding:10px 0;
+    background:var(--bg-deep); border:1px solid var(--line-dark);
+    opacity:0; visibility:hidden; transform:translateY(6px);
+    transition:opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+  }
+  .gnb-item:hover .gnb-drop{ opacity:1; visibility:visible; transform:translateY(0); transition:opacity .2s ease, transform .2s ease; }
+  .gnb-drop a{ display:block; padding:10px 20px; font-size:13.5px; color:var(--on-dark-muted); white-space:nowrap; }
+  .gnb-drop a:hover{ color:var(--brass-light); }
+  .header-right{ display:flex; align-items:center; gap:14px; }
+  .btn-cta{ font-size:13px; padding:11px 22px; border:1px solid var(--brass-light); color:var(--on-dark); white-space:nowrap; }
+  .site-header.scrolled .btn-cta{ border-color:var(--brass); color:var(--text); }
+  .btn-cta:hover{ background:var(--brass-light); color:var(--bg-deep); }
+  .site-header.scrolled .btn-cta:hover{ background:var(--brass); color:var(--bg); }
+  .menu-toggle{ display:none; background:none; border:1px solid var(--brass-light); color:var(--on-dark); font-size:12.5px; padding:8px 14px; cursor:pointer; font-family:var(--sans); }
+  .site-header.scrolled .menu-toggle{ color:var(--text); border-color:var(--brass); }
+  @media (max-width:980px){ .menu-toggle{ display:block; } }
+  .full-menu{ position:fixed; inset:0; background:var(--bg-deep); z-index:199; visibility:hidden; opacity:0; transition:opacity .35s ease, visibility 0s linear .35s; overflow-y:auto; }
+  .full-menu.open{ visibility:visible; opacity:1; transition:opacity .35s ease; }
+  .full-menu-inner{ max-width:640px; margin:0 auto; padding: calc(110px + env(safe-area-inset-top,0px)) 28px 60px; }
+  .fm-group{ border-top:1px solid var(--line-dark); padding:22px 0; }
+  .fm-group summary{ font-family:var(--serif); font-size:22px; color:var(--on-dark); cursor:pointer; list-style:none; }
+  .fm-group summary::-webkit-details-marker{ display:none; }
+  .fm-group[open] summary{ color:var(--brass-light); }
+  .fm-sub{ margin-top:14px; display:flex; flex-direction:column; gap:12px; padding-left:4px; }
+  .fm-sub a{ font-size:15px; color:var(--on-dark-muted); }
+  .fm-close{ position:absolute; top:calc(20px + env(safe-area-inset-top,0px)); right:24px; background:none; border:none; color:var(--on-dark); font-size:14px; cursor:pointer; }
+  /* ---------- Hero ---------- */
+  .hero{ position:relative; height:100svh; min-height:560px; display:flex; align-items:flex-end; overflow:hidden; }
+  .hero-frame{
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, rgba(10,10,10,.15) 0%, rgba(10,10,10,.55) 100%), repeating-linear-gradient(135deg, #23262b 0px, #23262b 1px, #1a1c20 1px, #1a1c20 16px);
+  }
+  .hero-frame .ph-icon{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:56px; height:56px; opacity:.18; }
+  .hero-inner{ position:relative; z-index:2; width:100%; padding:0 0 80px; }
+  @media (max-width:640px){ .hero-inner{ padding-bottom:52px; } }
+  .hero-eyebrow{ color:var(--brass-light); font-size:13px; letter-spacing:.03em; margin-bottom:18px; }
+  .hero h1{ color:var(--on-dark); font-size:clamp(26px,4.6vw,50px); line-height:1.35; max-width:760px; }
+  .hero p.sub{ color:var(--on-dark-muted); font-size:15px; line-height:1.8; max-width:520px; margin-top:20px; }
+  .hero-ctas{ display:flex; gap:12px; margin-top:34px; flex-wrap:wrap; }
+  .btn{ font-size:14px; padding:14px 26px; display:inline-block; border:1px solid transparent; transition:all .2s; }
+  .btn-primary{ background:var(--brass-light); color:#1a1a1a; }
+  .btn-primary:hover{ background:var(--on-dark); }
+  .btn-ghost{ border-color:rgba(243,239,228,.4); color:var(--on-dark); }
+  .btn-ghost:hover{ border-color:var(--brass-light); color:var(--brass-light); }
+  /* ---------- Section shells ---------- */
+  section{ padding:96px 0; }
+  @media (max-width:640px){ section{ padding:64px 0; } }
+  .sec-head{ max-width:620px; margin:0 auto 56px; text-align:center; }
+  .sec-head.left{ margin:0 0 44px; text-align:left; }
+  .sec-title{ font-size:clamp(22px,3vw,32px); line-height:1.4; }
+  .sec-lead{ margin-top:16px; font-size:14.5px; line-height:1.85; color:var(--text-muted); }
+  .sec-link{ display:inline-block; margin-top:22px; font-size:13.5px; color:var(--brass); border-bottom:1px solid var(--brass); padding-bottom:2px; }
+  .sec-link:hover{ color:var(--text); border-color:var(--text); }
+  section.dark{ background:var(--bg-deep); color:var(--on-dark); }
+  section.dark .sec-lead{ color:var(--on-dark-muted); }
+  section.dark .sec-link{ color:var(--brass-light); border-color:var(--brass-light); }
+  section.dark .sec-link:hover{ color:var(--on-dark); border-color:var(--on-dark); }
+  /* ---------- Placeholder frame ---------- */
+  .ph{ position:relative; overflow:hidden; background: repeating-linear-gradient(135deg, var(--line) 0px, var(--line) 1px, transparent 1px, transparent 15px); background-color:rgba(120,110,90,.06); display:flex; align-items:center; justify-content:center; }
+  .ph svg{ width:26px; height:26px; opacity:.4; }
+  /* ---------- 소개 요약 ---------- */
+  .intro-copy{ max-width:640px; margin:0 auto; text-align:center; }
+  .intro-copy p{ font-family:var(--serif); font-size:clamp(17px,2.1vw,21px); line-height:1.8; color:var(--text); }
+  /* ---------- 인증 멤버스 티저 (썸네일 스트립) ---------- */
+  .logo-strip{ display:flex; gap:16px; overflow-x:auto; padding:4px 4px 12px; scrollbar-width:none; }
+  .logo-strip::-webkit-scrollbar{ display:none; }
+  .logo-card{ flex:none; width:150px; }
+  .logo-card .ph{ aspect-ratio:1/1; border:1px solid var(--line-dark); }
+  .logo-card .cap{ margin-top:10px; font-size:12.5px; color:var(--on-dark-muted); text-align:center; }
+  /* ---------- 카드 그리드 (2 / 3열) ---------- */
+  .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); }
+  .grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  @media (max-width:760px){ .grid-2, .grid-3{ grid-template-columns:1fr; } }
+  .feature-card{ background:var(--bg); display:flex; flex-direction:column; }
+  .feature-card .ph{ aspect-ratio:4/3; }
+  .feature-card .body{ padding:28px 26px 32px; }
+  .feature-card .tag{ font-size:12.5px; color:var(--brass); }
+  .feature-card .title{ font-family:var(--serif); font-size:19px; margin-top:10px; }
+  .feature-card .desc{ font-size:13.5px; color:var(--text-muted); line-height:1.75; margin-top:10px; }
+  .feature-card .go{ margin-top:18px; font-size:13px; color:var(--brass); display:inline-block; }
+  /* ---------- 마감 CTA ---------- */
+  .cta-band{ text-align:center; }
+  .cta-band .hero-ctas{ justify-content:center; }
+  /* ---------- 신청문의 폼 ---------- */
+  .inquiry-form{ max-width:560px; margin:56px auto 0; text-align:left; }
+  .inquiry-row{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px; }
+  @media (max-width:560px){ .inquiry-row{ grid-template-columns:1fr; } }
+  .inquiry-field label{ display:block; font-size:12.5px; color:var(--on-dark-muted); margin-bottom:8px; }
+  .inquiry-field input, .inquiry-field select, .inquiry-field textarea{
+    width:100%; background:transparent; border:none; border-bottom:1px solid var(--line-dark);
+    color:var(--on-dark); font-family:var(--sans); font-size:14.5px; padding:9px 2px;
+  }
+  .inquiry-field select{ appearance:none; -webkit-appearance:none; cursor:pointer; }
+  .inquiry-field textarea{ min-height:90px; resize:vertical; }
+  .inquiry-field input:focus, .inquiry-field select:focus, .inquiry-field textarea:focus{
+    outline:none; border-color:var(--brass-light);
+  }
+  .inquiry-field input::placeholder, .inquiry-field textarea::placeholder{ color:var(--on-dark-muted); opacity:.6; }
+  .inquiry-submit{
+    margin-top:8px; width:100%; background:var(--brass-light); color:#1a1a1a; border:none;
+    padding:15px; font-size:14.5px; font-family:var(--sans); cursor:pointer;
+  }
+  .inquiry-submit:hover{ background:var(--on-dark); }
+  /* ---------- Footer ---------- */
+  footer{ background:var(--bg-deep); color:var(--on-dark-muted); padding:70px 0 calc(30px + env(safe-area-inset-bottom,0px)); font-size:13px; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr 1fr; gap:28px; padding-bottom:44px; border-bottom:1px solid var(--line-dark); }
+  @media (max-width:760px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+  .footer-brand{ font-family:var(--serif); color:var(--on-dark); font-size:17px; margin-bottom:14px; }
+  .footer-col h4{ font-size:12px; color:var(--on-dark); margin-bottom:14px; font-weight:500; }
+  .footer-col a{ display:block; padding:5px 0; color:var(--on-dark-muted); }
+  .footer-col a:hover{ color:var(--brass-light); }
+  .footer-bottom{ padding-top:26px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; }
+  /* ---- from about-intro ---- */
+
+  :root{
+    --bg:#F7F4EC; --bg-deep:#15161A; --line:#E3DDCC; --line-dark:#33343A;
+    --text:#1D1B17; --text-muted:#68635A;
+    --on-dark:#F3EFE4; --on-dark-muted:#A9A398;
+    --brass:#9C7A3C; --brass-light:#D3AF77;
+    --serif:'Gowun Batang','Noto Serif KR',serif;
+    --sans:'IBM Plex Sans KR','Noto Sans KR',sans-serif;
+    --max:1240px;
+  }
+  .site-header{ position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding: calc(14px + env(safe-area-inset-top,0px)) 40px 14px; background:var(--bg); border-bottom:1px solid var(--line); }
+  .brand{ font-family:var(--serif); font-weight:700; font-size:19px; color:var(--text); letter-spacing:.02em; }
+  .gnb-link{ display:block; padding:10px 18px; font-size:14px; color:var(--text-muted); }
+  .gnb-item:hover .gnb-link, .gnb-link.on{ color:var(--brass); }
+  .gnb-drop a:hover, .gnb-drop a.on{ color:var(--brass-light); }
+  .btn-cta{ font-size:13px; padding:11px 22px; border:1px solid var(--brass); color:var(--text); white-space:nowrap; }
+  .btn-cta:hover{ background:var(--brass); color:var(--bg); }
+  .menu-toggle{ display:none; }
+  @media (max-width:980px){ .menu-toggle{ display:block; background:none; border:1px solid var(--brass); color:var(--text); font-size:12.5px; padding:8px 14px; cursor:pointer; font-family:var(--sans); } }
+  .page-hero{ position:relative; height:52vh; min-height:340px; display:flex; align-items:flex-end; overflow:hidden; margin-top:0; }
+  .page-hero .frame{ position:absolute; inset:0; background: linear-gradient(180deg, rgba(10,10,10,.1) 0%, rgba(10,10,10,.6) 100%), repeating-linear-gradient(135deg, #23262b 0px, #23262b 1px, #1a1c20 1px, #1a1c20 16px); }
+  .page-hero .frame .ph-icon{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:48px; height:48px; opacity:.18; }
+  .page-hero-inner{ position:relative; z-index:2; padding:0 0 64px; }
+  .page-eyebrow{ color:var(--brass-light); font-size:13px; margin-bottom:14px; }
+  .page-hero h1{ color:var(--on-dark); font-size:clamp(26px,4vw,42px); line-height:1.4; max-width:640px; }
+  .page-hero p{ color:var(--on-dark-muted); font-size:14.5px; margin-top:16px; max-width:520px; line-height:1.8; }
+  section{ padding:88px 0; }
+  @media (max-width:640px){ section{ padding:60px 0; } }
+  .sec-eyebrow{ font-size:13px; color:var(--brass); margin-bottom:14px; }
+  section.dark .sec-eyebrow{ color:var(--brass-light); }
+  .sec-title{ font-size:clamp(21px,2.8vw,28px); line-height:1.4; }
+  /* 탄생배경: 텍스트+이미지 */
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  @media (max-width:760px){ .split{ grid-template-columns:1fr; gap:32px; } }
+  .split .copy p{ font-size:14.5px; line-height:1.9; color:var(--text-muted); margin-top:18px; }
+  .ph{ position:relative; overflow:hidden; background: repeating-linear-gradient(135deg, var(--line) 0px, var(--line) 1px, transparent 1px, transparent 15px); background-color:rgba(120,110,90,.06); display:flex; align-items:center; justify-content:center; aspect-ratio:4/3; }
+  section.dark .ph{ background-color:rgba(255,255,255,.03); border:1px solid var(--line-dark); }
+  /* 철학 3원칙 */
+  .pillars{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line-dark); border:1px solid var(--line-dark); margin-top:48px; }
+  @media (max-width:760px){ .pillars{ grid-template-columns:1fr; } }
+  .pillar{ background:var(--bg-deep); padding:34px 28px; }
+  .pillar .num{ font-family:var(--serif); font-size:13px; color:var(--brass-light); }
+  .pillar .stance{ font-family:var(--serif); font-size:18px; margin-top:14px; line-height:1.6; }
+  .pillar .note{ font-size:13px; color:var(--on-dark-muted); margin-top:12px; line-height:1.75; }
+  /* 팔라티노란 무엇인가: 매니페스토 */
+  .manifesto{ text-align:center; max-width:680px; margin:0 auto; }
+  .manifesto p{ font-family:var(--serif); font-size:clamp(19px,2.6vw,26px); line-height:1.7; }
+  /* 인증 흐름 */
+  .flow{ display:flex; align-items:center; justify-content:center; gap:0; flex-wrap:wrap; margin-top:20px; }
+  .flow-node{ width:230px; text-align:center; padding:30px 22px; border:1px solid var(--line); }
+  .flow-node .who{ font-size:12.5px; color:var(--brass); margin-bottom:10px; }
+  .flow-node .val{ font-family:var(--serif); font-size:16px; line-height:1.55; }
+  .flow-arrow{ font-family:var(--serif); font-size:20px; color:var(--brass); padding:0 20px; }
+  @media (max-width:820px){ .flow{ flex-direction:column; } .flow-arrow{ transform:rotate(90deg); padding:12px 0; } }
+  footer{ background:var(--bg-deep); color:var(--on-dark-muted); padding:70px 0 calc(30px + env(safe-area-inset-bottom,0px)); font-size:13px; }
+  /* ---- from certification ---- */
+
+  :root{
+    --bg:#F7F4EC; --bg-deep:#15161A; --line:#E3DDCC; --line-dark:#33343A;
+    --text:#1D1B17; --text-muted:#68635A;
+    --on-dark:#F3EFE4; --on-dark-muted:#A9A398;
+    --brass:#9C7A3C; --brass-light:#D3AF77;
+    --serif:'Gowun Batang','Noto Serif KR',serif;
+    --sans:'IBM Plex Sans KR','Noto Sans KR',sans-serif;
+    --max:1240px;
+  }
+  .page-hero{ position:relative; height:52vh; min-height:340px; display:flex; align-items:flex-end; overflow:hidden; }
+  .sec-lead{ margin-top:16px; font-size:14.5px; color:var(--text-muted); line-height:1.85; max-width:620px; }
+  /* ---------- 조직도: 트리 ---------- */
+  .org-tree{ margin-top:56px; }
+  .org-level{ display:flex; justify-content:center; gap:18px; flex-wrap:wrap; position:relative; }
+  .org-level + .org-level{ margin-top:44px; }
+  .org-node{ border:1px solid var(--line); padding:16px 22px; text-align:center; background:var(--bg); }
+  .org-node .role{ font-family:var(--serif); font-size:15px; }
+  .org-node .desc{ font-size:12px; color:var(--text-muted); margin-top:4px; }
+  .org-connector{ display:flex; justify-content:center; margin-top:0; }
+  .org-connector svg{ width:1px; height:36px; }
+  .org-line{ height:36px; display:flex; align-items:center; justify-content:center; }
+  .org-line::before{ content:""; width:1px; height:100%; background:var(--line); }
+  /* ---------- 인증 기준: 4카드 ---------- */
+  .criteria-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line-dark); border:1px solid var(--line-dark); margin-top:44px; }
+  @media (max-width:860px){ .criteria-grid{ grid-template-columns:repeat(2,1fr); } }
+  .criteria-card{ background:var(--bg-deep); padding:30px 24px; }
+  .criteria-card .n{ font-family:var(--serif); font-size:13px; color:var(--brass-light); }
+  .criteria-card .t{ font-family:var(--serif); font-size:17px; margin-top:12px; line-height:1.45; }
+  .criteria-card .d{ font-size:12.5px; color:var(--on-dark-muted); margin-top:10px; line-height:1.7; }
+  /* ---------- 인증 절차: 타임라인 ---------- */
+  .process{ margin-top:48px; border-top:1px solid var(--line); }
+  .process-step{ display:grid; grid-template-columns:60px 1fr; gap:20px; padding:22px 0; border-bottom:1px solid var(--line); align-items:baseline; }
+  .process-step .n{ font-family:var(--serif); font-size:15px; color:var(--brass); }
+  .process-step .t{ font-size:14.5px; }
+  /* ---------- 인증 주기와 자격 ---------- */
+  .cycle-stats{ display:flex; gap:1px; background:var(--line-dark); border:1px solid var(--line-dark); margin-top:44px; }
+  @media (max-width:640px){ .cycle-stats{ flex-direction:column; } }
+  .cycle-stat{ flex:1; background:var(--bg-deep); padding:28px 24px; text-align:center; }
+  .cycle-stat .v{ font-family:var(--serif); font-size:26px; color:var(--brass-light); }
+  .cycle-stat .l{ font-size:12.5px; color:var(--on-dark-muted); margin-top:8px; }
+  .cycle-note{ margin-top:28px; font-size:13.5px; color:var(--on-dark-muted); line-height:1.85; max-width:620px; }
+  .callout{ margin-top:28px; max-width:620px; padding:22px 26px; border-left:2px solid var(--brass-light); }
+  .callout p{ font-size:15px; color:var(--on-dark); line-height:1.85; }
+  /* ---- from partners ---- */
+
+  :root{
+    --bg:#F7F4EC; --bg-deep:#15161A; --line:#E3DDCC; --line-dark:#33343A;
+    --text:#1D1B17; --text-muted:#68635A;
+    --on-dark:#F3EFE4; --on-dark-muted:#A9A398;
+    --brass:#9C7A3C; --brass-light:#D3AF77;
+    --serif:'Gowun Batang','Noto Serif KR',serif;
+    --sans:'IBM Plex Sans KR','Noto Sans KR',sans-serif;
+    --max:1240px;
+  }
+  .ph{ position:relative; overflow:hidden; background: repeating-linear-gradient(135deg, var(--line) 0px, var(--line) 1px, transparent 1px, transparent 15px); background-color:rgba(120,110,90,.06); display:flex; align-items:center; justify-content:center; }
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .split .ph{ aspect-ratio:4/3; }
+  section.dark .split .copy p{ color:var(--on-dark-muted); }
+  .feature-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line-dark); border:1px solid var(--line-dark); margin-top:44px; }
+  @media (max-width:760px){ .feature-row{ grid-template-columns:1fr; } }
+  .feature-cell{ background:var(--bg-deep); padding:28px 24px; }
+  .feature-cell .n{ font-family:var(--serif); font-size:13px; color:var(--brass-light); }
+  .feature-cell .t{ font-family:var(--serif); font-size:16.5px; margin-top:12px; line-height:1.5; }
+  .work-list{ margin-top:40px; border-top:1px solid var(--line); }
+  .work-item{ display:flex; gap:20px; padding:20px 0; border-bottom:1px solid var(--line); align-items:baseline; }
+  .work-item .n{ font-family:var(--serif); font-size:14px; color:var(--brass); flex:none; width:30px; }
+  .work-item .t{ font-size:14.5px; }
+  section.dark .work-list{ border-color:var(--line-dark); }
+  section.dark .work-item{ border-color:var(--line-dark); }
+  .link-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:48px; }
+  @media (max-width:760px){ .link-cards{ grid-template-columns:1fr; } }
+  .link-card{ background:var(--bg); padding:36px 28px; }
+  .link-card .ph{ aspect-ratio:1/1; width:56px; height:56px; margin-bottom:20px; }
+  .link-card .ph svg{ width:20px; height:20px; }
+  .link-card .t{ font-family:var(--serif); font-size:18px; }
+  .link-card .go{ display:inline-block; margin-top:16px; font-size:13px; color:var(--brass); }
+  .sponsor-list{ margin-top:44px; border-top:1px solid var(--line-dark); }
+  .sponsor-item{ display:flex; align-items:center; gap:22px; padding:26px 0; border-bottom:1px solid var(--line-dark); }
+  .sponsor-item .ph{ width:64px; height:64px; flex:none; }
+  .sponsor-item .ph svg{ width:20px; height:20px; }
+  .sponsor-item .name{ font-family:var(--serif); font-size:17px; }
+  .callout{ margin-top:32px; max-width:640px; padding:20px 24px; border-left:2px solid var(--brass-light); font-size:13.5px; line-height:1.85; color:var(--on-dark-muted); }
+  /* ---- from partners-premium ---- */
+
+  :root{
+    --bg:#F7F4EC; --bg-deep:#15161A; --line:#E3DDCC; --line-dark:#33343A;
+    --text:#1D1B17; --text-muted:#68635A;
+    --on-dark:#F3EFE4; --on-dark-muted:#A9A398;
+    --brass:#9C7A3C; --brass-light:#D3AF77;
+    --serif:'Gowun Batang','Noto Serif KR',serif;
+    --sans:'IBM Plex Sans KR','Noto Sans KR',sans-serif;
+    --max:1240px;
+  }
+  .placeholder-tag{ display:inline-block; font-size:11.5px; color:var(--brass); border:1px solid var(--brass); padding:3px 10px; margin-bottom:14px; letter-spacing:.02em; }
+  section.dark .placeholder-tag{ color:var(--brass-light); border-color:var(--brass-light); }
+  /* ---- from partners-topbrand ---- */
+
+  :root{
+    --bg:#F7F4EC; --bg-deep:#15161A; --line:#E3DDCC; --line-dark:#33343A;
+    --text:#1D1B17; --text-muted:#68635A;
+    --on-dark:#F3EFE4; --on-dark-muted:#A9A398;
+    --brass:#9C7A3C; --brass-light:#D3AF77;
+    --serif:'Gowun Batang','Noto Serif KR',serif;
+    --sans:'IBM Plex Sans KR','Noto Sans KR',sans-serif;
+    --max:1240px;
+  }
+  /* ---- from partners-sponsors ---- */
+
+  :root{
+    --bg:#F7F4EC; --bg-deep:#15161A; --line:#E3DDCC; --line-dark:#33343A;
+    --text:#1D1B17; --text-muted:#68635A;
+    --on-dark:#F3EFE4; --on-dark-muted:#A9A398;
+    --brass:#9C7A3C; --brass-light:#D3AF77;
+    --serif:'Gowun Batang','Noto Serif KR',serif;
+    --sans:'IBM Plex Sans KR','Noto Sans KR',sans-serif;
+    --max:1240px;
+  }
+  
+  .page{ }
+
+  .pair-list{ margin-top:10px; }
+  .pair{ display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line-dark); padding:22px 0; align-items:start; }
+  @media (max-width:720px){ .pair{ grid-template-columns:1fr; gap:8px; } }
+  .pair .problem{ font-size:14px; color:var(--on-dark-muted); padding-right:24px; }
+  .pair .value{ font-size:15px; font-family:var(--serif); padding-left:0; }
+  @media (min-width:721px){ .pair .value{ padding-left:24px; border-left:1px solid var(--line-dark); } }
+
+
+  .year-tabs{ display:flex; gap:8px; margin-top:44px; flex-wrap:wrap; }
+  .year-tab{ font-size:13px; padding:9px 18px; border:1px solid var(--line); color:var(--text-muted); background:none; font-family:var(--sans); cursor:pointer; }
+  .year-tab.active{ border-color:var(--brass); color:var(--brass); }
+  .chip-row{ display:flex; gap:8px; margin-top:20px; flex-wrap:wrap; }
+  .chip{ font-size:12.5px; padding:7px 15px; border:1px solid var(--line-dark); color:var(--on-dark-muted); }
+  .chip.active{ border-color:var(--brass-light); color:var(--brass-light); }
+  .brand-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line-dark); border:1px solid var(--line-dark); margin-top:36px; }
+  @media (max-width:860px){ .brand-grid{ grid-template-columns:repeat(2,1fr); } }
+  .brand-card{ background:var(--bg-deep); }
+  .brand-card .ph{ aspect-ratio:1/1; border-bottom:1px solid var(--line-dark); }
+  .brand-card .info{ padding:16px 18px; }
+  .brand-card .name{ font-family:var(--serif); font-size:15px; }
+  .brand-card .meta{ font-size:12px; color:var(--on-dark-muted); margin-top:6px; }
+  .price-card{ border:1px solid var(--line); padding:40px 34px; background:var(--bg); max-width:400px; }
+  .price-card .amount{ font-family:var(--serif); font-size:36px; }
+  .price-card .amount small{ font-size:14px; font-family:var(--sans); color:var(--text-muted); font-weight:400; }
+  .price-card ul{ list-style:none; margin:24px 0 0; padding:0; }
+  .price-card li{ font-size:14px; padding:11px 0; border-top:1px solid var(--line); color:var(--text-muted); }
+  .price-card li:first-child{ border-top:none; }
+  .req-list{ margin-top:36px; border-top:1px solid var(--line); }
+  .req-item{ display:grid; grid-template-columns:140px 1fr; gap:20px; padding:20px 0; border-bottom:1px solid var(--line); }
+  @media (max-width:600px){ .req-item{ grid-template-columns:1fr; gap:6px; } }
+  .req-item .k{ font-size:13px; color:var(--brass); }
+  .req-item .v{ font-size:14px; color:var(--text-muted); line-height:1.75; }
+
+  .full-menu{ position:fixed; inset:0; background:var(--bg-deep); z-index:199; visibility:hidden; opacity:0; transition:opacity .35s ease, visibility 0s linear .35s; overflow-y:auto; }
+  .full-menu.open{ visibility:visible; opacity:1; transition:opacity .35s ease; }
+  .full-menu-inner{ max-width:640px; margin:0 auto; padding: calc(110px + env(safe-area-inset-top,0px)) 28px 60px; }
+  .fm-group{ border-top:1px solid var(--line-dark); padding:22px 0; }
+  .fm-group summary{ font-family:var(--serif); font-size:22px; color:var(--on-dark); cursor:pointer; list-style:none; }
+  .fm-group summary::-webkit-details-marker{ display:none; }
+  .fm-group[open] summary{ color:var(--brass-light); }
+  .fm-sub{ margin-top:14px; display:flex; flex-direction:column; gap:12px; padding-left:4px; }
+  .fm-sub a{ font-size:15px; color:var(--on-dark-muted); }
+  .fm-close{ position:absolute; top:calc(20px + env(safe-area-inset-top,0px)); right:24px; background:none; border:none; color:var(--on-dark); font-size:14px; cursor:pointer; }
+
+</style>
+</head>
+<body>
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#/">팔라티노 멤버스</a>
+  <nav class="gnb">
+    <div class="gnb-item"><a class="gnb-link" data-route="/about/intro,/about/certification" href="#/about/intro">팔라티노소개</a>
+      <div class="gnb-drop"><a data-route="/about/intro" href="#/about/intro">팔라티노 소개</a><a data-route="/about/certification" href="#/about/certification">인증방법</a></div>
+    </div>
+    <div class="gnb-item"><a class="gnb-link" data-route="/partners,/partners/premium-institute,/partners/topbrand,/partners/sponsors" href="#/partners">협력사</a>
+      <div class="gnb-drop"><a data-route="/partners/premium-institute" href="#/partners/premium-institute">한국프리미엄브랜드진흥원</a><a data-route="/partners/topbrand" href="#/partners/topbrand">탑브랜드협회</a><a data-route="/partners/sponsors" href="#/partners/sponsors">후원사</a></div>
+    </div>
+    <div class="gnb-item"><a class="gnb-link" data-route="/benefit/corporate,/benefit/individual" href="#/benefit/corporate">멤버스혜택</a>
+      <div class="gnb-drop"><a data-route="/benefit/corporate" href="#/benefit/corporate">기업멤버혜택</a><a data-route="/benefit/individual" href="#/benefit/individual">개인멤버혜택</a></div>
+    </div>
+    <div class="gnb-item"><a class="gnb-link" data-route="/members/intro" href="#/members/intro">기업멤버 소개</a></div>
+    <div class="gnb-item"><a class="gnb-link" data-route="/apply/corporate,/apply/individual" href="#/apply/corporate">멤버스 신청</a>
+      <div class="gnb-drop"><a data-route="/apply/corporate" href="#/apply/corporate">기업회원</a><a data-route="/apply/individual" href="#/apply/individual">개인회원</a></div>
+    </div>
+  </nav>
+  <div class="header-right">
+    <a class="btn-cta" href="#/apply/corporate">멤버스 신청</a>
+    <button class="menu-toggle" id="menuOpen">MENU</button>
+  </div>
+</header>
+
+<div class="full-menu" id="fullMenu">
+  <button class="fm-close" id="menuClose">닫기 ×</button>
+  <div class="full-menu-inner">
+    <details class="fm-group" open>
+      <summary>팔라티노소개</summary>
+      <div class="fm-sub"><a href="#/about/intro">팔라티노 소개</a><a href="#/about/certification">인증방법</a></div>
+    </details>
+    <details class="fm-group">
+      <summary>협력사</summary>
+      <div class="fm-sub"><a href="#/partners/premium-institute">한국프리미엄브랜드진흥원</a><a href="#/partners/topbrand">탑브랜드협회</a><a href="#/partners/sponsors">후원사</a></div>
+    </details>
+    <details class="fm-group">
+      <summary>멤버스혜택</summary>
+      <div class="fm-sub"><a href="#/benefit/corporate">기업멤버혜택</a><a href="#/benefit/individual">개인멤버혜택</a></div>
+    </details>
+    <details class="fm-group">
+      <summary>기업멤버 소개</summary>
+      <div class="fm-sub"><a href="#/members/intro">업종·연도별 보기</a></div>
+    </details>
+    <details class="fm-group">
+      <summary>멤버스 신청</summary>
+      <div class="fm-sub"><a href="#/apply/corporate">기업회원</a><a href="#/apply/individual">개인회원</a></div>
+    </details>
+  </div>
+</div>
+
+<div class="page" id="page-home" style="display:block">
+<header class="hero">
+  <div class="hero-frame"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#F3EFE4" stroke-width="1"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-4-4 3-3-2-6 5"/></svg></div>
+  <div class="wrap hero-inner">
+    <div class="hero-eyebrow">팔라티노 멤버스</div>
+    <h1>품격은 스스로 증명하지 않습니다.<br>팔라티노가 증명합니다.</h1>
+    <p class="sub">업종당 단 하나, 엄격한 기준을 통과한 기업만이 팔라티노 멤버스가 됩니다.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#/apply/corporate">기업멤버스 신청</a>
+      <a class="btn btn-ghost" href="#/benefit/individual">개인멤버혜택 보기</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap intro-copy">
+    <div style="color:var(--brass); font-size:13px; margin-bottom:18px;">팔라티노란</div>
+    <p>팔라티노는 국내 중소·중견기업 브랜드를 대상으로<br>품격과 경영 철학을 심사하는 인증제도이며,<br>이 심사를 통과해 업종별 단 하나로 인증된 기업을<br>팔라티노 멤버스라 부릅니다.</p>
+    <a class="sec-link" href="#/about/intro">팔라티노 소개 자세히 보기</a>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-head left" style="max-width:none;">
+      <div class="sec-title">인증된 팔라티노 멤버스</div>
+      <p class="sec-lead">업종당 단 하나, 심사를 통과한 기업만 이 자리에 오릅니다.</p>
+    </div>
+    <div class="logo-strip">
+      <div class="logo-card"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#8B8579" stroke-width="1"><circle cx="12" cy="12" r="9"/></svg></div><div class="cap">뷰티·코스메틱</div></div>
+      <div class="logo-card"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#8B8579" stroke-width="1"><circle cx="12" cy="12" r="9"/></svg></div><div class="cap">F&amp;B·외식</div></div>
+      <div class="logo-card"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#8B8579" stroke-width="1"><circle cx="12" cy="12" r="9"/></svg></div><div class="cap">웨딩·이벤트</div></div>
+      <div class="logo-card"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#8B8579" stroke-width="1"><circle cx="12" cy="12" r="9"/></svg></div><div class="cap">주얼리·시계</div></div>
+      <div class="logo-card"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#8B8579" stroke-width="1"><circle cx="12" cy="12" r="9"/></svg></div><div class="cap">리빙·홈퍼니싱</div></div>
+    </div>
+    <a class="sec-link" href="#/members/intro">기업멤버 전체 보기</a>
+  </div>
+</section>
+
+<section id="benefit">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-title">멤버스혜택</div>
+      <p class="sec-lead">기업과 개인, 서로 다른 방식으로 같은 가치를 얻습니다.</p>
+    </div>
+    <div class="grid-2">
+      <div class="feature-card">
+        <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#68635A" stroke-width="1"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-4-4 3-3-2-6 5"/></svg></div>
+        <div class="body">
+          <div class="tag">기업멤버혜택</div>
+          <div class="title">브랜드의 지위를, 사업 성과로</div>
+          <div class="desc">업종 대표 인증부터 탑브랜드협회 회원 자격, 개인멤버 대상 노출까지.</div>
+          <a class="go" href="#/benefit/corporate">자세히 보기 →</a>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#68635A" stroke-width="1"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-4-4 3-3-2-6 5"/></svg></div>
+        <div class="body">
+          <div class="tag">개인멤버혜택</div>
+          <div class="title">검증된 선택, 한 곳에서</div>
+          <div class="desc">조사 시간과 실패 위험을 줄이는, 검증된 브랜드 큐레이션.</div>
+          <a class="go" href="#/benefit/individual">자세히 보기 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark cta-band" id="apply">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-title">우리 업종의 자리는,<br>아직 인증 대상입니다</div>
+      <p class="sec-lead">신청 자격과 절차를 확인하고, 지금 문의하세요.</p>
+    </div>
+    <form class="inquiry-form" onsubmit="return false;">
+      <div class="inquiry-row">
+        <div class="inquiry-field">
+          <label>구분</label>
+          <select>
+            <option>기업회원 문의</option>
+            <option>개인회원 문의</option>
+          </select>
+        </div>
+        <div class="inquiry-field">
+          <label>이름 / 담당자명</label>
+          <input type="text" placeholder="홍길동">
+        </div>
+      </div>
+      <div class="inquiry-row">
+        <div class="inquiry-field">
+          <label>연락처</label>
+          <input type="text" placeholder="010-0000-0000">
+        </div>
+        <div class="inquiry-field">
+          <label>이메일</label>
+          <input type="email" placeholder="you@email.com">
+        </div>
+      </div>
+      <div class="inquiry-row" style="grid-template-columns:1fr;">
+        <div class="inquiry-field">
+          <label>문의 내용</label>
+          <textarea placeholder="업종, 브랜드명 등 간단한 소개를 남겨주세요"></textarea>
+        </div>
+      </div>
+      <button class="inquiry-submit" type="submit">문의 보내기</button>
+    </form>
+  </div>
+</section>
+
+
+</div>
+
+<div class="page" id="page-about-intro" style="display:none">
+<header class="page-hero">
+  <div class="frame"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#F3EFE4" stroke-width="1"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+  <div class="wrap page-hero-inner">
+    <div class="page-eyebrow">팔라티노소개</div>
+    <h1>팔라티노 소개</h1>
+    <p>선택받은 브랜드와, 선택의 기준을 아는 사람들을 위한 인증제도입니다.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap split">
+    <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#68635A" stroke-width="1"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-4-4 3-3-2-6 5"/></svg></div>
+    <div class="copy">
+      <div class="sec-eyebrow">탄생배경</div>
+      <h2 class="sec-title">왜 팔라티노가 필요했는가</h2>
+      <p>제품력은 충분한데, 그걸 시장에 설명할 기회를 갖지 못한 기업들이 있었습니다. 수많은 광고 속에서 무엇을 골라야 할지 지친 소비자들도 있었습니다. 팔라티노는 이 두 가지 필요가 만나는 지점에서 시작됐습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-eyebrow">철학</div>
+    <h2 class="sec-title">팔라티노의 원칙·기준</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="num">01</div>
+        <div class="stance">심사를 통과해야만<br>들어올 수 있습니다</div>
+        <div class="note">누구나 가입하는 조직이 아니라, 심사를 통과한 기업만 자리를 얻습니다.</div>
+      </div>
+      <div class="pillar">
+        <div class="num">02</div>
+        <div class="stance">가입이 아니라,<br>지위를 얻습니다</div>
+        <div class="note">인증은 곧 업종을 대표하는 지위이며, 혜택은 그 지위에서 파생됩니다.</div>
+      </div>
+      <div class="pillar">
+        <div class="num">03</div>
+        <div class="stance">인증은 매년<br>다시 이루어집니다</div>
+        <div class="note">매년 자격을 다시 심사하며, 신뢰를 함께 쌓아가는 제도입니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap manifesto">
+    <div class="sec-eyebrow" style="text-align:center;">팔라티노란 무엇인가</div>
+    <p>팔라티노는 국내 중소·중견기업 브랜드를 대상으로<br>품격과 경영 철학을 심사하는 인증제도이며,<br>이 심사를 통과해 업종별 단 하나로 인증된 기업을<br>팔라티노 멤버스라 부릅니다.</p>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-eyebrow">인증에서 시작되는 흐름</div>
+    <h2 class="sec-title">신뢰는 이렇게 만들어집니다</h2>
+    <div class="flow">
+      <div class="flow-node"><div class="who">팔라티노</div><div class="val">엄격한 심사로<br>인증을 완료</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><div class="who">기업멤버스</div><div class="val">업종 대표<br>브랜드 자격 획득</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><div class="who">개인멤버스</div><div class="val">인증된 기업을<br>만나는 확신</div></div>
+    </div>
+  </div>
+</section>
+
+
+</div>
+
+<div class="page" id="page-certification" style="display:none">
+<header class="page-hero">
+  <div class="frame"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#F3EFE4" stroke-width="1"><path d="M12 3l3 5h5l-4 4 1.5 6L12 15l-5.5 3L8 12 4 8h5z"/></svg></div>
+  <div class="wrap page-hero-inner">
+    <div class="page-eyebrow">팔라티노소개</div>
+    <h1>인증방법</h1>
+    <p>누가, 어떤 기준으로, 어떤 순서로 인증하는지 투명하게 공개합니다.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">조직도</div>
+    <h2 class="sec-title">이런 사람들이 인증합니다</h2>
+    <p class="sec-lead">협회의 구성과 역할을 공개합니다. 인증은 개인이 아니라 조직이 합의한 기준으로 이루어집니다.</p>
+    <div class="org-tree">
+      <div class="org-level">
+        <div class="org-node"><div class="role">회장 · 이사회</div><div class="desc">협회 운영 총괄</div></div>
+      </div>
+      <div class="org-line"></div>
+      <div class="org-level">
+        <div class="org-node"><div class="role">인증위원회</div><div class="desc">심사 기준 수립 · 최종 인증 결정</div></div>
+      </div>
+      <div class="org-line"></div>
+      <div class="org-level">
+        <div class="org-node"><div class="role">자문단</div><div class="desc">업종별 전문 자문</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-eyebrow">인증 기준</div>
+    <h2 class="sec-title">네 가지 평가 영역</h2>
+    <div class="criteria-grid">
+      <div class="criteria-card"><div class="n">01</div><div class="t">프리미엄 정체성</div><div class="d">가격에 상응하는 품질과 경험, 독자적 기술·디자인·헤리티지</div></div>
+      <div class="criteria-card"><div class="n">02</div><div class="t">기업 건전성</div><div class="d">업력과 사업 지속성, 재무 건전성 및 품질관리 체계</div></div>
+      <div class="criteria-card"><div class="n">03</div><div class="t">대표자 품격</div><div class="d">법령·조세 준수, 거래처와 임직원에 대한 책임성</div></div>
+      <div class="criteria-card"><div class="n">04</div><div class="t">시장 대표성</div><div class="d">업종 내 인지도, 주요 거래 실적과 상징성</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">인증 절차</div>
+    <h2 class="sec-title">신청부터 인증까지</h2>
+    <div class="process">
+      <div class="process-step"><div class="n">01</div><div class="t">인증 신청</div></div>
+      <div class="process-step"><div class="n">02</div><div class="t">서류·평판 검증</div></div>
+      <div class="process-step"><div class="n">03</div><div class="t">대표자 인터뷰</div></div>
+      <div class="process-step"><div class="n">04</div><div class="t">전문위원 평가</div></div>
+      <div class="process-step"><div class="n">05</div><div class="t">최종 인증</div></div>
+      <div class="process-step"><div class="n">06</div><div class="t">기업멤버스 승인</div></div>
+      <div class="process-step"><div class="n">07</div><div class="t">탑브랜드협회 회원사 자격 및 회원 혜택 제공</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-eyebrow">인증 주기와 자격</div>
+    <h2 class="sec-title">인증은 한 번으로 끝나지 않습니다</h2>
+    <div class="cycle-stats">
+      <div class="cycle-stat"><div class="v">연 1회</div><div class="l">인증 진행 주기</div></div>
+      <div class="cycle-stat"><div class="v">1년</div><div class="l">인증 유효기간</div></div>
+      <div class="cycle-stat"><div class="v">매년</div><div class="l">갱신 인증 필요</div></div>
+    </div>
+    <div class="callout"><p><strong>자격 요건이 변경되면 팔라티노 회원에서 제외됩니다.</strong> 신청 및 비용 납부가 인증을 자동으로 보장하지 않으며, 기준을 충족해야 최종 인증됩니다.</p></div>
+  </div>
+</section>
+
+
+</div>
+
+<div class="page" id="page-partners" style="display:none">
+<header class="page-hero">
+  <div class="frame"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#F3EFE4" stroke-width="1"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+  <div class="wrap page-hero-inner">
+    <div class="page-eyebrow">협력사</div>
+    <h1>팔라티노와 함께하는 기관</h1>
+    <p>인증 체계를 함께 만들어가는 기관과, 팔라티노를 지지하는 후원기관을 소개합니다.</p>
+  </div>
+</header>
+<section>
+  <div class="wrap">
+    <div class="link-cards">
+      <a class="link-card" href="#/partners/premium-institute">
+        <div class="ph" style="color:var(--text-muted)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+        <div class="t">한국프리미엄브랜드진흥원</div>
+        <div class="go">자세히 보기 →</div>
+      </a>
+      <a class="link-card" href="#/partners/topbrand">
+        <div class="ph" style="color:var(--text-muted)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3z"/></svg></div>
+        <div class="t">탑브랜드협회</div>
+        <div class="go">자세히 보기 →</div>
+      </a>
+      <a class="link-card" href="#/partners/sponsors">
+        <div class="ph" style="color:var(--text-muted)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <div class="t">후원사</div>
+        <div class="go">자세히 보기 →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+</div>
+
+<div class="page" id="page-partners-premium" style="display:none">
+<header class="page-hero">
+  <div class="frame"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#F3EFE4" stroke-width="1"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+  <div class="wrap page-hero-inner">
+    <div class="page-eyebrow">협력사</div>
+    <h1>한국프리미엄브랜드진흥원</h1>
+    <p>팔라티노의 인증 기준을 설계하고 심사를 총괄하는 기관입니다.</p>
+  </div>
+</header>
+<section>
+  <div class="wrap split">
+    <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#68635A" stroke-width="1"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+    <div class="copy">
+      <div class="sec-eyebrow">기관 소개</div>
+      <h2 class="sec-title">프리미엄 브랜드의 기준을 연구합니다</h2>
+      <p>국내 프리미엄·명품 시장의 기준을 연구하고, 중소·중견기업 브랜드가 갖춰야 할 품격과 경쟁력을 정의하는 기관입니다. 팔라티노 인증 체계의 심사 기준 설계를 담당합니다.</p>
+    </div>
+  </div>
+</section>
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-eyebrow">주요 특징</div>
+    <h2 class="sec-title">다른 기관과 다른 점</h2>
+    <div class="feature-row">
+      <div class="feature-cell"><div class="n">01</div><div class="t">업종별 전문 자문단 운영</div></div>
+      <div class="feature-cell"><div class="n">02</div><div class="t">정량·정성 평가 기준 동시 설계</div></div>
+      <div class="feature-cell"><div class="n">03</div><div class="t">매년 기준 재검토·갱신</div></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">하고 있는 일</div>
+    <h2 class="sec-title">주요 활동</h2>
+    <div class="work-list">
+      <div class="work-item"><div class="n">01</div><div class="t">프리미엄 브랜드 평가 기준 연구·개발</div></div>
+      <div class="work-item"><div class="n">02</div><div class="t">업종별 심사위원단 구성 및 운영</div></div>
+      <div class="work-item"><div class="n">03</div><div class="t">인증 기업 사후 관리 및 갱신 심사</div></div>
+    </div>
+  </div>
+</section>
+<section class="dark">
+  <div class="wrap">
+    <span class="placeholder-tag">내용 가안 · 확정 필요</span>
+    <div class="sec-eyebrow">팔라티노 인증과의 연계성</div>
+    <h2 class="sec-title">인증 기준의 설계자</h2>
+    <p class="sec-lead">팔라티노 인증방법 페이지의 심사 기준과 절차는 한국프리미엄브랜드진흥원이 설계합니다. 인증위원회 구성과 평가 항목의 객관성을 책임집니다.</p>
+  </div>
+</section>
+
+
+</div>
+
+<div class="page" id="page-partners-topbrand" style="display:none">
+<header class="page-hero">
+  <div class="frame"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#F3EFE4" stroke-width="1"><path d="M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3z"/></svg></div>
+  <div class="wrap page-hero-inner">
+    <div class="page-eyebrow">협력사</div>
+    <h1>탑브랜드협회</h1>
+    <p>인증된 기업에게 공식 회원사 자격과 실질적 혜택을 부여하는 협회입니다.</p>
+  </div>
+</header>
+<section>
+  <div class="wrap split">
+    <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#68635A" stroke-width="1"><path d="M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3z"/></svg></div>
+    <div class="copy">
+      <div class="sec-eyebrow">기관 소개</div>
+      <h2 class="sec-title">인증된 기업의 공식 자격을 관리합니다</h2>
+      <p>팔라티노 인증을 통과한 기업에게 정식 회원사 자격을 부여하고, 회원사 네트워크와 혜택을 운영하는 협회입니다. 인증 이후의 실질적인 활동을 담당합니다.</p>
+    </div>
+  </div>
+</section>
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-eyebrow">주요 특징</div>
+    <h2 class="sec-title">다른 기관과 다른 점</h2>
+    <div class="feature-row">
+      <div class="feature-cell"><div class="n">01</div><div class="t">업종당 단 하나, 회원사 자격 부여</div></div>
+      <div class="feature-cell"><div class="n">02</div><div class="t">회원사 간 비즈니스 네트워크 운영</div></div>
+      <div class="feature-cell"><div class="n">03</div><div class="t">개인멤버스 대상 큐레이션 노출 연결</div></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">하고 있는 일</div>
+    <h2 class="sec-title">주요 활동</h2>
+    <div class="work-list">
+      <div class="work-item"><div class="n">01</div><div class="t">인증 기업 회원사 자격 발급 및 인증 표식 관리</div></div>
+      <div class="work-item"><div class="n">02</div><div class="t">회원사 대표자 커뮤니티 운영</div></div>
+      <div class="work-item"><div class="n">03</div><div class="t">개인멤버스 대상 회원사 노출·연결</div></div>
+    </div>
+  </div>
+</section>
+<section class="dark">
+  <div class="wrap">
+    <span class="placeholder-tag">내용 가안 · 확정 필요</span>
+    <div class="sec-eyebrow">팔라티노 인증과의 연계성</div>
+    <h2 class="sec-title">인증 이후를 책임집니다</h2>
+    <p class="sec-lead">한국프리미엄브랜드진흥원의 심사를 통과한 기업은, 탑브랜드협회를 통해 정식 회원사 자격과 멤버스혜택을 받습니다.</p>
+  </div>
+</section>
+
+
+</div>
+
+<div class="page" id="page-partners-sponsors" style="display:none">
+<header class="page-hero">
+  <div class="frame"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#F3EFE4" stroke-width="1"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div>
+  <div class="wrap page-hero-inner">
+    <div class="page-eyebrow">협력사</div>
+    <h1>후원사</h1>
+    <p>팔라티노를 지지하는 후원기관입니다.</p>
+  </div>
+</header>
+<section class="dark">
+  <div class="wrap">
+    <div class="sponsor-list">
+      <div class="sponsor-item"><div class="ph" style="color:var(--on-dark-muted)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div><div class="name">국회 산업통상자원중소벤처기업위원회</div></div>
+      <div class="sponsor-item"><div class="ph" style="color:var(--on-dark-muted)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div><div class="name">국회언론인연대회의</div></div>
+      <div class="sponsor-item"><div class="ph" style="color:var(--on-dark-muted)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div><div class="name">강소일보</div></div>
+    </div>
+    <div class="callout">후원은 행사·사업에 대한 지원이며, 개별 인증 기업의 품질을 보증하는 것은 아닙니다.</div>
+  </div>
+</section>
+
+
+</div>
+
+
+<div class="page" id="page-benefit-corp" style="display:none">
+<header class="page-hero">
+  <div class="frame"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#F3EFE4" stroke-width="1"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+  <div class="wrap page-hero-inner">
+    <div class="page-eyebrow">멤버스혜택</div>
+    <h1>기업멤버혜택</h1>
+    <p>브랜드의 지위를, 사업 성과로 연결합니다.</p>
+  </div>
+</header>
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">혜택</div>
+    <h2 class="sec-title">다섯 가지 혜택</h2>
+    <div class="feature-row" style="grid-template-columns:repeat(5,1fr);">
+      <div class="feature-cell"><div class="n">01</div><div class="t">인증 및 지위 부여</div></div>
+      <div class="feature-cell"><div class="n">02</div><div class="t">협회 회원 자격</div></div>
+      <div class="feature-cell"><div class="n">03</div><div class="t">인증 표식</div></div>
+      <div class="feature-cell"><div class="n">04</div><div class="t">비즈니스 네트워크</div></div>
+      <div class="feature-cell"><div class="n">05</div><div class="t">개인멤버 대상 노출</div></div>
+    </div>
+  </div>
+</section>
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-eyebrow">문제 → 가치</div>
+    <h2 class="sec-title">"나도 속하고 싶다"고 느끼는 이유</h2>
+    <div class="pair-list" style="margin-top:36px;">
+      <div class="pair"><div class="problem">프리미엄을 스스로 주장해야 했던 어려움</div><div class="value">제3자 심사와 회원 자격을 통한 신뢰 근거</div></div>
+      <div class="pair"><div class="problem">가격이 비싸다는 반응</div><div class="value">품질과 차별성을 설명하는 공통 기준</div></div>
+      <div class="pair"><div class="problem">유통사 협상력이 부족한 상황</div><div class="value">검증된 회원사 지위와 네트워크</div></div>
+      <div class="pair"><div class="problem">좋은 파트너를 찾기 어려움</div><div class="value">업종별 우수 기업 간 연결</div></div>
+      <div class="pair"><div class="problem">대표자로서 느끼는 고립감</div><div class="value">수준이 맞는 대표자 커뮤니티</div></div>
+      <div class="pair"><div class="problem">소비자에게 발견되기 어려운 구조</div><div class="value">개인멤버 대상 큐레이션과 노출</div></div>
+    </div>
+    <a class="btn btn-primary" style="margin-top:44px;" href="#/apply/corporate">기업회원 신청</a>
+  </div>
+</section>
+
+</div>
+
+<div class="page" id="page-benefit-indiv" style="display:none">
+<header class="page-hero">
+  <div class="frame"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#F3EFE4" stroke-width="1"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-4-4 3-3-2-6 5"/></svg></div>
+  <div class="wrap page-hero-inner">
+    <div class="page-eyebrow">멤버스혜택</div>
+    <h1>개인멤버혜택</h1>
+    <p>검증된 선택, 한 곳에서 만나세요.</p>
+  </div>
+</header>
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-eyebrow">혜택</div>
+    <h2 class="sec-title">세 가지 층위</h2>
+    <div class="pillars">
+      <div class="pillar"><div class="num">01</div><div class="stance">선택 비용 절감</div><div class="note">무엇을 살지 조사하는 시간을 줄입니다.</div></div>
+      <div class="pillar"><div class="num">02</div><div class="stance">실패 위험 감소</div><div class="note">일정 기준을 통과한 브랜드만 제시합니다.</div></div>
+      <div class="pillar"><div class="num">03</div><div class="stance">회원 전용 경험</div><div class="note">혜택, 초청, 신제품, 프라이빗 행사.</div></div>
+    </div>
+    <a class="btn btn-primary" style="margin-top:44px;" href="#/apply/individual">개인회원 신청</a>
+  </div>
+</section>
+
+</div>
+
+<div class="page" id="page-members-intro" style="display:none">
+<header class="page-hero">
+  <div class="frame"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#F3EFE4" stroke-width="1"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+  <div class="wrap page-hero-inner">
+    <div class="page-eyebrow">기업멤버 소개</div>
+    <h1>기업멤버 소개</h1>
+    <p>업종별, 연도별로 활동해 온 팔라티노 멤버스입니다.</p>
+  </div>
+</header>
+<section class="dark">
+  <div class="wrap">
+    <div class="year-tabs">
+      <button class="year-tab active">2027</button>
+      <button class="year-tab">2028</button>
+    </div>
+    <div class="chip-row">
+      <span class="chip active">전체</span>
+      <span class="chip">리빙·홈퍼니싱</span><span class="chip">뷰티·코스메틱</span><span class="chip">패션·잡화</span><span class="chip">주얼리·시계</span><span class="chip">F&amp;B·외식</span><span class="chip">헬스&amp;웰니스</span><span class="chip">웨딩·이벤트</span><span class="chip">인테리어·건축자재</span>
+    </div>
+    <div class="brand-grid">
+      <div class="brand-card"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#8B8579" stroke-width="1"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div><div class="info"><div class="name">인증 예정</div><div class="meta">리빙·홈퍼니싱 · 2027</div></div></div><div class="brand-card"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#8B8579" stroke-width="1"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div><div class="info"><div class="name">인증 예정</div><div class="meta">뷰티·코스메틱 · 2027</div></div></div><div class="brand-card"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#8B8579" stroke-width="1"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div><div class="info"><div class="name">인증 예정</div><div class="meta">패션·잡화 · 2027</div></div></div><div class="brand-card"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#8B8579" stroke-width="1"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div><div class="info"><div class="name">인증 예정</div><div class="meta">주얼리·시계 · 2027</div></div></div><div class="brand-card"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#8B8579" stroke-width="1"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div><div class="info"><div class="name">인증 예정</div><div class="meta">F&amp;B·외식 · 2027</div></div></div><div class="brand-card"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#8B8579" stroke-width="1"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div><div class="info"><div class="name">인증 예정</div><div class="meta">헬스&amp;웰니스 · 2027</div></div></div><div class="brand-card"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#8B8579" stroke-width="1"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div><div class="info"><div class="name">인증 예정</div><div class="meta">웨딩·이벤트 · 2027</div></div></div><div class="brand-card"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#8B8579" stroke-width="1"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div><div class="info"><div class="name">인증 예정</div><div class="meta">인테리어·건축자재 · 2027</div></div></div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="page" id="page-apply-corp" style="display:none">
+<header class="page-hero">
+  <div class="frame"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#F3EFE4" stroke-width="1"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-4-4 3-3-2-6 5"/></svg></div>
+  <div class="wrap page-hero-inner">
+    <div class="page-eyebrow">멤버스 신청</div>
+    <h1>기업회원</h1>
+    <p>우리 업종의 자리는, 아직 인증 대상입니다.</p>
+  </div>
+</header>
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">신청 자격 요건</div>
+    <h2 class="sec-title">신청 전 확인 사항</h2>
+    <div class="req-list">
+      <div class="req-item"><div class="k">기업 규모</div><div class="v">대기업 제외, 국내 중소·중견기업 기준 — 세부 요건 확정 예정</div></div>
+      <div class="req-item"><div class="k">브랜드 요건</div><div class="v">자체 브랜드 보유, 최소 업력 기준 등 — 확정 예정</div></div>
+      <div class="req-item"><div class="k">업종 해당 여부</div><div class="v">업종분류표상 14개 대분류 중 하나에 해당해야 합니다</div></div>
+      <div class="req-item"><div class="k">제출 서류</div><div class="v">사업자등록증, 재무자료, 브랜드 소개 자료 등 — 목록 확정 예정</div></div>
+    </div>
+  </div>
+</section>
+<section class="dark">
+  <div class="wrap">
+    <div class="callout">신청 및 비용 납부가 인증을 자동으로 보장하지 않으며, 기준을 충족해야 최종 인증됩니다.</div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">신청서</div>
+    <h2 class="sec-title">기업회원 인증 신청</h2>
+    <form class="inquiry-form" style="margin-left:0; margin-top:36px;" onsubmit="return false;">
+      <div class="inquiry-row">
+        <div class="inquiry-field"><label style="color:var(--text-muted)">회사명</label><input style="color:var(--text); border-color:var(--line);" type="text" placeholder="주식회사 팔라티노"></div>
+        <div class="inquiry-field"><label style="color:var(--text-muted)">대표자명</label><input style="color:var(--text); border-color:var(--line);" type="text" placeholder="홍길동"></div>
+      </div>
+      <div class="inquiry-row">
+        <div class="inquiry-field"><label style="color:var(--text-muted)">업종</label><input style="color:var(--text); border-color:var(--line);" type="text" placeholder="예: 뷰티·코스메틱"></div>
+        <div class="inquiry-field"><label style="color:var(--text-muted)">연락처</label><input style="color:var(--text); border-color:var(--line);" type="text" placeholder="010-0000-0000"></div>
+      </div>
+      <div class="inquiry-row" style="grid-template-columns:1fr;">
+        <div class="inquiry-field"><label style="color:var(--text-muted)">브랜드 소개</label><textarea style="color:var(--text); border-color:var(--line);" placeholder="브랜드 및 사업 현황을 간단히 소개해 주세요"></textarea></div>
+      </div>
+      <button class="inquiry-submit" type="submit">신청서 제출</button>
+    </form>
+  </div>
+</section>
+
+</div>
+
+<div class="page" id="page-apply-indiv" style="display:none">
+<header class="page-hero">
+  <div class="frame"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#F3EFE4" stroke-width="1"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-4-4 3-3-2-6 5"/></svg></div>
+  <div class="wrap page-hero-inner">
+    <div class="page-eyebrow">멤버스 신청</div>
+    <h1>개인회원</h1>
+    <p>수많은 광고 대신, 검증된 하나를 만나세요.</p>
+  </div>
+</header>
+<section class="dark">
+  <div class="wrap split">
+    <div class="price-card">
+      <div class="amount">연 100,000<small>원</small></div>
+      <ul>
+        <li>업종별 검증 브랜드 큐레이션</li>
+        <li>회원 전용 혜택 및 초청 행사</li>
+        <li>신제품 프라이빗 프리뷰</li>
+      </ul>
+    </div>
+    <form class="inquiry-form" style="margin:0;" onsubmit="return false;">
+      <div class="inquiry-row">
+        <div class="inquiry-field"><label>이름</label><input type="text" placeholder="홍길동"></div>
+        <div class="inquiry-field"><label>이메일</label><input type="email" placeholder="you@email.com"></div>
+      </div>
+      <div class="inquiry-row" style="grid-template-columns:1fr;">
+        <div class="inquiry-field"><label>연락처</label><input type="text" placeholder="010-0000-0000"></div>
+      </div>
+      <div class="inquiry-row" style="grid-template-columns:1fr;">
+        <div class="inquiry-field"><label>관심 업종</label><input type="text" placeholder="예: 뷰티·코스메틱, F&amp;B"></div>
+      </div>
+      <button class="inquiry-submit" type="submit">개인회원 신청하기</button>
+    </form>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">팔라티노 멤버스</div>
+        <p style="font-size:12.5px; line-height:1.8; max-width:260px;">엄격한 기준으로 선별된 기업만 모이는 인증제도</p>
+      </div>
+      <div class="footer-col"><h4>팔라티노소개</h4><a href="#/about/intro">팔라티노 소개</a><a href="#/about/certification">인증방법</a></div>
+      <div class="footer-col"><h4>협력사</h4><a href="#/partners/premium-institute">한국프리미엄브랜드진흥원</a><a href="#/partners/topbrand">탑브랜드협회</a><a href="#/partners/sponsors">후원사</a></div>
+      <div class="footer-col"><h4>멤버스혜택</h4><a href="#/benefit/corporate">기업멤버혜택</a><a href="#/benefit/individual">개인멤버혜택</a></div>
+      <div class="footer-col"><h4>멤버스 신청</h4><a href="#/apply/corporate">기업회원</a><a href="#/apply/individual">개인회원</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2027 Palatino Members. All rights reserved.</span>
+      <span>상호 · 사업자등록번호 · 주소 등 법정 표기 예정</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  var ROUTE_TO_PAGE = {
+    '/': 'home',
+    '/about/intro': 'about-intro',
+    '/about/certification': 'certification',
+    '/partners': 'partners',
+    '/partners/premium-institute': 'partners-premium',
+    '/partners/topbrand': 'partners-topbrand',
+    '/partners/sponsors': 'partners-sponsors',
+    '/benefit/corporate': 'benefit-corp',
+    '/benefit/individual': 'benefit-indiv',
+    '/members/intro': 'members-intro',
+    '/apply/corporate': 'apply-corp',
+    '/apply/individual': 'apply-indiv'
+  };
+  function currentRoute(){
+    var h = location.hash.replace(/^#/, '');
+    return h === '' ? '/' : h;
+  }
+  function render(){
+    var route = currentRoute();
+    var pageKey = ROUTE_TO_PAGE[route] || 'home';
+    document.querySelectorAll('.page').forEach(function(el){ el.style.display = 'none'; });
+    var target = document.getElementById('page-' + pageKey);
+    if (target) target.style.display = 'block';
+    document.querySelectorAll('.gnb-link, .gnb-drop a, .fm-sub a').forEach(function(a){
+      var r = a.getAttribute('data-route');
+      var isOn = false;
+      if (r) { isOn = r.split(',').indexOf(route) !== -1; }
+      else { isOn = (a.getAttribute('href') === '#' + route); }
+      a.classList.toggle('on', isOn);
+    });
+    window.scrollTo(0,0);
+    closeMenu();
+  }
+  window.addEventListener('hashchange', render);
+  window.addEventListener('DOMContentLoaded', render);
+
+  var header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', function(){
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+  var menuOpen = document.getElementById('menuOpen'), menuClose = document.getElementById('menuClose'), fullMenu = document.getElementById('fullMenu');
+  function openMenu(){ fullMenu.classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeMenu(){ fullMenu.classList.remove('open'); document.body.style.overflow=''; }
+  if (menuOpen) menuOpen.addEventListener('click', openMenu);
+  if (menuClose) menuClose.addEventListener('click', closeMenu);
+</script>
+
+</body>
+</html>
