@@ -1,5 +1,6 @@
 import Link from "next/link";
-import InquiryForm from "./components/InquiryForm";
+import MembersCarousel from "./components/MembersCarousel";
+import CtaBand from "./components/CtaBand";
 
 export const metadata = {
   title: "팔라티노 멤버스",
@@ -33,53 +34,34 @@ export default function HomePage() {
 
       <section>
         <div className="wrap intro-copy">
-          <div style={{ color: "var(--brass)", fontSize: "13px", marginBottom: "18px" }}>
-            팔라티노란
+          <div style={{ fontSize: "50px", fontWeight: 700, marginBottom: "18px" }}>
+            팔라티노란?
           </div>
-          <p>
-            팔라티노는 국내 중소·중견기업 브랜드를 대상으로
-            <br />
-            품격과 경영 철학을 심사하는 인증제도이며,
-            <br />
-            이 심사를 통과해 업종별 단 하나로 인증된 기업을
-            <br />
-            팔라티노 멤버스라 부릅니다.
-          </p>
+          <p>팔라티노는 국내 중소·중견기업 브랜드를 대상으로 품격과 경영 철학을 심사하는 인증제도이며,</p>
+          <p>이 심사를 통과해 업종별 단 하나로 인증된 기업을 팔라티노 멤버스라 부릅니다.</p>
           <Link className="sec-link" href="/about/intro">
             팔라티노 소개 자세히 보기
           </Link>
         </div>
       </section>
 
-      <section>
+      <div className="wide-img-band">
+        <div className="ph wide-img-ph">
+          <span>[이미지] 팔라티노 대표 비주얼 · 16:4</span>
+        </div>
+      </div>
+
+      <section className="full-sec">
         <div className="wrap">
           <div className="sec-head">
             <div className="sec-title">인증된 팔라티노 멤버스</div>
             <p className="sec-lead">업종당 단 하나, 심사를 통과한 기업만 이 자리에 오릅니다.</p>
           </div>
-          <div className="logo-strip" style={{ justifyContent: "center" }}>
-            {["뷰티·코스메틱", "F&B·외식", "웨딩·이벤트", "주얼리·시계", "리빙·홈퍼니싱"].map(
-              (cap) => (
-                <div className="logo-card" key={cap}>
-                  <div className="ph">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#8B8579" strokeWidth="1">
-                      <circle cx="12" cy="12" r="9" />
-                    </svg>
-                  </div>
-                  <div className="cap">{cap}</div>
-                </div>
-              )
-            )}
-          </div>
-          <div style={{ textAlign: "center" }}>
-            <Link className="sec-link" href="/members/intro">
-              기업멤버 전체 보기
-            </Link>
-          </div>
+          <MembersCarousel footerLink={<Link className="sec-link" href="/members/intro">기업멤버 전체 보기</Link>} />
         </div>
       </section>
 
-      <section id="benefit">
+      <section id="benefit" className="benefit-sec">
         <div className="wrap">
           <div className="sec-head">
             <div className="sec-title">멤버스혜택</div>
@@ -161,19 +143,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="cta-band" id="apply">
-        <div className="wrap">
-          <div className="sec-head">
-            <div className="sec-title">
-              우리 업종의 자리는,
-              <br />
-              아직 인증 대상입니다
-            </div>
-            <p className="sec-lead">신청 자격과 절차를 확인하고, 지금 문의하세요.</p>
-          </div>
-          <InquiryForm />
-        </div>
-      </section>
+      <CtaBand />
     </>
   );
 }

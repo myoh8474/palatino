@@ -9,8 +9,9 @@ export default function PremiumInstitutePage() {
       <SubVisual />
       <SubPageHeader
         label="Partners"
-        title="한국프리미엄브랜드진흥원"
-        subtitle="팔라티노의 인증 기준을 설계하고 심사를 총괄하는 기관입니다."
+        supertitle="한국프리미엄브랜드진흥원"
+        title="인증 기준의 설계자"
+        subtitle="팔라티노 인증의 심사 기준과 절차를 설계하고, 인증위원회 구성과 평가 항목의 객관성을 책임집니다."
       />
       <section>
         <div className="wrap split">
@@ -36,16 +37,25 @@ export default function PremiumInstitutePage() {
           <h2 className="sec-title">다른 기관과 다른 점</h2>
           <div className="feature-row">
             <div className="feature-cell">
-              <div className="n">01</div>
-              <div className="t">업종별 전문 자문단 운영</div>
+              <div className="feature-img ph"><span>[이미지] 업종별 자문단 · 4:3</span></div>
+              <div className="feature-body">
+                <div className="n">01</div>
+                <div className="t">업종별 전문 자문단 운영</div>
+              </div>
             </div>
             <div className="feature-cell">
-              <div className="n">02</div>
-              <div className="t">정량·정성 평가 기준 동시 설계</div>
+              <div className="feature-img ph"><span>[이미지] 평가 기준 설계 · 4:3</span></div>
+              <div className="feature-body">
+                <div className="n">02</div>
+                <div className="t">정량·정성 평가 기준 동시 설계</div>
+              </div>
             </div>
             <div className="feature-cell">
-              <div className="n">03</div>
-              <div className="t">매년 기준 재검토·갱신</div>
+              <div className="feature-img ph"><span>[이미지] 기준 재검토 · 4:3</span></div>
+              <div className="feature-body">
+                <div className="n">03</div>
+                <div className="t">매년 기준 재검토·갱신</div>
+              </div>
             </div>
           </div>
         </div>
@@ -54,31 +64,29 @@ export default function PremiumInstitutePage() {
         <div className="wrap">
           <div className="sec-eyebrow">하고 있는 일</div>
           <h2 className="sec-title">주요 활동</h2>
-          <div className="work-list">
-            <div className="work-item">
-              <div className="n">01</div>
-              <div className="t">프리미엄 브랜드 평가 기준 연구·개발</div>
+          <div className="feature-row">
+            <div className="feature-cell">
+              <div className="feature-img ph"><span>[이미지] 평가 기준 연구 · 4:3</span></div>
+              <div className="feature-body">
+                <div className="n">01</div>
+                <div className="t">프리미엄 브랜드 평가 기준 연구·개발</div>
+              </div>
             </div>
-            <div className="work-item">
-              <div className="n">02</div>
-              <div className="t">업종별 심사위원단 구성 및 운영</div>
+            <div className="feature-cell">
+              <div className="feature-img ph"><span>[이미지] 심사위원단 운영 · 4:3</span></div>
+              <div className="feature-body">
+                <div className="n">02</div>
+                <div className="t">업종별 심사위원단 구성 및 운영</div>
+              </div>
             </div>
-            <div className="work-item">
-              <div className="n">03</div>
-              <div className="t">인증 기업 사후 관리 및 갱신 심사</div>
+            <div className="feature-cell">
+              <div className="feature-img ph"><span>[이미지] 사후 관리 · 4:3</span></div>
+              <div className="feature-body">
+                <div className="n">03</div>
+                <div className="t">인증 기업 사후 관리 및 갱신 심사</div>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-      <section>
-        <div className="wrap">
-          <span className="placeholder-tag">내용 가안 · 확정 필요</span>
-          <div className="sec-eyebrow">팔라티노 인증과의 연계성</div>
-          <h2 className="sec-title">인증 기준의 설계자</h2>
-          <p className="sec-lead">
-            팔라티노 인증안내 페이지의 심사 기준과 절차는 한국프리미엄브랜드진흥원이 설계합니다.
-            인증위원회 구성과 평가 항목의 객관성을 책임집니다.
-          </p>
         </div>
       </section>
     </>

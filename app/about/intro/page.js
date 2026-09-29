@@ -1,5 +1,6 @@
 import SubVisual from "../../components/SubVisual";
 import SubPageHeader from "../../components/SubPageHeader";
+import CycleInfographic from "../../components/CycleInfographic";
 
 export const metadata = { title: "팔라티노 소개 | 팔라티노 멤버스" };
 
@@ -10,7 +11,7 @@ export default function AboutIntroPage() {
       <SubPageHeader
         label="Introduction"
         title="팔라티노 소개"
-        subtitle="선택받은 브랜드와, 선택의 기준을 아는 사람들을 위한 인증제도입니다."
+        subtitle="팔라티노는 국내 중소·중견기업 브랜드를 대상으로 품격과 경영 철학을 심사하는 인증제도이며, 이 심사를 통과해 업종별 단 하나로 인증된 기업을 팔라티노 멤버스라 부릅니다."
       />
 
       <section>
@@ -36,8 +37,8 @@ export default function AboutIntroPage() {
 
       <section>
         <div className="wrap">
-          <div className="sec-eyebrow">철학</div>
-          <h2 className="sec-title">팔라티노의 원칙·기준</h2>
+          <div className="sec-eyebrow" style={{ textAlign:"center" }}>철학</div>
+          <h2 className="sec-title" style={{ textAlign:"center" }}>팔라티노의 원칙·기준</h2>
           <div className="pillars">
             <div className="pillar">
               <div className="num">01</div>
@@ -75,54 +76,10 @@ export default function AboutIntroPage() {
       </section>
 
       <section>
-        <div className="wrap manifesto">
-          <div className="sec-eyebrow" style={{ textAlign: "center" }}>
-            팔라티노란 무엇인가
-          </div>
-          <p>
-            팔라티노는 국내 중소·중견기업 브랜드를 대상으로
-            <br />
-            품격과 경영 철학을 심사하는 인증제도이며,
-            <br />
-            이 심사를 통과해 업종별 단 하나로 인증된 기업을
-            <br />
-            팔라티노 멤버스라 부릅니다.
-          </p>
-        </div>
-      </section>
-
-      <section>
         <div className="wrap">
-          <div className="sec-eyebrow">인증에서 시작되는 흐름</div>
-          <h2 className="sec-title">신뢰는 이렇게 만들어집니다</h2>
-          <div className="flow">
-            <div className="flow-node">
-              <div className="who">팔라티노</div>
-              <div className="val">
-                엄격한 심사로
-                <br />
-                인증을 완료
-              </div>
-            </div>
-            <div className="flow-arrow">→</div>
-            <div className="flow-node">
-              <div className="who">기업멤버스</div>
-              <div className="val">
-                업종 대표
-                <br />
-                브랜드 자격 획득
-              </div>
-            </div>
-            <div className="flow-arrow">→</div>
-            <div className="flow-node">
-              <div className="who">개인멤버스</div>
-              <div className="val">
-                인증된 기업을
-                <br />
-                만나는 확신
-              </div>
-            </div>
-          </div>
+          <div className="sec-eyebrow" style={{ textAlign:"center" }}>인증에서 시작되는 흐름</div>
+          <h2 className="sec-title" style={{ textAlign:"center" }}>신뢰는 이렇게 만들어집니다</h2>
+          <CycleInfographic />
         </div>
       </section>
     </>

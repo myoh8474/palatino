@@ -1,23 +1,8 @@
 "use client";
 
 import { useState } from "react";
-
-const YEARS = ["2027", "2028"];
-
-const CATEGORIES = [
-  { label: "리빙·홈퍼니싱", subs: ["가구", "침구", "생활용품"] },
-  { label: "뷰티·코스메틱", subs: ["스킨케어", "색조", "헤어"] },
-  { label: "패션·잡화", subs: ["의류", "가방", "슈즈"] },
-  { label: "주얼리·시계", subs: ["주얼리", "시계"] },
-  { label: "F&B·외식", subs: ["레스토랑", "디저트·베이커리", "카페"] },
-  { label: "헬스&웰니스", subs: ["피트니스", "스파", "뷰티케어샵"] },
-  { label: "웨딩·이벤트", subs: ["웨딩홀", "웨딩플래닝", "스튜디오"] },
-  { label: "인테리어·건축자재", subs: ["인테리어 시공", "마감재"] },
-];
-
-const BRANDS = CATEGORIES.flatMap((cat) =>
-  cat.subs.map((sub) => ({ year: "2027", industry: cat.label, sub, name: "브랜드명 입력", logo: null }))
-);
+import Link from "next/link";
+import { YEARS, CATEGORIES, BRANDS, getBrandSlug } from "../data/brands";
 
 export default function MembersFilter() {
   const [year, setYear] = useState(YEARS[0]);
@@ -41,8 +26,7 @@ export default function MembersFilter() {
       (search === "" || b.name.includes(search))
   );
 
-  const COLUMNS = 4;
-  const emptySlotCount = filtered.length > 0 ? (COLUMNS - (filtered.length % COLUMNS)) % COLUMNS : 0;
+  const COLUMNS = 3;
 
   return (
     <>
@@ -152,7 +136,7 @@ export default function MembersFilter() {
       {filtered.length > 0 ? (
         <div className="brand-grid">
           {filtered.map((b, i) => (
-            <div className="brand-card" key={`${b.industry}-${b.sub}-${i}`}>
+            <Link href={`/members/${getBrandSlug(b)}`} className="brand-card" key={`${b.industry}-${b.sub}-${i}`}>
               <div className="brand-card-img">
                 {b.logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -167,19 +151,9 @@ export default function MembersFilter() {
               <div className="brand-card-body">
                 <div className="brand-badge">{b.industry}</div>
                 <div className="brand-name">{b.name}</div>
-                <div className="brand-meta">{b.sub} · {b.year} 인증</div>
+                <div className="brand-meta">{b.sub} · {b.year} 인증 · {b.consecutive}년 연속</div>
               </div>
-            </div>
-          ))}
-          {Array.from({ length: emptySlotCount }).map((_, i) => (
-            <div className="brand-card empty" key={`empty-${i}`}>
-              <div className="brand-card-img empty-img" />
-              <div className="brand-card-body">
-                <div className="brand-badge" style={{ color: "var(--text-muted)" }}>모집 중</div>
-                <div className="brand-name" style={{ color: "var(--text-muted)", fontFamily: "var(--sans)", fontWeight: 400 }}>모집 예정</div>
-                <div className="brand-meta">다음 심사에서 공개됩니다</div>
-              </div>
-            </div>
+            </Link>
           ))}
         </div>
       ) : (

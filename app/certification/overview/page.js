@@ -1,8 +1,7 @@
-import { Fragment } from "react";
 import SubVisual from "../../components/SubVisual";
 import SubPageHeader from "../../components/SubPageHeader";
 import Reveal from "../../components/Reveal";
-import ContactBox from "../../components/ContactBox";
+import CtaBand from "../../components/CtaBand";
 
 export const metadata = { title: "인증개요 | 팔라티노 멤버스" };
 
@@ -14,53 +13,33 @@ const INTRO_PARAGRAPHS = [
 
 const TARGETS = [
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
-        <path d="M4 21V8l8-5 8 5v13" />
-        <path d="M9 21v-6h6v6" />
-      </svg>
-    ),
+    img: "신청 자격 대표 이미지 · 4:3",
     title: "국내 중소·중견기업",
     desc: "대기업을 제외한 자체 브랜드 보유 기업",
   },
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
-        <rect x="3" y="5" width="18" height="14" rx="1" />
-        <circle cx="8.5" cy="10.5" r="1.5" />
-        <path d="M21 15l-5-4-4 3-3-2-6 5" />
-      </svg>
-    ),
+    img: "업종 대표 브랜드 이미지 · 4:3",
     title: "업종 대표 브랜드",
     desc: "각 업종을 대표할 수 있는 단 하나의 브랜드",
   },
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 3" />
-      </svg>
-    ),
+    img: "업력 안정성 이미지 · 4:3",
     title: "최소 업력 충족 기업",
     desc: "일정 기간 이상 안정적으로 운영된 브랜드",
   },
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
-        <path d="M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3z" />
-      </svg>
-    ),
+    img: "자체 브랜드 이미지 · 4:3",
     title: "자체 브랜드 보유 기업",
     desc: "OEM이 아닌 고유 브랜드를 운영하는 기업",
   },
 ];
 
 const PROCESS_STEPS = [
-  { n: "01", t: "신청", d: "온라인으로 인증 신청서를 제출합니다." },
-  { n: "02", t: "서류 검토", d: "제출 서류의 진위와 자격 요건을 확인합니다." },
-  { n: "03", t: "현장 심사", d: "전문위원이 현장을 방문해 실사를 진행합니다." },
-  { n: "04", t: "위원회 승인", d: "인증위원회가 최종 심의·의결합니다." },
-  { n: "05", t: "인증서 발급", d: "팔라티노 인증서와 인증 표식을 발급합니다." },
+  { n: "01", t: "신청", d: "온라인으로 인증 신청서를 제출합니다.", img: "신청 단계 이미지 · 1:1" },
+  { n: "02", t: "서류 검토", d: "제출 서류의 진위와 자격 요건을 확인합니다.", img: "서류 검토 이미지 · 1:1" },
+  { n: "03", t: "현장 심사", d: "전문위원이 현장을 방문해 실사를 진행합니다.", img: "현장 심사 이미지 · 1:1" },
+  { n: "04", t: "위원회 승인", d: "인증위원회가 최종 심의·의결합니다.", img: "위원회 심의 이미지 · 1:1" },
+  { n: "05", t: "인증서 발급", d: "팔라티노 인증서와 인증 표식을 발급합니다.", img: "인증서 발급 이미지 · 1:1" },
 ];
 
 export default function CertificationOverviewPage() {
@@ -76,20 +55,11 @@ export default function CertificationOverviewPage() {
       <section>
         <div className="wrap">
           <Reveal>
-            <div className="split">
-              <div className="ph">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#68635A" strokeWidth="1">
-                  <path d="M12 3l3 5h5l-4 4 1.5 6L12 15l-5.5 3L8 12 4 8h5z" />
-                </svg>
-              </div>
-              <div className="copy">
-                <div className="sec-eyebrow">인증 소개</div>
-                <h2 className="sec-title">품격을 증명하는 절차, 팔라티노 인증</h2>
-                {INTRO_PARAGRAPHS.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
-            </div>
+            <div className="sec-eyebrow">인증 소개</div>
+            <h2 className="sec-title">품격을 증명하는 절차, 팔라티노 인증</h2>
+            {INTRO_PARAGRAPHS.map((p) => (
+              <p key={p} style={{ marginTop:"16px", fontSize:"var(--t-lead)", color:"var(--text-muted)", lineHeight:1.8 }}>{p}</p>
+            ))}
           </Reveal>
         </div>
       </section>
@@ -97,14 +67,16 @@ export default function CertificationOverviewPage() {
       <section>
         <div className="wrap">
           <Reveal>
-            <div className="sec-eyebrow">인증 대상</div>
-            <h2 className="sec-title">이런 기업이 신청할 수 있습니다</h2>
-            <div className="feature-row" style={{ gridTemplateColumns: `repeat(${TARGETS.length},1fr)` }}>
+            <div className="sec-eyebrow" style={{ textAlign:"center" }}>인증 대상</div>
+            <h2 className="sec-title" style={{ textAlign:"center" }}>이런 기업이 신청할 수 있습니다</h2>
+            <div className="target-grid">
               {TARGETS.map((item) => (
-                <div className="feature-cell" key={item.title}>
-                  <div className="n">{item.icon}</div>
-                  <div className="t">{item.title}</div>
-                  <div className="d">{item.desc}</div>
+                <div className="target-card" key={item.title}>
+                  <div className="target-img ph"><span>[이미지] {item.img}</span></div>
+                  <div className="target-body">
+                    <div className="target-title">{item.title}</div>
+                    <div className="target-desc">{item.desc}</div>
+                  </div>
                 </div>
               ))}
             </div>
@@ -115,31 +87,26 @@ export default function CertificationOverviewPage() {
       <section>
         <div className="wrap">
           <Reveal>
-            <div className="sec-eyebrow">인증 절차</div>
-            <h2 className="sec-title">신청부터 인증서 발급까지</h2>
-            <div className="flow flow-tight">
+            <div className="sec-eyebrow" style={{ textAlign:"center" }}>인증 절차</div>
+            <h2 className="sec-title" style={{ textAlign:"center" }}>신청부터 인증서 발급까지</h2>
+            <div className="process-grid">
               {PROCESS_STEPS.map((step, i) => (
-                <Fragment key={step.n}>
-                  <div className="flow-node">
-                    <div className="who">{step.n}</div>
-                    <div className="val">{step.t}</div>
-                    <div className="flow-desc">{step.d}</div>
+                <div className="process-card" key={step.n}>
+                  <div className="process-img ph"><span>[이미지] {step.img}</span></div>
+                  <div className="process-body">
+                    <div className="process-num">{step.n}</div>
+                    <div className="process-title">{step.t}</div>
+                    <div className="process-desc">{step.d}</div>
                   </div>
-                  {i < PROCESS_STEPS.length - 1 && <div className="flow-arrow">→</div>}
-                </Fragment>
+                  {i < PROCESS_STEPS.length - 1 && <div className="process-arrow">→</div>}
+                </div>
               ))}
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section>
-        <div className="wrap">
-          <Reveal>
-            <ContactBox />
-          </Reveal>
-        </div>
-      </section>
+      <CtaBand />
     </>
   );
 }

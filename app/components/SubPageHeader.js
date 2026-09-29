@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { findActiveChild } from "../config/nav";
 
-export default function SubPageHeader({ label, title, subtitle, hideBanner }) {
+export default function SubPageHeader({ label, supertitle, title, subtitle, hideBanner }) {
   const pathname = usePathname();
   const child = findActiveChild(pathname);
   const textRef = useRef(null);
@@ -32,6 +32,7 @@ export default function SubPageHeader({ label, title, subtitle, hideBanner }) {
         <div className="sub-page-header">
           <div className={`wrap sub-page-header-inner${visible ? " visible" : ""}`} ref={textRef}>
             {label && <div className="label">{label}</div>}
+            {supertitle && <div className="supertitle">{supertitle}</div>}
             {title && <div className="title">{title}</div>}
             {subtitle && <p className="subtitle">{subtitle}</p>}
           </div>

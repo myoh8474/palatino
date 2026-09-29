@@ -35,16 +35,25 @@ export default function TopbrandPage() {
           <h2 className="sec-title">다른 기관과 다른 점</h2>
           <div className="feature-row">
             <div className="feature-cell">
-              <div className="n">01</div>
-              <div className="t">업종당 단 하나, 회원사 자격 부여</div>
+              <div className="feature-img ph"><span>[이미지] 업종 단일 자격 · 4:3</span></div>
+              <div className="feature-body">
+                <div className="n">01</div>
+                <div className="t">업종당 단 하나, 회원사 자격 부여</div>
+              </div>
             </div>
             <div className="feature-cell">
-              <div className="n">02</div>
-              <div className="t">회원사 간 비즈니스 네트워크 운영</div>
+              <div className="feature-img ph"><span>[이미지] 비즈니스 네트워크 · 4:3</span></div>
+              <div className="feature-body">
+                <div className="n">02</div>
+                <div className="t">회원사 간 비즈니스 네트워크 운영</div>
+              </div>
             </div>
             <div className="feature-cell">
-              <div className="n">03</div>
-              <div className="t">개인멤버스 대상 큐레이션 노출 연결</div>
+              <div className="feature-img ph"><span>[이미지] 큐레이션 노출 · 4:3</span></div>
+              <div className="feature-body">
+                <div className="n">03</div>
+                <div className="t">개인멤버스 대상 큐레이션 노출 연결</div>
+              </div>
             </div>
           </div>
         </div>
@@ -53,31 +62,29 @@ export default function TopbrandPage() {
         <div className="wrap">
           <div className="sec-eyebrow">하고 있는 일</div>
           <h2 className="sec-title">주요 활동</h2>
-          <div className="work-list">
-            <div className="work-item">
-              <div className="n">01</div>
-              <div className="t">인증 기업 회원사 자격 발급 및 인증 표식 관리</div>
+          <div className="feature-row">
+            <div className="feature-cell">
+              <div className="feature-img ph"><span>[이미지] 자격 발급 · 4:3</span></div>
+              <div className="feature-body">
+                <div className="n">01</div>
+                <div className="t">인증 기업 회원사 자격 발급 및 인증 표식 관리</div>
+              </div>
             </div>
-            <div className="work-item">
-              <div className="n">02</div>
-              <div className="t">회원사 대표자 커뮤니티 운영</div>
+            <div className="feature-cell">
+              <div className="feature-img ph"><span>[이미지] 커뮤니티 운영 · 4:3</span></div>
+              <div className="feature-body">
+                <div className="n">02</div>
+                <div className="t">회원사 대표자 커뮤니티 운영</div>
+              </div>
             </div>
-            <div className="work-item">
-              <div className="n">03</div>
-              <div className="t">개인멤버스 대상 회원사 노출·연결</div>
+            <div className="feature-cell">
+              <div className="feature-img ph"><span>[이미지] 개인멤버스 연결 · 4:3</span></div>
+              <div className="feature-body">
+                <div className="n">03</div>
+                <div className="t">개인멤버스 대상 회원사 노출·연결</div>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-      <section>
-        <div className="wrap">
-          <span className="placeholder-tag">내용 가안 · 확정 필요</span>
-          <div className="sec-eyebrow">팔라티노 인증과의 연계성</div>
-          <h2 className="sec-title">인증 이후를 책임집니다</h2>
-          <p className="sec-lead">
-            한국프리미엄브랜드진흥원의 심사를 통과한 기업은, 탑브랜드협회를 통해 정식 회원사
-            자격과 멤버스혜택을 받습니다.
-          </p>
         </div>
       </section>
     </>

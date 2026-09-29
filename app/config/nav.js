@@ -21,7 +21,6 @@ export const NAV_GROUPS = [
     children: [
       { label: "한국프리미엄브랜드진흥원", href: "/partners/premium-institute", image: null },
       { label: "탑브랜드협회", href: "/partners/topbrand", image: null },
-      { label: "후원사", href: "/partners/sponsors", image: null },
     ],
   },
   {
@@ -41,8 +40,7 @@ export const NAV_GROUPS = [
     label: "멤버스 신청",
     image: null,
     children: [
-      { label: "기업회원", href: "/apply/corporate", image: null },
-      { label: "개인회원", href: "/apply/individual", image: null },
+      { label: "멤버스 신청", href: "/apply", image: null },
     ],
   },
 ];

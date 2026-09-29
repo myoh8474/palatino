@@ -60,9 +60,6 @@ export default function Header() {
           ))}
         </nav>
         <div className="header-right">
-          <Link className="btn-cta" href="/apply/corporate">
-            멤버스 신청
-          </Link>
           <button className="menu-toggle" onClick={() => setMenuOpen(true)}>
             MENU
           </button>
