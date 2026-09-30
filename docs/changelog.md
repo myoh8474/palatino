@@ -1,5 +1,35 @@
 # Changelog
 
+## 2026-09-30 (세션 7)
+
+### 사업개념 v2 반영 — 용어 전면 정비
+- "인증" → "선정", "개인멤버스" → "팔라티노 클럽", "기업멤버스 신청" → "기업 심사 요청" / "클럽 가입하기"
+- "협력사" → "주최·주관", 메뉴 띄어쓰기 정비 ("기업멤버 혜택", "멤버스 혜택", "클럽 혜택")
+- ApplyTabs, CtaBand, nav.js, page.js, benefit 페이지들, about/intro 페이지 전반 반영
+- docs/business-concept-v2.md 참고 문서 저장
+
+### 서브페이지 헤더 좌측 정렬 통일
+- `.sub-page-header-inner`: padding 고정값 → `var(--wrap-px)` 로 통일, text-align:left 전역 적용
+- `.intro-copy`: max-width:none, margin:0, text-align:left — wrap 기준선 동일 맞춤
+
+### GridOverlay 추가 (G 키 토글)
+- `app/components/GridOverlay.js` 신규 — wrap 경계(1680px) + 12컬럼 그리드(24px gap) 오버레이
+
+### CycleInfographic 섹션 재설계
+- 동그라미 → 이미지 섬네일(4:3) + 텍스트 3컬럼 플로우 레이아웃
+- IntersectionObserver 등장 애니메이션 유지, 화살표 제거
+- 문구: 팔라티노/기업회원/팔라티노 클럽 역할 구분 텍스트
+
+### 이미지 그리드 gap 24px 통일
+- criteria-grid, target-grid, feature-row, brand-grid 모두 gap:24px 통일
+
+### 기타 문구 수정
+- 홈 "팔라티노란?" → "팔라티노 멤버스란?", K브랜드 멤버십 정의 문구 교체
+- "선정된 팔라티노 기업회원" (이전: "인증된 팔라티노 멤버스")
+- about/intro 탄생배경 소비자 문구 수정, benefit-name font 축소 (clamp 26px~38px)
+
+---
+
 ## 2026-09-29 (세션 6)
 
 ### 홈 멤버스혜택 카드 호버 텍스트 확대
