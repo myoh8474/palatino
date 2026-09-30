@@ -18,7 +18,7 @@
     --t-caption: 15px;
     /* 레이아웃 */
     --max: 1680px;
-    --wrap-px: 100px;
+    --wrap-px: 120px;
     --sec-v: 120px;
   }
   *{ box-sizing:border-box; }
@@ -120,7 +120,7 @@
   .benefit-sec .sec-head{ margin-bottom:40px; }
 
   /* ---------- 소개 요약 ---------- */
-  .intro-copy{ max-width:1400px; margin:0 auto; text-align:left; }
+  .intro-copy{ max-width:none; margin:0; text-align:left; }
   .intro-copy p{ font-family:var(--serif); font-size:var(--t-lead); line-height:1.8; color:#555555; word-break:keep-all; }
 
   /* ---------- 멤버스 캐러셀 ---------- */
@@ -257,7 +257,7 @@
 
   /* ---------- Sub page header ---------- */
   .sub-page-header{ background:var(--bg); }
-  .sub-page-header-inner{ padding:140px 40px 72px; text-align:left; opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+  .sub-page-header-inner{ padding:140px var(--wrap-px) 72px; text-align:left; opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
   .sub-page-header-inner.visible{ opacity:1; transform:translateY(0); }
   .sub-page-header-inner .label{ color:var(--text-muted); font-weight:400; font-size:13px; letter-spacing:.04em; }
   .label-breadcrumb{ display:inline-flex; align-items:center; gap:8px; }
