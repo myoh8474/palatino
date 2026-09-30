@@ -59,7 +59,7 @@ export default function AboutIntroPage() {
                 지위를 얻습니다
               </div>
               <div className="note">
-                인증은 곧 업종을 대표하는 지위이며, 혜택은 그 지위에서 파생됩니다.
+                선정은 곧 업종을 대표하는 지위이며, 혜택은 그 지위에서 파생됩니다.
               </div>
             </div>
             <div className="pillar">
@@ -77,7 +77,7 @@ export default function AboutIntroPage() {
 
       <section>
         <div className="wrap">
-          <div className="sec-eyebrow" style={{ textAlign:"center" }}>인증에서 시작되는 흐름</div>
+          <div className="sec-eyebrow" style={{ textAlign:"center" }}>선정에서 시작되는 흐름</div>
           <h2 className="sec-title" style={{ textAlign:"center" }}>신뢰는 이렇게 만들어집니다</h2>
           <CycleInfographic />
         </div>

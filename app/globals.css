@@ -297,20 +297,16 @@
   .manifesto p{ font-family:var(--serif); font-size:var(--t-h3); line-height:1.65; }
 
   /* 선순환 인포그래피 */
-  .cycle-wrap{ margin-top:64px; display:flex; flex-direction:column; align-items:center; }
-  .cycle-circles{ display:flex; align-items:center; justify-content:center; position:relative; width:100%; }
-  .cycle-circles::before{ content:''; position:absolute; top:50%; left:0; right:0; height:1px; background:var(--line-dark); z-index:0; transform:scaleX(0); transform-origin:center; transition:transform .9s cubic-bezier(.4,0,.2,1); }
-  .cycle-active .cycle-circles::before{ transform:scaleX(1); }
-  .cycle-circle{ width:320px; height:320px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; flex:none; position:relative; opacity:0; transform:scale(.75) translateY(24px); transition:opacity .55s ease, transform .55s cubic-bezier(.34,1.3,.64,1); }
-  .cycle-circle+.cycle-circle{ margin-left:-56px; }
-  .cycle-active .cycle-c1{ opacity:1; transform:scale(1) translateY(0); transition-delay:.3s; }
-  .cycle-active .cycle-c2{ opacity:1; transform:scale(1) translateY(0); transition-delay:.55s; }
-  .cycle-active .cycle-c3{ opacity:1; transform:scale(1) translateY(0); transition-delay:.8s; }
-  .cycle-c1{ background:var(--bg-deep); color:var(--on-dark); z-index:3; }
-  .cycle-c2{ background:var(--text-muted); color:var(--on-dark); z-index:2; }
-  .cycle-c3{ background:var(--on-dark-muted); color:var(--bg-deep); z-index:1; }
-  .cycle-circle .c-who{ font-size:12px; letter-spacing:.1em; opacity:.7; }
-  .cycle-circle .c-val{ font-family:var(--serif); font-size:22px; font-weight:800; margin-top:14px; text-align:center; line-height:1.3; padding:0 28px; }
+  .flow-row{ display:flex; align-items:flex-start; gap:24px; margin-top:64px; }
+  .flow-item{ flex:1; opacity:0; transform:translateY(20px); transition:opacity .55s ease, transform .55s cubic-bezier(.34,1.3,.64,1); }
+  .flow-active .flow-item:nth-child(1){ opacity:1; transform:translateY(0); transition-delay:.2s; }
+  .flow-active .flow-item:nth-child(2){ opacity:1; transform:translateY(0); transition-delay:.45s; }
+  .flow-active .flow-item:nth-child(3){ opacity:1; transform:translateY(0); transition-delay:.7s; }
+  .flow-img{ width:100%; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; }
+  .flow-img span{ font-size:12px; color:var(--text-muted); }
+  .flow-body{ padding:24px 0 0; }
+  .flow-who{ font-size:12px; letter-spacing:.1em; color:var(--text-muted); font-weight:600; }
+  .flow-val{ font-family:var(--serif); font-size:var(--t-h3); font-weight:700; margin-top:10px; line-height:1.25; color:var(--text); }
 
   /* ---------- 조직도: 트리형 ---------- */
   .org-tree{ margin-top:64px; overflow-x:hidden; padding-bottom:8px; max-width:100%; }
@@ -357,7 +353,7 @@
   .org2-dept-item:last-child{ border-bottom:none; }
 
   /* ---------- 인증 기준: 4카드 ---------- */
-  .criteria-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin-top:52px; }
+  .criteria-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:52px; }
   .criteria-card{ background:var(--bg); text-align:center; }
   .criteria-thumb{ aspect-ratio:4/3; font-size:11px; }
   .criteria-body{ margin-top:18px; }
@@ -408,14 +404,14 @@
   .process-arrow{ display:none; }
 
   /* ---------- 인증 대상 이미지 그리드 ---------- */
-  .target-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin-top:52px; }
+  .target-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:52px; }
   .target-img{ aspect-ratio:4/3; font-size:12px; }
   .target-body{ padding:20px 0 0; }
   .target-title{ font-family:var(--serif); font-size:18px; font-weight:700; line-height:1.3; }
   .target-desc{ font-size:14px; color:var(--text-muted); margin-top:10px; line-height:1.7; }
 
   /* ---------- 협력사 ---------- */
-  .feature-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:56px; }
+  .feature-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:56px; }
   .feature-cell{ background:var(--bg); }
   .feature-img{ aspect-ratio:4/3; font-size:11px; }
   .feature-body{ padding:28px 0 0; }
@@ -491,7 +487,7 @@
   .members-sort-btn.active{ color:var(--text); font-weight:700; }
 
   /* 브랜드 카드 그리드 */
-  .brand-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:0; }
+  .brand-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:0; }
   .brand-card{ display:block; background:var(--bg); color:var(--text); text-decoration:none; cursor:pointer; border:1px solid var(--line); transition:border-color .25s; }
   .brand-card:hover:not(.empty){ border-color:var(--line-dark); }
   .brand-card-img{ aspect-ratio:16/7; background:rgba(0,0,0,.04); display:flex; align-items:center; justify-content:center; overflow:hidden; }

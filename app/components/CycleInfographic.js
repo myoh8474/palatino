@@ -2,6 +2,24 @@
 
 import { useEffect, useRef, useState } from "react";
 
+const STEPS = [
+  {
+    who: "팔라티노",
+    val: "심사·선정 완료",
+    img: "[이미지] 팔라티노 심사 장면 · 4:3",
+  },
+  {
+    who: "기업회원",
+    val: "업종 대표 브랜드 자격 획득",
+    img: "[이미지] 기업 대표 브랜드 · 4:3",
+  },
+  {
+    who: "팔라티노 클럽",
+    val: "선정된 기업을 만나는 확신",
+    img: "[이미지] 소비자 브랜드 경험 · 4:3",
+  },
+];
+
 export default function CycleInfographic() {
   const ref = useRef(null);
   const [active, setActive] = useState(false);
@@ -10,12 +28,7 @@ export default function CycleInfographic() {
     const el = ref.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setActive(true);
-          observer.disconnect();
-        }
-      },
+      ([entry]) => { if (entry.isIntersecting) { setActive(true); observer.disconnect(); } },
       { threshold: 0.2 }
     );
     observer.observe(el);
@@ -23,21 +36,16 @@ export default function CycleInfographic() {
   }, []);
 
   return (
-    <div className={`cycle-wrap${active ? " cycle-active" : ""}`} ref={ref}>
-      <div className="cycle-circles">
-        <div className="cycle-circle cycle-c1">
-          <div className="c-who">팔라티노</div>
-          <div className="c-val">엄격한 심사로<br />인증을 완료</div>
+    <div className={`flow-row${active ? " flow-active" : ""}`} ref={ref}>
+      {STEPS.map((s) => (
+        <div className="flow-item" key={s.who}>
+          <div className="flow-img ph"><span>{s.img}</span></div>
+          <div className="flow-body">
+            <div className="flow-who">{s.who}</div>
+            <div className="flow-val">{s.val}</div>
+          </div>
         </div>
-        <div className="cycle-circle cycle-c2">
-          <div className="c-who">기업멤버스</div>
-          <div className="c-val">업종 대표<br />브랜드 자격 획득</div>
-        </div>
-        <div className="cycle-circle cycle-c3">
-          <div className="c-who">개인멤버스</div>
-          <div className="c-val">인증된 기업을<br />만나는 확신</div>
-        </div>
-      </div>
+      ))}
     </div>
   );
 }
