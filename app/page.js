@@ -26,7 +26,7 @@ export default function HomePage() {
               기업 심사 요청
             </Link>
             <Link className="btn btn-ghost" href="/benefit/individual">
-              개인멤버혜택 보기
+              클럽 혜택 보기
             </Link>
           </div>
         </div>
