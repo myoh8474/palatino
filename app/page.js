@@ -35,10 +35,10 @@ export default function HomePage() {
       <section>
         <div className="wrap intro-copy">
           <div style={{ fontSize: "50px", fontWeight: 700, marginBottom: "18px" }}>
-            팔라티노란?
+            팔라티노 멤버스란?
           </div>
-          <p>팔라티노는 국내 중소·중견기업 브랜드를 대상으로 품격과 경영 철학을 심사하는 인증제도이며,</p>
-          <p>이 심사를 통과해 업종별 단 하나로 인증된 기업을 팔라티노 멤버스라 부릅니다.</p>
+          <p>팔라티노 멤버스는 국내 중소·중견기업의 업종별 탑클래스 브랜드를 선정해 하나의 K브랜드로 결집하는 브랜드 멤버십입니다.</p>
+          <p>기업에는 선정 지위와 공동 이미지를, 소비자에게는 좋은 국내 브랜드를 발견할 기준을 제공합니다.</p>
           <Link className="sec-link" href="/about/intro">
             팔라티노 소개 자세히 보기
           </Link>
@@ -54,7 +54,7 @@ export default function HomePage() {
       <section className="full-sec">
         <div className="wrap">
           <div className="sec-head">
-            <div className="sec-title">인증된 팔라티노 멤버스</div>
+            <div className="sec-title">선정된 팔라티노 기업회원</div>
             <p className="sec-lead">업종당 단 하나, 심사를 통과한 기업만 이 자리에 오릅니다.</p>
           </div>
           <MembersCarousel footerLink={<Link className="sec-link" href="/members/intro">기업멤버 전체 보기</Link>} />
