@@ -2,7 +2,7 @@ import Link from "next/link";
 import SubVisual from "../../components/SubVisual";
 import SubPageHeader from "../../components/SubPageHeader";
 
-export const metadata = { title: "기업멤버혜택 | 팔라티노 멤버스" };
+export const metadata = { title: "기업멤버 혜택 | 팔라티노 멤버스" };
 
 const BENEFITS = [
   {
@@ -38,7 +38,7 @@ export default function BenefitCorporatePage() {
       <SubVisual />
       <SubPageHeader
         label="Benefits"
-        title="기업멤버혜택"
+        title="기업멤버 혜택"
         subtitle="브랜드의 지위를, 사업 성과로 연결합니다."
         hideBanner
       />

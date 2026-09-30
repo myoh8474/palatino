@@ -24,10 +24,10 @@ export const NAV_GROUPS = [
     ],
   },
   {
-    label: "멤버스혜택",
+    label: "멤버스 혜택",
     image: null,
     children: [
-      { label: "기업멤버혜택", href: "/benefit/corporate", image: null },
+      { label: "기업멤버 혜택", href: "/benefit/corporate", image: null },
       { label: "클럽 혜택", href: "/benefit/individual", image: null },
     ],
   },

@@ -64,7 +64,7 @@ export default function HomePage() {
       <section id="benefit" className="benefit-sec">
         <div className="wrap">
           <div className="sec-head">
-            <div className="sec-title">멤버스혜택</div>
+            <div className="sec-title">멤버스 혜택</div>
             <p className="sec-lead">기업과 개인, 서로 다른 방식으로 같은 가치를 얻습니다.</p>
           </div>
           <div className="lifestyle-split">
@@ -83,7 +83,7 @@ export default function HomePage() {
                   <circle cx="8.5" cy="10.5" r="1.5" />
                   <path d="M21 15l-5-4-4 3-3-2-6 5" />
                 </svg>
-                <div>기업멤버혜택</div>
+                <div>기업멤버 혜택</div>
               </div>
               <div className="lifestyle-inner">
                 <div className="lifestyle-mark corner">
@@ -92,12 +92,12 @@ export default function HomePage() {
                     <circle cx="8.5" cy="10.5" r="1.5" />
                     <path d="M21 15l-5-4-4 3-3-2-6 5" />
                   </svg>
-                  <div>기업멤버혜택</div>
+                  <div>기업멤버 혜택</div>
                 </div>
                 <div className="lifestyle-more">
                   <p>
                     브랜드의 지위를, 사업 성과로. 업종 대표 브랜드 심사·선정부터 탑브랜드협회
-                    회원 자격, 개인멤버 대상 큐레이션 노출까지.
+                    회원 자격, 클럽 회원 대상 큐레이션 노출까지.
                   </p>
                   <Link className="lifestyle-btn" href="/benefit/corporate">
                     자세히 보기
@@ -120,7 +120,7 @@ export default function HomePage() {
                   <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
                   <path d="M16 14c2.8 0 5 2.2 5 5" />
                 </svg>
-                <div>개인멤버혜택</div>
+                <div>클럽 혜택</div>
               </div>
               <div className="lifestyle-inner">
                 <div className="lifestyle-mark corner">
@@ -129,7 +129,7 @@ export default function HomePage() {
                     <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
                     <path d="M16 14c2.8 0 5 2.2 5 5" />
                   </svg>
-                  <div>개인멤버혜택</div>
+                  <div>클럽 혜택</div>
                 </div>
                 <div className="lifestyle-more">
                   <p>검증된 선택, 한 곳에서. 조사 시간과 실패 위험을 줄이는, 검증된 브랜드 큐레이션.</p>

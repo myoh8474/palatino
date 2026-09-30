@@ -49,7 +49,7 @@ export default function ApplyTabs() {
       <div className="wrap">
         <div className="apply-tabs">
           <button className={`apply-tab${tab === "corporate" ? " active" : ""}`} onClick={() => { setTab("corporate"); setAgreed(false); }}>
-            기업멤버스
+            기업회원
           </button>
           <button className={`apply-tab${tab === "individual" ? " active" : ""}`} onClick={() => { setTab("individual"); setAgreed(false); }}>
             팔라티노 클럽
@@ -83,7 +83,7 @@ export default function ApplyTabs() {
 
         {/* 신청 절차 */}
         <div className="apply-block">
-          <h2 className="sec-title">{tab === "corporate" ? "기업멤버스 인증 절차" : "개인멤버스 가입 절차"}</h2>
+          <h2 className="sec-title">{tab === "corporate" ? "기업회원 심사 절차" : "팔라티노 클럽 가입 절차"}</h2>
           <div className="apply-steps">
             {(tab === "corporate" ? CORP_STEPS : IND_STEPS).map((s, i, arr) => (
               <div className="apply-step-wrap" key={s.n}>
@@ -100,7 +100,7 @@ export default function ApplyTabs() {
 
         {/* 폼 타이틀 + 개인정보 동의 */}
         <div className="apply-block">
-          <h2 className="sec-title">{tab === "corporate" ? "기업멤버스 신청문의" : "개인멤버스 신청문의"}</h2>
+          <h2 className="sec-title">{tab === "corporate" ? "기업 심사 문의" : "클럽 가입 문의"}</h2>
           <div className="sec-eyebrow" style={{ marginTop: "32px" }}>개인정보 수집·이용 동의</div>
           <div className="privacy-box">
             <pre className="privacy-content">{PRIVACY_TEXT}</pre>
