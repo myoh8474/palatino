@@ -1,5 +1,162 @@
 # Changelog
 
+## 2026-09-30 (세션 16)
+
+### 인증절차 섹션 풀블리드 이미지 배경 처리
+
+- `certification/overview/page.js`: 인증절차 섹션을 `section-fullbg`로 변경, `.section-fullbg-ph` div로 풀블리드 이미지 자리 추가
+- `globals.css`: `.section-dark` 제거 → `.section-fullbg` + `.section-fullbg-ph` 규칙으로 대체
+  - `.section-fullbg-ph`: `position:absolute; inset:0` 풀커버 이미지 플레이스홀더, 좌하단에 이미지 라벨 표기
+  - `.wrap`: `position:relative; z-index:1`로 콘텐츠가 배경 위에 오버레이
+  - 하위 텍스트·이미지 카드·화살표 모두 on-dark 컬러 유지
+
+---
+
+## 2026-09-30 (세션 15)
+
+### 인증 기준 — 세로 리스트 아코디언 + 서브문구 초기 노출
+
+- `certification/overview/page.js`: 가로 패널 구조를 세로 리스트로 전면 재설계
+  - 4개 행(`.criteria-row`): 좌측 텍스트(번호 + 타이틀 + 설명) / 우측 이미지 플레이스홀더(460px)
+  - 호버 시 행 높이 160px → 260px 확장(transition 0.55s), 설명 텍스트 페이드인+슬라이드업
+  - 우측 `.ph` 이미지 scale(1.05) 줌인(transition 0.6s)
+- `globals.css`: `.target-accordion` 전체 제거 → `.criteria-list/.criteria-row/.criteria-copy/.criteria-img` 추가
+- `SubPageHeader.js`: `visible` 초기값 `false` → `true`로 변경해 서브문구 페이지 로드 즉시 표시
+
+---
+
+## 2026-09-30 (세션 14)
+
+### 인증 기준 섹션 — 가로 아코디언 전환 (임시, 세션 15에서 교체)
+
+- `certification/overview/page.js`: 기준 그리드 className을 `target-grid` → `target-accordion`으로 변경
+- `globals.css`: `.target-accordion` + `.target-card` 플렉스 아코디언 레이아웃 추가
+- `.target-grid`는 하단 인증 주기 섹션용으로 유지
+
+---
+
+## 2026-09-30 (세션 13)
+
+### 서브배너 ScrollZoom 적용
+
+- `SubPageHeader.js`: 서브배너 `.ph`를 `<ScrollZoom className="ph" maxScale={1.15} />`로 교체
+- 서브페이지 진입 시 서브배너가 scale(1.15)에서 시작, 스크롤하면서 scale(1.0)으로 자연스럽게 줄어드는 줌인 효과
+- 기존 CSS 픽스(`.ph:has(> div[style*="will-change"])`)로 배경색이 scale되는 inner div에 정상 적용됨
+
+---
+
+## 2026-09-30 (세션 12)
+
+### 서브페이지 Reveal 전체 적용 + split 이미지 ScrollZoom
+
+#### Reveal 추가 (기존에 없던 섹션)
+- `about/intro`: 탄생배경·철학·신뢰 흐름 3개 섹션 전체
+- `benefit/corporate`: CTA 섹션
+- `benefit/individual`: CTA 섹션
+- `partners/premium-institute`: 기관소개·주요특징·주요활동 3개 섹션
+
+#### split `.ph` 이미지 영역 → ScrollZoom 적용
+- `about/intro`: 탄생배경 섹션 좌측 이미지 컬럼
+- `partners/topbrand`: 기관소개 섹션 좌측 이미지 컬럼
+- `partners/premium-institute`: 기관소개 섹션 좌측 이미지 컬럼
+- 스크롤에 따라 scale(1.08)→scale(1.0)으로 서서히 당겨지는 효과
+- 와이드 이미지 밴드(홈)와 동일한 ScrollZoom 방식으로 통일
+
+---
+
+## 2026-09-30 (세션 11)
+
+### 스크롤 인터랙션 — 요소 나타남 + 이미지 줌
+
+#### ScrollZoom 컴포넌트 신규 (`app/components/ScrollZoom.js`)
+- 스크롤에 따라 이미지가 scale(1.08) → scale(1.0)으로 서서히 줄어드는 줌 효과
+- `overflow:hidden` + `will-change:transform`으로 성능 처리
+- 홈 페이지 이미지 밴드(`.wide-img-band`)에 적용
+
+#### Reveal 개선
+- easing: `ease` → `cubic-bezier(0.22,1,0.36,1)` (자연스러운 감속)
+- 이동거리: `translateY(28px)` → `translateY(48px)` (더 입체감 있는 등장)
+- 지속시간: `0.7s` → `0.9s`
+- 홈 페이지 전체 섹션(팔라티노 소개 문구, 기업회원 카드, 혜택 섹션)에 Reveal 적용
+
+#### 서브비주얼 배경 줌인 (CSS)
+- 서브페이지 진입 시 `.sub-visual .frame`이 scale(1.07) → scale(1.0)으로 자연스럽게 확대 정착
+- `@keyframes subFrameZoom`, 1.8s cubic-bezier(0.22,1,0.36,1)
+
+---
+
+## 2026-09-30 (세션 10)
+
+### 홈 메인 페이지 — 스티키 스태킹 스크롤 인터랙션 적용
+- 모든 섹션에 `position:sticky; top:0` 적용, z-index 순차 증가(1→6)
+- 배경색 교차: 히어로(어두운 bg) → 흰색 → 회색(#f2f2f2) → 흰색 → 회색 → CTA(반투명 rgba)
+- 스크롤 시 뒤 섹션이 앞 섹션 위로 올라오는 레이어드 효과
+
+### 전역 폰트 최소값 15px 적용
+- globals.css에서 11/12/13/14px 값 전부 15px로 일괄 변경
+
+### SubPageHeader 타이틀 통일
+- 모든 서브페이지 타이틀 `--t-h1` (clamp 48~72px), weight 700, letter-spacing -.02em으로 통일
+
+### 혜택 페이지 타이틀 재작성
+- `/benefit/corporate`: "팔라티노 선정이 브랜드를 / 사업 기회로 만듭니다." (2줄, 서브문구 없음)
+- `/benefit/individual`: "팔라티노가 검증한 브랜드만 / 경험하는 자격입니다." (2줄, 서브문구 없음)
+
+### 서브문구 행간·간격 조정
+- `.subtitle` line-height 1.2, `.subtitle + .subtitle` margin-top 8px
+- `/certification/overview` 서브문구 4줄 분리
+- `/partners/topbrand` 서브문구 3줄 분리
+
+### split 섹션 본문 폰트 통일
+- `.split .copy p` → font-size 22px, line-height 1.9 (전체 페이지 일괄 적용)
+- `/partners/premium-institute` h2 2줄 처리
+- `/about/intro` 설명 문구 동일 스타일 적용
+
+### benefit-sec 하단 간격 120px
+- `.benefit-sec` padding-bottom 120px 추가 (이전: 80px)
+
+---
+
+## 2026-09-30 (세션 9)
+
+### /certification/organization 인증조직 페이지 개선
+- SubPageHeader 타이틀 좌측 정렬 (centered 제거)
+- 조직도 `.org2-box` 보더 박스로 감싸기 (1px 라인, 패딩 60px 80px)
+- "조직별 역할" 섹션 → `.role-box` 회색 배경 박스 + 반투명 카드 패턴 적용
+  - 회색 배경 박스(이미지 자리, 16:7 비율) 안에 eyebrow/타이틀 가운데 정렬
+  - 각 역할 카드: rgba(255,255,255,0.82) 배경 + backdrop-filter:blur(2px)
+  - 플레이스홀더 라벨 "[이미지] 역할 배경 비주얼 · 16:7" 우하단 표시
+
+### /members/news 뉴스 목록 페이지 재설계 (hanvit-ind.com 참고)
+- 상단 커스텀 헤더: 영문 eyebrow "News" + 한글 대형 타이틀(h1)
+- 탭 칩 삭제, 총 N건 + 검색창 메타 로우로 대체
+- 목록 항목: 번호 | 제목 | 날짜 grid 구조
+- 하단 페이지네이션 추가 (PER_PAGE=3)
+
+### /members/intro 기업멤버 소개 페이지 페이징 추가
+- PER_PAGE=15 (3열 5행), 페이지 변경 시 상단 초기화 없음
+- 연도탭·업종 필터·정렬 변경 시 페이지 1로 리셋
+
+### /apply 문의하기 페이지 전면 재설계 (hanvit-ind.com 참고)
+- SubPageHeader 제거, SubVisual → 탭 바로 시작
+- 탭별: 혜택 대표 타이틀(h1급 헤드라인 + lead) → 절차 박스 → 문의 폼 순서
+- 절차: 회색 배경 박스(이미지 자리, aspect-ratio 16:5) 안에 타이틀 + 반투명 스텝 카드
+- 폼: 개인정보 동의(접기/펼치기 + 수집항목 표) + label좌/input우 테이블형
+- 폼 타이틀·절차 타이틀 가운데 정렬
+
+---
+
+## 2026-09-30 (세션 8)
+
+### partners/topbrand 전면 개편
+- subtitle → "탑브랜드 기업 대표들의 모임이자 팔라티노 멤버스 프로젝트의 주최 조직입니다."
+- 기관소개 h2 → "기업 대표들이 함께 만드는 K브랜드 네트워크"
+- 본문: K브랜드 결집·경영 교류·코마케팅 중심으로 재구성
+- "개인멤버스" 2곳 → "클럽 회원"
+- 신규 섹션 "팔라티노 인증과의 연계" 추가 — 선정 기업이 협회 회원사가 됨을 설명
+
+---
+
 ## 2026-09-30 (세션 7)
 
 ### 사업개념 v2 반영 — 용어 전면 정비
