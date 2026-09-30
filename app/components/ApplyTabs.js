@@ -52,7 +52,7 @@ export default function ApplyTabs() {
             기업멤버스
           </button>
           <button className={`apply-tab${tab === "individual" ? " active" : ""}`} onClick={() => { setTab("individual"); setAgreed(false); }}>
-            개인멤버스
+            팔라티노 클럽
           </button>
         </div>
       </div>

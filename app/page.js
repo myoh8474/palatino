@@ -22,8 +22,8 @@ export default function HomePage() {
             업종당 단 하나, 엄격한 기준을 통과한 기업만이 팔라티노 멤버스가 됩니다.
           </p>
           <div className="hero-ctas">
-            <Link className="btn btn-primary" href="/apply/corporate">
-              기업멤버스 신청
+            <Link className="btn btn-primary" href="/apply">
+              기업 심사 요청
             </Link>
             <Link className="btn btn-ghost" href="/benefit/individual">
               개인멤버혜택 보기

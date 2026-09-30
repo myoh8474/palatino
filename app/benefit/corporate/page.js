@@ -8,7 +8,7 @@ const BENEFITS = [
   {
     num: "01",
     title: "인증 및 지위 부여",
-    desc: "업종 대표 브랜드로서의 공식 인증과 지위를 획득합니다. 제3자의 엄격한 심사를 통해 획득한 자격은 시장에서 신뢰의 근거가 됩니다. 단순한 가입이 아닌, 심사를 통과한 기업만이 얻을 수 있는 독점적 지위입니다.",
+    desc: "팔라티노의 기준으로 선정된 업종별 대표 브랜드로서의 공식 지위를 획득합니다. 누구나 가입하는 조직이 아니라, 심사를 통과한 기업만이 얻을 수 있는 자리입니다. 이 선정 지위 자체가 시장에서 신뢰의 근거가 됩니다.",
   },
   {
     num: "02",
@@ -67,8 +67,8 @@ export default function BenefitCorporatePage() {
           <p style={{ fontSize: "15px", color: "var(--text-muted)", lineHeight: 1.8 }}>
             지금 바로 신청하여 팔라티노 기업멤버가 되세요.
           </p>
-          <Link className="btn btn-primary" style={{ marginTop: "28px" }} href="/apply/corporate">
-            기업회원 신청
+          <Link className="btn btn-primary" style={{ marginTop: "28px" }} href="/apply">
+            기업 심사 요청
           </Link>
         </div>
       </section>

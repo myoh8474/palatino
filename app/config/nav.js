@@ -16,7 +16,7 @@ export const NAV_GROUPS = [
     ],
   },
   {
-    label: "협력사",
+    label: "주최·주관",
     image: null,
     children: [
       { label: "한국프리미엄브랜드진흥원", href: "/partners/premium-institute", image: null },
@@ -28,7 +28,7 @@ export const NAV_GROUPS = [
     image: null,
     children: [
       { label: "기업멤버혜택", href: "/benefit/corporate", image: null },
-      { label: "개인멤버혜택", href: "/benefit/individual", image: null },
+      { label: "클럽 혜택", href: "/benefit/individual", image: null },
     ],
   },
   {

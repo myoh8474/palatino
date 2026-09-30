@@ -541,8 +541,8 @@
   .benefit-img .ph{ position:absolute; inset:0; background:var(--line) !important; background-image:none !important; }
   .benefit-body{ padding:80px 80px; display:flex; flex-direction:column; justify-content:center; }
   .benefit-num{ font-size:15px; color:var(--text-muted); letter-spacing:.08em; font-weight:700; }
-  .benefit-name{ font-family:var(--serif); font-size:clamp(72px, 7vw, 130px); font-weight:700; line-height:1.1; margin-top:24px; }
-  .benefit-desc{ font-size:clamp(18px, 1.6vw, 28px); color:var(--text-muted); line-height:1.85; margin-top:28px; max-width:520px; }
+  .benefit-name{ font-family:var(--serif); font-size:clamp(52px, 4.5vw, 80px); font-weight:700; line-height:1.1; margin-top:24px; }
+  .benefit-desc{ font-size:clamp(18px, 1.5vw, 24px); color:var(--text-muted); line-height:1.85; margin-top:28px; max-width:520px; }
 
   /* ---------- 스크롤-투-탑 ---------- */
   .scroll-top{ position:fixed; right:20px; bottom:20px; z-index:150; width:46px; height:46px; border-radius:50%; background:var(--bg-deep); color:var(--on-dark); display:flex; align-items:center; justify-content:center; border:none; cursor:pointer; opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .25s ease, transform .25s ease, visibility 0s linear .25s, background .2s ease; box-shadow:0 8px 20px rgba(0,0,0,.2); }

@@ -57,8 +57,8 @@ export default function BenefitIndividualPage() {
           <p style={{ fontSize: "15px", color: "var(--text-muted)", lineHeight: 1.8 }}>
             지금 바로 신청하여 팔라티노 개인멤버가 되세요.
           </p>
-          <Link className="btn btn-primary" style={{ marginTop: "28px" }} href="/apply/individual">
-            개인회원 신청
+          <Link className="btn btn-primary" style={{ marginTop: "28px" }} href="/apply">
+            클럽 가입하기
           </Link>
         </div>
       </section>
