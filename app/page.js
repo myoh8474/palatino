@@ -34,7 +34,7 @@ export default function HomePage() {
 
       <section>
         <div className="wrap intro-copy">
-          <div style={{ fontSize: "50px", fontWeight: 700, marginBottom: "18px" }}>
+          <div style={{ fontFamily: "var(--serif)", fontSize: "var(--t-h2)", fontWeight: 800, lineHeight: 1.2, marginBottom: "24px" }}>
             팔라티노 멤버스란?
           </div>
           <p>팔라티노 멤버스는 국내 중소·중견기업의 업종별 탑클래스 브랜드를 선정해 하나의 K브랜드로 결집하는 브랜드 멤버십입니다.</p>
