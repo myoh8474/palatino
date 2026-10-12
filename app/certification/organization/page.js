@@ -2,6 +2,7 @@ import SubVisual from "../../components/SubVisual";
 import SubPageHeader from "../../components/SubPageHeader";
 import Reveal from "../../components/Reveal";
 import CtaBand from "../../components/CtaBand";
+import Media from "../../components/Media";
 
 export const metadata = { title: "인증조직 | 팔라티노 멤버스" };
 
@@ -156,9 +157,9 @@ export default function CertificationOrganizationPage() {
             <div className="sec-eyebrow" style={{ textAlign:"center" }}>운영 원칙</div>
             <h2 className="sec-title" style={{ textAlign:"center" }}>네 가지 원칙으로 운영합니다</h2>
             <div className="criteria-grid">
-              {PRINCIPLES.map((p) => (
+              {PRINCIPLES.map((p, i) => (
                 <div className="criteria-card" key={p.t}>
-                  <div className="criteria-thumb ph"><span>[이미지] {p.img}</span></div>
+                  <Media className="criteria-thumb ph" src={`certification/organization/principle-${i + 1}`} label={p.img} />
                   <div className="criteria-body">
                     <div className="t">{p.t}</div>
                     <div className="d">{p.d}</div>

@@ -2,6 +2,7 @@ import SubVisual from "../../components/SubVisual";
 import SubPageHeader from "../../components/SubPageHeader";
 import Reveal from "../../components/Reveal";
 import CtaBand from "../../components/CtaBand";
+import Media from "../../components/Media";
 
 export const metadata = { title: "인증개요 | 팔라티노 멤버스" };
 
@@ -61,7 +62,7 @@ export default function CertificationOverviewPage() {
                     <p className="criteria-desc">{item.desc}</p>
                   </div>
                   <div className="criteria-img">
-                    <div className="ph"><span>[이미지] {item.img}</span></div>
+                    <Media className="ph" src={`certification/overview/02_criteria-${i + 1}`} label={item.img} />
                   </div>
                 </div>
               ))}
@@ -71,9 +72,7 @@ export default function CertificationOverviewPage() {
       </section>
 
       <section className="section-fullbg">
-        <div className="section-fullbg-ph">
-          <span>[이미지] 인증절차 배경 이미지 · 풀블리드</span>
-        </div>
+        <Media className="section-fullbg-ph" src="certification/overview/03_process-bg" label="인증절차 배경 이미지" ratio="풀블리드" />
         <div className="wrap">
           <Reveal>
             <div className="sec-eyebrow" style={{ textAlign:"center" }}>인증 절차</div>
@@ -81,7 +80,7 @@ export default function CertificationOverviewPage() {
             <div className="process-grid">
               {PROCESS_STEPS.map((step, i) => (
                 <div className="process-card" key={step.n}>
-                  <div className="process-img ph"><span>[이미지] {step.img}</span></div>
+                  <Media className="process-img ph" src={`certification/overview/03_process-${i + 1}`} label={step.img} />
                   <div className="process-body">
                     <div className="process-num">{step.n}</div>
                     <div className="process-title">{step.t}</div>

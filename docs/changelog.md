@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-10-12 — 디자인·인터랙션 단계 시작 (브랜치 `design-interaction`)
+
+### 지침
+- `CLAUDE.md` v2: 와이어프레임 단계 → 디자인·인터랙션 단계로 전환 (컬러·이미지·애니메이션 허용)
+- `.claude/rules/` (css·motion·images·content), `.claude/skills/` (new-section·add-motion·add-image), `.claude/agents/` (design-reviewer·content-checker) 추가
+
+### 공통 기반
+- 컬러 토큰: 딥 네이비 `#0F1D30` · 아이보리 `#F6F1E7` · 샴페인 골드 `#B89D6E`. 기존 토큰 이름은 유지하고 값만 교체, 하드코딩 색상 전부 토큰으로 치환
+- 모션: `gsap`, `lenis` 설치. `SmoothScroll`(Lenis), `Reveal`·`ScrollZoom`을 GSAP ScrollTrigger 기반으로 재작성(사용법 동일), `SplitLines` 신규. 동작 줄이기 설정 시 모두 꺼짐
+- 이미지: `Media` 컴포넌트 신규 — `public/images/{경로}.jpg`(히어로는 `.mp4` 우선)를 불러오고, 파일이 없으면 회색 박스 + 라벨. 전 페이지의 회색 박스(.ph) 56곳을 `Media`로 교체
+- 예시 이미지: `scripts/sample-images.py`로 SAMPLE 표시 이미지 56장 생성, `public/images/README.md`에 파일명·용도·권장 크기 표
+
+### 헤더·히어로·푸터
+- 헤더: 맨 위 투명(어두운 비주얼 위에서는 밝은 글자) → 스크롤 시 네이비. GNB hover 시 전체 폭 메가 드롭다운 + 배경 딤, 활성 메뉴 골드 밑줄
+- 메인 히어로(`Hero`): 풀스크린 이미지/영상, 배경 줌아웃 → 헤드라인 줄 단위 등장 → 서브·버튼 순차 등장, 스크롤 시 배경 패럴랙스·문구 흐려짐, SCROLL 표시
+- 서브비주얼: 이미지 + 네이비 오버레이, 제목 줄 등장
+- 푸터: 네이비 + 골드 헤어라인, 브랜드명 확대
+
 ## 2026-10-07
 
 ### Claude Design용 페이지별 프롬프트 문서 추가

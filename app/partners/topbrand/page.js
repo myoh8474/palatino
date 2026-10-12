@@ -3,6 +3,7 @@ import SubPageHeader from "../../components/SubPageHeader";
 import Reveal from "../../components/Reveal";
 import ScrollZoom from "../../components/ScrollZoom";
 import PartnerContactBand from "../../components/PartnerContactBand";
+import Media from "../../components/Media";
 
 export const metadata = { title: "탑브랜드협회 | 팔라티노 멤버스" };
 
@@ -23,9 +24,7 @@ export default function TopbrandPage() {
         <Reveal>
           <div className="wrap split">
             <ScrollZoom className="ph">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#68635A" strokeWidth="1">
-                <path d="M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3z" />
-              </svg>
+              <Media src="partners/topbrand/02_about" label="기관 소개 이미지" ratio="4:3" />
             </ScrollZoom>
             <div className="copy">
               <div className="sec-eyebrow">기관 소개</div>
@@ -46,21 +45,21 @@ export default function TopbrandPage() {
             <h2 className="sec-title" style={{ textAlign:"center" }}>다른 기관과 다른 점</h2>
             <div className="feature-row">
               <div className="feature-cell">
-                <div className="feature-img ph"><span>[이미지] 프로젝트 주최 · 4:3</span></div>
+                <Media className="feature-img ph" src="partners/topbrand/03_feature-1" label="프로젝트 주최" ratio="4:3" />
                 <div className="feature-body">
                   <div className="t">K브랜드 결집의 취지를 제시하는 주최 조직</div>
                   <div className="d">개별 기업의 경쟁이 아닌, K브랜드 전체의 신뢰를 높이는 방향을 이끕니다.</div>
                 </div>
               </div>
               <div className="feature-cell">
-                <div className="feature-img ph"><span>[이미지] 경영 교류 · 4:3</span></div>
+                <Media className="feature-img ph" src="partners/topbrand/03_feature-2" label="경영 교류" ratio="4:3" />
                 <div className="feature-body">
                   <div className="t">업종을 넘나드는 대표자 교류와 공동 활동</div>
                   <div className="d">같은 목표를 가진 대표자들이 모여 경험을 나누고 함께 행동합니다.</div>
                 </div>
               </div>
               <div className="feature-cell">
-                <div className="feature-img ph"><span>[이미지] 코마케팅 · 4:3</span></div>
+                <Media className="feature-img ph" src="partners/topbrand/03_feature-3" label="코마케팅" ratio="4:3" />
                 <div className="feature-body">
                   <div className="t">회원사 간 코마케팅·제휴 기회 연결</div>
                   <div className="d">업종이 달라도 소비자를 공유하는 구조를 만들어갑니다.</div>
@@ -78,21 +77,21 @@ export default function TopbrandPage() {
             <h2 className="sec-title" style={{ textAlign:"center" }}>주요 활동</h2>
             <div className="feature-row">
               <div className="feature-cell">
-                <div className="feature-img ph"><span>[이미지] 프로젝트 운영 · 4:3</span></div>
+                <Media className="feature-img ph" src="partners/topbrand/04_activity-1" label="프로젝트 운영" ratio="4:3" />
                 <div className="feature-body">
                   <div className="t">팔라티노 멤버스 프로젝트 주최·운영</div>
                   <div className="d">인증 기준 설계부터 선정, 홍보까지 전체 프로젝트를 총괄합니다.</div>
                 </div>
               </div>
               <div className="feature-cell">
-                <div className="feature-img ph"><span>[이미지] 교류회 · 4:3</span></div>
+                <Media className="feature-img ph" src="partners/topbrand/04_activity-2" label="교류회" ratio="4:3" />
                 <div className="feature-body">
                   <div className="t">회원사 대표자 교류회 분기 1회 운영</div>
                   <div className="d">분기마다 회원사 대표자가 모여 현안을 논의하고 관계를 심화합니다.</div>
                 </div>
               </div>
               <div className="feature-cell">
-                <div className="feature-img ph"><span>[이미지] 코마케팅 제안 · 4:3</span></div>
+                <Media className="feature-img ph" src="partners/topbrand/04_activity-3" label="코마케팅 제안" ratio="4:3" />
                 <div className="feature-body">
                   <div className="t">클럽 회원 대상 회원사 노출·코마케팅 제안</div>
                   <div className="d">클럽 회원의 소비 여정 안에서 회원사가 자연스럽게 연결됩니다.</div>

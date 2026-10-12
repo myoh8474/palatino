@@ -3,6 +3,7 @@ import SubPageHeader from "../../components/SubPageHeader";
 import Reveal from "../../components/Reveal";
 import ScrollZoom from "../../components/ScrollZoom";
 import PartnerContactBand from "../../components/PartnerContactBand";
+import Media from "../../components/Media";
 
 export const metadata = { title: "한국프리미엄브랜드진흥원 | 팔라티노 멤버스" };
 
@@ -20,10 +21,7 @@ export default function PremiumInstitutePage() {
         <Reveal>
           <div className="wrap split">
             <ScrollZoom className="ph">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#68635A" strokeWidth="1">
-                <path d="M4 21V8l8-5 8 5v13" />
-                <path d="M9 21v-6h6v6" />
-              </svg>
+              <Media src="partners/premium-institute/02_about" label="기관 소개 이미지" ratio="4:3" />
             </ScrollZoom>
             <div className="copy">
               <div className="sec-eyebrow">기관 소개</div>
@@ -43,21 +41,21 @@ export default function PremiumInstitutePage() {
             <h2 className="sec-title" style={{ textAlign:"center" }}>다른 기관과 다른 점</h2>
             <div className="feature-row">
               <div className="feature-cell">
-                <div className="feature-img ph"><span>[이미지] 업종별 자문단 · 4:3</span></div>
+                <Media className="feature-img ph" src="partners/premium-institute/03_feature-1" label="업종별 자문단" ratio="4:3" />
                 <div className="feature-body">
                   <div className="n">01</div>
                   <div className="t">업종별 전문 자문단 운영</div>
                 </div>
               </div>
               <div className="feature-cell">
-                <div className="feature-img ph"><span>[이미지] 평가 기준 설계 · 4:3</span></div>
+                <Media className="feature-img ph" src="partners/premium-institute/03_feature-2" label="평가 기준 설계" ratio="4:3" />
                 <div className="feature-body">
                   <div className="n">02</div>
                   <div className="t">정량·정성 평가 기준 동시 설계</div>
                 </div>
               </div>
               <div className="feature-cell">
-                <div className="feature-img ph"><span>[이미지] 기준 재검토 · 4:3</span></div>
+                <Media className="feature-img ph" src="partners/premium-institute/03_feature-3" label="기준 재검토" ratio="4:3" />
                 <div className="feature-body">
                   <div className="n">03</div>
                   <div className="t">매년 기준 재검토·갱신</div>
@@ -74,21 +72,21 @@ export default function PremiumInstitutePage() {
             <h2 className="sec-title" style={{ textAlign:"center" }}>주요 활동</h2>
             <div className="feature-row">
               <div className="feature-cell">
-                <div className="feature-img ph"><span>[이미지] 평가 기준 연구 · 4:3</span></div>
+                <Media className="feature-img ph" src="partners/premium-institute/04_activity-1" label="평가 기준 연구" ratio="4:3" />
                 <div className="feature-body">
                   <div className="n">01</div>
                   <div className="t">프리미엄 브랜드 평가 기준 연구·개발</div>
                 </div>
               </div>
               <div className="feature-cell">
-                <div className="feature-img ph"><span>[이미지] 심사위원단 운영 · 4:3</span></div>
+                <Media className="feature-img ph" src="partners/premium-institute/04_activity-2" label="심사위원단 운영" ratio="4:3" />
                 <div className="feature-body">
                   <div className="n">02</div>
                   <div className="t">업종별 심사위원단 구성 및 운영</div>
                 </div>
               </div>
               <div className="feature-cell">
-                <div className="feature-img ph"><span>[이미지] 사후 관리 · 4:3</span></div>
+                <Media className="feature-img ph" src="partners/premium-institute/04_activity-3" label="사후 관리" ratio="4:3" />
                 <div className="feature-body">
                   <div className="n">03</div>
                   <div className="t">인증 기업 사후 관리 및 갱신 심사</div>

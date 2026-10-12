@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Media from "./Media";
 
 export default function BenefitAccordion({ items }) {
   const [open, setOpen] = useState(0);
@@ -22,9 +23,7 @@ export default function BenefitAccordion({ items }) {
               <div className="benefit-accordion-inner">
                 <div className="benefit-accordion-inner-pad">
                   <p className="benefit-accordion-desc">{b.desc}</p>
-                  <div className="ph benefit-accordion-img">
-                    <span>[이미지] {b.title} · 4:3</span>
-                  </div>
+                  <Media className="ph benefit-accordion-img" src={`benefit/accordion-${i + 1}`} label={b.title} ratio="4:3" />
                 </div>
               </div>
             </div>

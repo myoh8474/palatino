@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Media from "./Media";
 
 const STEPS = [
   {
@@ -37,9 +38,9 @@ export default function CycleInfographic() {
 
   return (
     <div className={`flow-row${active ? " flow-active" : ""}`} ref={ref}>
-      {STEPS.map((s) => (
+      {STEPS.map((s, i) => (
         <div className="flow-item" key={s.who}>
-          <div className="flow-img ph"><span>{s.img}</span></div>
+          <Media className="flow-img ph" src={`about/cycle-${i + 1}`} label={s.img} />
           <div className="flow-body">
             <div className="flow-who">{s.who}</div>
             <div className="flow-val">{s.val}</div>

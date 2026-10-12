@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { findActiveChild } from "../config/nav";
+import Media from "./Media";
 
 export default function SubPageHeader({ label, supertitle, title, subtitle, hideBanner, children, centered }) {
   const pathname = usePathname();
@@ -42,10 +43,12 @@ export default function SubPageHeader({ label, supertitle, title, subtitle, hide
       )}
       {!hideBanner && child && (
         <div className="sub-banner">
-          <div
+          <Media
             key={bannerKey}
             className="ph"
-            style={child.image ? { backgroundImage: `url(${child.image})` } : undefined}
+            src={`banners/${child.href.slice(1).replace(/\//g, "-")}`}
+            label={`${child.label} 서브 배너`}
+            ratio="1920×300"
           />
         </div>
       )}

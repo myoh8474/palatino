@@ -2,6 +2,7 @@ import Link from "next/link";
 import SubPageHeader from "../../components/SubPageHeader";
 import CtaBand from "../../components/CtaBand";
 import { BRANDS, getBrandSlug } from "../../data/brands";
+import Media from "../../components/Media";
 
 const BRAND_DB = {
   claire: {
@@ -95,9 +96,7 @@ export default async function BrandDetailPage({ params }) {
       />
 
       {/* ② 대표 비주얼 */}
-      <div className="brand-hero-visual ph">
-        <span>[이미지] 브랜드 대표 비주얼 · 16:5</span>
-      </div>
+      <Media className="brand-hero-visual ph" src={`members/${slug}/hero`} label="브랜드 대표 비주얼" ratio="16:5" />
 
       {/* ③ 브랜드 소개 */}
       <section>
@@ -109,9 +108,7 @@ export default async function BrandDetailPage({ params }) {
               <p key={i}>{para}</p>
             ))}
           </div>
-          <div className="ph" style={{ aspectRatio: "4/3" }}>
-            <span>[이미지] 브랜드 소개 이미지 · 4:3</span>
-          </div>
+          <Media className="ph" src={`members/${slug}/intro`} label="브랜드 소개 이미지" ratio="4:3" />
         </div>
       </section>
 
@@ -137,7 +134,7 @@ export default async function BrandDetailPage({ params }) {
           <div className="feature-row">
             {brand.products.map((p, i) => (
               <div className="feature-cell" key={i}>
-                <div className="feature-img ph"><span>[이미지] {p.img}</span></div>
+                <Media className="feature-img ph" src={`members/${slug}/product-${i + 1}`} label={p.img} />
                 <div className="feature-body">
                   <div className="t">{p.t}</div>
                   <div className="d">{p.d}</div>

@@ -3,6 +3,7 @@ import SubPageHeader from "../../components/SubPageHeader";
 import CycleInfographic from "../../components/CycleInfographic";
 import Reveal from "../../components/Reveal";
 import ScrollZoom from "../../components/ScrollZoom";
+import Media from "../../components/Media";
 
 export const metadata = { title: "팔라티노 소개 | 팔라티노 멤버스" };
 
@@ -20,11 +21,7 @@ export default function AboutIntroPage() {
         <Reveal>
           <div className="wrap split">
             <ScrollZoom className="ph">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#68635A" strokeWidth="1">
-                <rect x="3" y="5" width="18" height="14" rx="1" />
-                <circle cx="8.5" cy="10.5" r="1.5" />
-                <path d="M21 15l-5-4-4 3-3-2-6 5" />
-              </svg>
+              <Media src="about/02_origin" label="탄생배경 이미지" ratio="4:3" />
             </ScrollZoom>
             <div className="copy">
               <div className="sec-eyebrow">탄생배경</div>

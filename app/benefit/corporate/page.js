@@ -2,6 +2,7 @@ import Link from "next/link";
 import SubVisual from "../../components/SubVisual";
 import SubPageHeader from "../../components/SubPageHeader";
 import Reveal from "../../components/Reveal";
+import Media from "../../components/Media";
 
 export const metadata = { title: "기업멤버 혜택 | 팔라티노 멤버스" };
 
@@ -50,7 +51,7 @@ export default function BenefitCorporatePage() {
               <Reveal key={b.num}>
                 <div className={`benefit-item${i % 2 === 1 ? " rev" : ""}`}>
                   <div className="benefit-img">
-                    <div className="ph" />
+                    <Media className="ph" src={`benefit/corporate/${String(i + 1).padStart(2, "0")}`} label={`혜택 ${b.num} 이미지`} ratio="4:3" />
                   </div>
                   <div className="benefit-body">
                     <div className="benefit-num">혜택 {b.num}</div>

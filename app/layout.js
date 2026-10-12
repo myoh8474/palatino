@@ -4,6 +4,7 @@ import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import MobileDock from "./components/MobileDock";
 import GridOverlay from "./components/GridOverlay";
+import SmoothScroll from "./components/motion/SmoothScroll";
 
 export const metadata = {
   title: "팔라티노 멤버스",
@@ -22,6 +23,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
+        <SmoothScroll />
         <Header />
         {children}
         <Footer />

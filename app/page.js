@@ -3,6 +3,8 @@ import MembersCarousel from "./components/MembersCarousel";
 import CtaBand from "./components/CtaBand";
 import Reveal from "./components/Reveal";
 import ScrollZoom from "./components/ScrollZoom";
+import Hero from "./components/Hero";
+import Media from "./components/Media";
 
 export const metadata = {
   title: "팔라티노 멤버스",
@@ -11,28 +13,19 @@ export const metadata = {
 export default function HomePage() {
   return (
     <>
-      <header className="hero">
-        <div className="hero-frame" />
-        <div className="wrap hero-inner">
-          <div className="hero-eyebrow">팔라티노 멤버스</div>
-          <h1>
-            품격은 스스로 증명하지 않습니다.
-            <br />
-            팔라티노가 증명합니다.
-          </h1>
-          <p className="sub">
-            업종당 단 하나, 엄격한 기준을 통과한 기업만이 팔라티노 멤버스가 됩니다.
-          </p>
-          <div className="hero-ctas">
-            <Link className="btn btn-primary" href="/apply">
-              기업 심사 요청
-            </Link>
-            <Link className="btn btn-ghost" href="/benefit/individual">
-              클럽 혜택 보기
-            </Link>
-          </div>
-        </div>
-      </header>
+      <Hero
+        media={{ src: "main/01_hero", label: "히어로 메인 비주얼 (영상 가능)", ratio: "16:9", video: true }}
+        eyebrow="팔라티노 멤버스"
+        lines={["품격은 스스로 증명하지 않습니다.", "팔라티노가 증명합니다."]}
+        sub="업종당 단 하나, 엄격한 기준을 통과한 기업만이 팔라티노 멤버스가 됩니다."
+      >
+        <Link className="btn btn-primary" href="/apply">
+          기업 심사 요청
+        </Link>
+        <Link className="btn btn-ghost" href="/benefit/individual">
+          클럽 혜택 보기
+        </Link>
+      </Hero>
 
       <section>
         <Reveal>
@@ -50,9 +43,7 @@ export default function HomePage() {
       </section>
 
       <ScrollZoom className="wide-img-band">
-        <div className="ph wide-img-ph">
-          <span>[이미지] 팔라티노 대표 비주얼 · 16:4</span>
-        </div>
+        <Media className="wide-img-ph" src="main/03_brand-band" label="팔라티노 대표 비주얼" ratio="16:4" />
       </ScrollZoom>
 
       <section className="full-sec">
@@ -78,13 +69,7 @@ export default function HomePage() {
           <Reveal>
           <div className="lifestyle-split">
             <div className="lifestyle-card">
-              <div className="lifestyle-bg ph">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#8B8579" strokeWidth="1">
-                  <rect x="3" y="5" width="18" height="14" rx="1" />
-                  <circle cx="8.5" cy="10.5" r="1.5" />
-                  <path d="M21 15l-5-4-4 3-3-2-6 5" />
-                </svg>
-              </div>
+              <Media className="lifestyle-bg" src="main/05_benefit-corporate" label="기업멤버 혜택 배경" ratio="4:3" />
               <div className="lifestyle-veil" />
               <div className="lifestyle-mark center">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
@@ -115,13 +100,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="lifestyle-card">
-              <div className="lifestyle-bg ph">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#8B8579" strokeWidth="1">
-                  <circle cx="9" cy="8" r="3" />
-                  <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-                  <path d="M16 14c2.8 0 5 2.2 5 5" />
-                </svg>
-              </div>
+              <Media className="lifestyle-bg" src="main/05_benefit-club" label="클럽 혜택 배경" ratio="4:3" />
               <div className="lifestyle-veil" />
               <div className="lifestyle-mark center">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
