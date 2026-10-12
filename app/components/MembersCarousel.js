@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { BRANDS, getBrandSlug } from "../data/brands";
+import Media from "./Media";
 
 const INDUSTRIES = [
   "뷰티·코스메틱", "F&B·외식", "웨딩·이벤트", "주얼리·시계",
@@ -18,8 +19,8 @@ const ITEMS = INDUSTRIES.map((industry) => {
   };
 });
 
-const CARD_W = 380;
-const GAP = 24;
+const CARD_W = 420; // globals.css의 .mc-card 폭·.mc-track 간격과 같아야 한다
+const GAP = 16;
 const STEP = CARD_W + GAP;
 const DURATION = 3000;
 
@@ -71,13 +72,16 @@ export default function MembersCarousel({ footerLink }) {
       >
         {items.map((item, i) => (
           <Link className="mc-card" href={item.href} key={i}>
-            <div className="mc-img">
-              <span>[이미지] 업종 대표 브랜드 · 4:3</span>
-            </div>
-            <div className="mc-body">
-              <div className="mc-badge">{item.industry}</div>
-              <div className="mc-name">{item.name}</div>
-              <div className="mc-desc">{item.desc}</div>
+            <Media
+              className="thumbBox"
+              src={`main/04_member-${(i % ITEMS.length) + 1}`}
+              label={`${item.industry} 대표 브랜드`}
+              ratio="400:560"
+            />
+            <div className="textArea">
+              <p className="cat">{item.industry}</p>
+              <h6 className="contentTitle">{item.name}</h6>
+              <p className="contentText">{item.desc}</p>
             </div>
           </Link>
         ))}

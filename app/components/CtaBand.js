@@ -1,15 +1,10 @@
 import InquiryForm from "./InquiryForm";
+import SubSec from "./SubSec";
 
 export default function CtaBand() {
   return (
-    <section className="cta-band" id="apply">
-      <div className="wrap">
-        <div className="sec-head">
-          <div className="sec-title">기업 심사 문의</div>
-          <p className="sec-lead">신청 자격과 절차를 확인하고, 지금 문의하세요.</p>
-        </div>
-        <InquiryForm />
-      </div>
-    </section>
+    <SubSec id="apply" gray className="cta-band" label="기업 심사 문의" title="신청 자격과 절차를 확인하고, 지금 문의하세요.">
+      <InquiryForm />
+    </SubSec>
   );
 }

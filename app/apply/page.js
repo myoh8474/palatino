@@ -7,8 +7,8 @@ export default function ApplyPage() {
   return (
     <>
       <SubVisual />
-      <section>
-        <div className="wrap">
+      <section className="subSec">
+        <div className="innerWrap">
           <ApplyTabs />
         </div>
       </section>

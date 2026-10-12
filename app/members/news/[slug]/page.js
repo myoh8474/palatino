@@ -7,13 +7,15 @@ export function generateStaticParams() {
   return NEWS.map((n) => ({ slug: n.slug }));
 }
 
-export function generateMetadata({ params }) {
-  const item = NEWS.find((n) => n.slug === params.slug);
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const item = NEWS.find((n) => n.slug === slug);
   return { title: item ? `${item.title} | 팔라티노 멤버스` : "팔라티노 멤버스" };
 }
 
-export default function NewsDetailPage({ params }) {
-  const item = NEWS.find((n) => n.slug === params.slug);
+export default async function NewsDetailPage({ params }) {
+  const { slug } = await params;
+  const item = NEWS.find((n) => n.slug === slug);
   if (!item) notFound();
 
   const bodyLines = item.body.split("\n");
@@ -25,8 +27,8 @@ export default function NewsDetailPage({ params }) {
         title={item.title}
         hideBanner
       />
-      <section>
-        <div className="wrap">
+      <section className="subSec">
+        <div className="innerWrap">
           <div className="news-detail">
             <div className="news-detail-meta">
               <span className="news-date">{item.date}</span>

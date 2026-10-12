@@ -12,8 +12,11 @@ paths:
   - `SplitLines` — 헤드라인을 줄 단위로 마스크 안에서 밀어 올림
   - `ScrollZoom` — 스크롤 진행에 따라 이미지가 확대 상태에서 원래 크기로
   - `SmoothScroll` — Lenis 부드러운 스크롤 (layout에 한 번만)
+  - `motion/PinExpand` — 화면 고정 상태에서 작은 창이 전체 화면으로 열리고 문구가 등장 (스크롤 연동)
+  - `motion/PanelAccordion` — 가로 아코디언: hover한 패널이 넓어지며 배경·설명 등장
+  - `motion/BgTabs` — 풀스크린 탭: 탭에 따라 배경이 서서히 바뀜
 - 새 유형이 필요하면 `app/components/motion/`에 컴포넌트를 추가한다. 공통 설정(이징·길이)은 `app/components/motion/config.js`.
 - gsap은 클라이언트 컴포넌트에서 `gsap.context()`로 만들고 언마운트 시 `revert()`한다.
 - 절제: 한 화면에서 동시에 움직이는 요소는 적게. 회전·튕김·과한 패럴랙스 금지.
 - `prefers-reduced-motion: reduce`이면 모든 모션을 끄고 최종 상태로 보여준다.
-- 헤더: 맨 위에서는 투명, 스크롤하면 네이비 배경. GNB hover 시 전체 폭 메가 드롭다운. 메뉴 데이터는 `app/config/nav.js`에서만 읽는다.
+- 헤더: 맨 위에서는 투명, 스크롤하거나 GNB에 마우스를 올리면 흰 배경. 메인에서는 아래로 스크롤하면 숨고 위로 스크롤하면 다시 나타난다(서브페이지는 탭이 헤더 아래에 붙어 있어 숨기지 않음). GNB hover 시 메뉴별 드롭다운(하위 메뉴 2개 이상), 우측 버튼으로 전체메뉴 오버레이. 메뉴 데이터는 `app/config/nav.js`에서만 읽는다.

@@ -1,32 +1,27 @@
+import Reveal from "./Reveal";
+import SubSec from "./SubSec";
+
 export default function PartnerContactBand({ orgName, desc, contact, email, phone }) {
   return (
-    <section>
-      <div className="wrap">
-        <div className="partner-contact-box">
-        <div className="partner-contact-split">
-          <div>
-            <div className="partner-contact-org">{orgName}</div>
-            <p className="partner-contact-desc">{desc}</p>
-          </div>
-          <div className="partner-contact-right">
-            <div className="partner-contact-info">
-              <div className="partner-contact-info-row">
-                <span className="partner-contact-info-label">담당</span>
-                <span className="partner-contact-info-value">{contact}</span>
-              </div>
-              <div className="partner-contact-info-row">
-                <span className="partner-contact-info-label">Email</span>
-                <span className="partner-contact-info-value">{email}</span>
-              </div>
-              <div className="partner-contact-info-row">
-                <span className="partner-contact-info-label">Tel</span>
-                <span className="partner-contact-info-value">{phone}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        </div>
-      </div>
-    </section>
+    <SubSec gray label={orgName} title={desc}>
+      <Reveal>
+        <table className="specTable">
+          <tbody>
+            <tr>
+              <th>담당</th>
+              <td>{contact}</td>
+            </tr>
+            <tr>
+              <th>Email</th>
+              <td>{email}</td>
+            </tr>
+            <tr>
+              <th>Tel</th>
+              <td>{phone}</td>
+            </tr>
+          </tbody>
+        </table>
+      </Reveal>
+    </SubSec>
   );
 }

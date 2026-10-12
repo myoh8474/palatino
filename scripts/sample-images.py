@@ -13,7 +13,7 @@ NAVY = np.array([15, 29, 48]); NAVY2 = np.array([30, 48, 74]); IVORY = np.array(
 SAMPLES = [
     # 메인
     ("main/01_hero.jpg", 1920, 1080, "dark"),
-    ("main/03_brand-band.jpg", 1920, 480, "light"),
+    ("main/03_brand-band.jpg", 1920, 1080, "light"),
     ("main/05_benefit-corporate.jpg", 1200, 900, "dark"),
     ("main/05_benefit-club.jpg", 1200, 900, "light"),
     # 서브페이지 상단 비주얼 (메뉴 그룹별)

@@ -1,5 +1,6 @@
 import SubVisual from "../../components/SubVisual";
 import SubPageHeader from "../../components/SubPageHeader";
+import SubSec from "../../components/SubSec";
 import Reveal from "../../components/Reveal";
 import CtaBand from "../../components/CtaBand";
 import Media from "../../components/Media";
@@ -98,10 +99,9 @@ export default function CertificationOrganizationPage() {
         hideBanner
       />
 
-      <section style={{ paddingTop:"0", marginTop:"-40px" }}>
-        <div className="wrap">
-          <Reveal>
-            <div className="org2-box">
+      <SubSec id="chart" gray>
+        <Reveal>
+          <div className="org2-box">
             <div className="org2">
               <div className="org2-top">
                 <div className="org2-head">
@@ -125,70 +125,47 @@ export default function CertificationOrganizationPage() {
                 </div>
               </div>
             </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section style={{ padding:0 }}>
-        <Reveal>
-          <div className="role-box">
-            <div className="role-box-label">[이미지] 역할 배경 비주얼 · 16:7</div>
-            <div className="role-box-inner">
-              <div className="sec-eyebrow" style={{ textAlign:"center", color:"inherit" }}>조직별 역할</div>
-              <h2 className="sec-title" style={{ textAlign:"center" }}>각 조직이 맡는 일</h2>
-              <div className="role-grid">
-                {ROLES.map((role) => (
-                  <div className="role-card" key={role.title}>
-                    <div className="role-card-icon">{role.icon}</div>
-                    <div className="role-card-title">{role.title}</div>
-                    <div className="role-card-desc">{role.desc}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </Reveal>
-      </section>
+      </SubSec>
 
-      <section>
-        <div className="wrap">
-          <Reveal>
-            <div className="sec-eyebrow" style={{ textAlign:"center" }}>운영 원칙</div>
-            <h2 className="sec-title" style={{ textAlign:"center" }}>네 가지 원칙으로 운영합니다</h2>
-            <div className="criteria-grid">
-              {PRINCIPLES.map((p, i) => (
-                <div className="criteria-card" key={p.t}>
-                  <Media className="criteria-thumb ph" src={`certification/organization/principle-${i + 1}`} label={p.img} />
-                  <div className="criteria-body">
-                    <div className="t">{p.t}</div>
-                    <div className="d">{p.d}</div>
-                  </div>
-                </div>
-              ))}
+      <SubSec id="roles" label="조직별 역할" title="각 조직이 맡는 일">
+        <Reveal stagger className="cardGrid">
+          {ROLES.map((role) => (
+            <div className="infoBox" key={role.title}>
+              <div className="ico">{role.icon}</div>
+              <h4>{role.title}</h4>
+              <p>{role.desc}</p>
             </div>
-          </Reveal>
-        </div>
-      </section>
+          ))}
+        </Reveal>
+      </SubSec>
 
-      <section>
-        <div className="wrap">
-          <Reveal>
-            <div className="sec-eyebrow" style={{ textAlign:"center" }}>심사위원 소개</div>
-            <h2 className="sec-title" style={{ textAlign:"center" }}>팔라티노를 심사하는 사람들</h2>
-            <div className="judge-grid">
-              {JUDGES.map((judge) => (
-                <div className="judge-card" key={judge.name}>
-                  <div className="judge-avatar" />
-                  <div className="name">{judge.name}</div>
-                  <div className="org">{judge.org}</div>
-                  <div className="field">{judge.field}</div>
-                </div>
-              ))}
+      <SubSec id="principles" gray label="운영 원칙" title="네 가지 원칙으로 운영합니다">
+        <Reveal stagger className="cardGrid col4">
+          {PRINCIPLES.map((p, i) => (
+            <div className="card" key={p.t}>
+              <Media className="thumb" src={`certification/organization/principle-${i + 1}`} label={p.img.replace(" · 4:3", "")} ratio="4:3" />
+              <p className="cat font-inter">0{i + 1}</p>
+              <h4>{p.t}</h4>
+              <p>{p.d}</p>
             </div>
-          </Reveal>
-        </div>
-      </section>
+          ))}
+        </Reveal>
+      </SubSec>
+
+      <SubSec id="judges" label="심사위원 소개" title="팔라티노를 심사하는 사람들">
+        <Reveal stagger className="cardGrid col4">
+          {JUDGES.map((judge) => (
+            <div className="infoBox center" key={judge.name}>
+              <div className="avatar" />
+              <h4>{judge.name}</h4>
+              <p>{judge.org}</p>
+              <span className="tag">{judge.field}</span>
+            </div>
+          ))}
+        </Reveal>
+      </SubSec>
 
       <CtaBand />
     </>

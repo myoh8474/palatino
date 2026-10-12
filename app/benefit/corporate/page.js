@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SubVisual from "../../components/SubVisual";
 import SubPageHeader from "../../components/SubPageHeader";
+import SubSec from "../../components/SubSec";
 import Reveal from "../../components/Reveal";
 import Media from "../../components/Media";
 
@@ -44,39 +45,26 @@ export default function BenefitCorporatePage() {
         hideBanner
       />
 
-      <section style={{ padding: 0 }}>
-        <div className="wrap">
-          <div className="benefit-list">
-            {BENEFITS.map((b, i) => (
-              <Reveal key={b.num}>
-                <div className={`benefit-item${i % 2 === 1 ? " rev" : ""}`}>
-                  <div className="benefit-img">
-                    <Media className="ph" src={`benefit/corporate/${String(i + 1).padStart(2, "0")}`} label={`혜택 ${b.num} 이미지`} ratio="4:3" />
-                  </div>
-                  <div className="benefit-body">
-                    <div className="benefit-num">혜택 {b.num}</div>
-                    <div className="benefit-name">{b.title}</div>
-                    <p className="benefit-desc">{b.desc}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      {BENEFITS.map((b, i) => (
+        <SubSec key={b.num} id={`b${i + 1}`} gray={i % 2 === 0} label={`혜택 ${b.num}`} title={b.title} lead={b.desc}>
+          <Reveal>
+            <Media className="wideThumb" src={`benefit/corporate/${b.num}`} label={`혜택 ${b.num} 이미지`} ratio="21:9" />
+          </Reveal>
+        </SubSec>
+      ))}
 
-      <section style={{ textAlign: "center" }}>
-        <Reveal>
-          <div className="wrap">
-            <p style={{ fontSize: "15px", color: "var(--text-muted)", lineHeight: 1.8 }}>
-              지금 바로 신청하여 팔라티노 기업멤버가 되세요.
-            </p>
-            <Link className="btn btn-primary" style={{ marginTop: "28px" }} href="/apply">
-              기업 심사 요청
-            </Link>
-          </div>
-        </Reveal>
-      </section>
+      <SubSec
+        id="cta"
+        gray={BENEFITS.length % 2 === 0}
+        label="기업 심사 요청"
+        title="지금 바로 신청하여 팔라티노 기업멤버가 되세요."
+        more={
+          <Link className="moreBtn" href="/apply">
+            기업 심사 요청
+            <i className="arr" />
+          </Link>
+        }
+      />
     </>
   );
 }

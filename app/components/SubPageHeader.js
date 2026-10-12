@@ -1,57 +1,38 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
 import { findActiveChild } from "../config/nav";
 import Media from "./Media";
+import Reveal from "./Reveal";
 
-export default function SubPageHeader({ label, supertitle, title, subtitle, hideBanner, children, centered }) {
+// 서브페이지 첫 섹션 — 왼쪽 라벨, 오른쪽 큰 제목 + 요약. hideBanner가 아니면 아래에 와이드 이미지.
+export default function SubPageHeader({ label, supertitle, title, subtitle, hideBanner, children }) {
   const pathname = usePathname();
   const child = findActiveChild(pathname);
-  const textRef = useRef(null);
-  const [visible, setVisible] = useState(true);
-  const [bannerKey, setBannerKey] = useState(0);
-
-  useEffect(() => {
-    const el = textRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) { setVisible(true); observer.disconnect(); }
-      },
-      { threshold: 0.2 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [pathname]);
-
-  // pathname 변경 시 애니메이션 재실행을 위해 key 증가
-  useEffect(() => { setBannerKey(k => k + 1); }, [pathname]);
 
   return (
-    <>
-      {(label || title || subtitle) && (
-        <div className="sub-page-header">
-          <div className={`wrap sub-page-header-inner${visible ? " visible" : ""}${centered ? " centered" : ""}`} ref={textRef}>
-            {label && <div className="label">{label}</div>}
-            {supertitle && <div className="supertitle">{supertitle}</div>}
-            {title && <div className="title">{title}</div>}
-            {subtitle && <p className="subtitle">{subtitle}</p>}
+    <section className="subSec">
+      <div className="innerWrap">
+        <Reveal className="subHead">
+          <div>{label && <p className="containerTitle font-inter">{label}</p>}</div>
+          <div>
+            {supertitle && <p className="superTitle">{supertitle}</p>}
+            {title && <h2 className="bigCopy">{title}</h2>}
+            {subtitle && <p className="lead">{subtitle}</p>}
             {children}
           </div>
-        </div>
-      )}
-      {!hideBanner && child && (
-        <div className="sub-banner">
-          <Media
-            key={bannerKey}
-            className="ph"
-            src={`banners/${child.href.slice(1).replace(/\//g, "-")}`}
-            label={`${child.label} 서브 배너`}
-            ratio="1920×300"
-          />
-        </div>
-      )}
-    </>
+        </Reveal>
+        {!hideBanner && child && (
+          <Reveal>
+            <Media
+              className="wideThumb"
+              src={`banners/${child.href.slice(1).replace(/\//g, "-")}`}
+              label={`${child.label} 서브 배너`}
+              ratio="21:9"
+            />
+          </Reveal>
+        )}
+      </div>
+    </section>
   );
 }

@@ -26,8 +26,10 @@
 - 모바일: [확정 필요: 대응 시점] — 확정 전에는 새 미디어쿼리를 쓰지 않는다.
 
 ## 5. 스타일 방향
-- 디자인 톤: 딥 네이비 & 아이보리, 포인트는 샴페인 골드 1색(가는 선·작은 라벨에만). 폰트는 Pretendard 하나.
-- 인터랙션 참고: https://hanvit-ind.com/ — 풀스크린 히어로, 줄 단위 텍스트 등장, 스크롤 연동 미디어 확대, 투명→솔리드 헤더, 전체 폭 메가 드롭다운. 움직임과 분위기만 참고해 새로 구현한다.
+- **기준 시안(2026-10-12 결정)**: 사용자가 제공한 NOVAREX 시안(HTML 7개 + `css/style.css`)과 최대한 비슷하게 구성한다. 레이아웃·컬러·폰트·GNB 모두 시안을 따르고, 내용만 팔라티노 것을 넣는다. 이 문서와 `.claude/rules/`의 다른 항목(구조 유지, 둥근 모서리·그림자 금지, 토큰 밖 글자 크기 금지, 기획서에 없는 섹션 금지 등)이 시안과 충돌하면 시안을 따른다.
+- 시안의 클래스 이름(`sec1`~`sec8`, `subVisual`, `subTab`, `subSec`, `subHead`, `bigCopy`, `cardGrid`, `card`, `infoBox`, `specTable`, `processList`, `filterBtns` 등)을 그대로 쓴다. 스타일은 `app/globals.css` 끝의 "NOVAREX 시안 기준 레이아웃" 블록.
+- 디자인 톤: 화이트 & 잉크 블랙, 포인트는 블루 1색. 폰트는 한글 SUIT + 영문·숫자 Inter. `docs/claude-design-prompts.md`의 네이비·아이보리·Pretendard 설명과 충돌하면 이 항목을 따른다.
+- 인터랙션 참고: https://hanvit-ind.com/ — 풀스크린 히어로, 줄 단위 텍스트 등장, 스크롤 연동 미디어 확대, 투명→솔리드 헤더, 메뉴별 드롭다운 + 전체메뉴 오버레이. 움직임과 분위기만 참고해 새로 구현한다.
 - 레이아웃·타이포 스케일 참고: parnashotel.com, daewoongbio.co.kr/ko, hdc-holdings.com/ko/group/intro
 - 키워드: 큰 글씨 · 와이드 · 고급스러움 · 절제된 움직임. 요소는 적게, 여백은 크게, 한 화면에 메시지 하나.
 - 세부 규칙은 `.claude/rules/` (CSS, 모션, 이미지, 콘텐츠).

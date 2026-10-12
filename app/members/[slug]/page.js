@@ -3,6 +3,8 @@ import SubPageHeader from "../../components/SubPageHeader";
 import CtaBand from "../../components/CtaBand";
 import { BRANDS, getBrandSlug } from "../../data/brands";
 import Media from "../../components/Media";
+import SubSec from "../../components/SubSec";
+import Reveal from "../../components/Reveal";
 
 const BRAND_DB = {
   claire: {
@@ -96,54 +98,52 @@ export default async function BrandDetailPage({ params }) {
       />
 
       {/* ② 대표 비주얼 */}
-      <Media className="brand-hero-visual ph" src={`members/${slug}/hero`} label="브랜드 대표 비주얼" ratio="16:5" />
+      <section className="subSec gray">
+        <div className="innerWrap">
+          <Reveal>
+            <Media className="wideThumb" src={`members/${slug}/hero`} label="브랜드 대표 비주얼" ratio="21:9" />
+          </Reveal>
+        </div>
+      </section>
 
       {/* ③ 브랜드 소개 */}
-      <section>
-        <div className="wrap split">
-          <div className="copy">
-            <div className="sec-eyebrow">{brand.intro.eyebrow}</div>
-            <h2 className="sec-title">{brand.intro.heading}</h2>
-            {brand.intro.body.split("\n\n").map((para, i) => (
-              <p key={i}>{para}</p>
-            ))}
-          </div>
-          <Media className="ph" src={`members/${slug}/intro`} label="브랜드 소개 이미지" ratio="4:3" />
-        </div>
-      </section>
+      <SubSec
+        id="intro"
+        label={brand.intro.eyebrow}
+        title={brand.intro.heading}
+        lead={brand.intro.body.split("\n\n").map((para, i) => (
+          <span key={i} style={{ display: "block", marginTop: i ? "16px" : 0 }}>{para}</span>
+        ))}
+      >
+        <Reveal>
+          <Media className="wideThumb" src={`members/${slug}/intro`} label="브랜드 소개 이미지" ratio="21:9" />
+        </Reveal>
+      </SubSec>
 
       {/* ④ 인증 정보 */}
-      <section className="brand-stats-sec">
-        <div className="wrap">
-          <div className="brand-stats">
-            {brand.stats.map((s) => (
-              <div className="brand-stat" key={s.label}>
-                <div className="brand-stat-n">{s.n}</div>
-                <div className="brand-stat-label">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SubSec id="cert" gray>
+        <Reveal as="ul" className="statGrid col3">
+          {brand.stats.map((s) => (
+            <li key={s.label}>
+              <strong>{s.n}</strong>
+              <span>{s.label}</span>
+            </li>
+          ))}
+        </Reveal>
+      </SubSec>
 
       {/* ⑤ 주요 제품·서비스 */}
-      <section style={{ paddingBottom: "40px" }}>
-        <div className="wrap">
-          <div className="sec-eyebrow">주요 제품·서비스</div>
-          <h2 className="sec-title">{brand.productsHeading}</h2>
-          <div className="feature-row">
-            {brand.products.map((p, i) => (
-              <div className="feature-cell" key={i}>
-                <Media className="feature-img ph" src={`members/${slug}/product-${i + 1}`} label={p.img} />
-                <div className="feature-body">
-                  <div className="t">{p.t}</div>
-                  <div className="d">{p.d}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SubSec id="products" label="주요 제품·서비스" title={brand.productsHeading}>
+        <Reveal stagger className="cardGrid">
+          {brand.products.map((p, i) => (
+            <div className="card" key={i}>
+              <Media className="thumb" src={`members/${slug}/product-${i + 1}`} label={p.img.replace(" · 4:3", "")} ratio="4:3" />
+              <h4>{p.t}</h4>
+              <p>{p.d}</p>
+            </div>
+          ))}
+        </Reveal>
+      </SubSec>
 
       {/* 이전/다음 */}
       <nav className="brand-pager">
