@@ -1,9 +1,6 @@
 import Link from "next/link";
-import SubVisual from "../../components/SubVisual";
-import SubPageHeader from "../../components/SubPageHeader";
+import BenefitPage from "../../components/BenefitPage";
 import SubSec from "../../components/SubSec";
-import Reveal from "../../components/Reveal";
-import Media from "../../components/Media";
 
 export const metadata = { title: "기업멤버 혜택 | 팔라티노 멤버스" };
 
@@ -37,22 +34,14 @@ const BENEFITS = [
 
 export default function BenefitCorporatePage() {
   return (
-    <>
-      <SubVisual />
-      <SubPageHeader
-        label="Benefits"
-        title={<>팔라티노 선정이 브랜드를<br />사업 기회로 만듭니다.</>}
-        hideBanner
-      />
-
-      {BENEFITS.map((b, i) => (
-        <SubSec key={b.num} id={`b${i + 1}`} gray={i % 2 === 0} label={`혜택 ${b.num}`} title={b.title} lead={b.desc}>
-          <Reveal>
-            <Media className="wideThumb" src={`benefit/corporate/${b.num}`} label={`혜택 ${b.num} 이미지`} ratio="21:9" />
-          </Reveal>
-        </SubSec>
-      ))}
-
+    <BenefitPage
+      cate="Benefits"
+      heading="기업멤버 혜택"
+      lead={<>팔라티노 선정이 브랜드를<br />사업 기회로 만듭니다.</>}
+      benefits={BENEFITS}
+      imgBase="benefit/corporate"
+      heroSrc="visuals/benefit-corporate"
+    >
       <SubSec
         id="cta"
         gray={BENEFITS.length % 2 === 0}
@@ -65,6 +54,6 @@ export default function BenefitCorporatePage() {
           </Link>
         }
       />
-    </>
+    </BenefitPage>
   );
 }

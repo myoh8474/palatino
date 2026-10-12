@@ -14,12 +14,13 @@
 |---|---|---|---|
 | main/01_hero.jpg (+ .mp4) | 히어로 메인 비주얼 | 16:9 | 1920×1080 |
 | main/03_brand-band.jpg | 팔라티노 대표 비주얼 (pin 확장 섹션, 전체 화면) | 16:9 | 1920×1080 |
-| main/04_member-1.jpg ~ 04_member-8.jpg | 기업회원 캐러셀 — 업종 대표 브랜드 (파일 없음, 자리만 있음) | 5:7 | 800×1120 |
+| main/04_member-1.jpg ~ 04_member-8.jpg | 기업회원 캐러셀 — 업종 대표 브랜드 (파일 없음, 자리만 있음. 높이는 화면 높이의 36%로 맞춰 잘림) | 1:1 | 840×840 |
 | main/05_benefit-corporate.jpg | 멤버스 혜택 — 기업멤버 패널 배경 | 4:3 | 1600×1200 |
 | main/05_benefit-club.jpg | 멤버스 혜택 — 클럽 패널 배경 | 4:3 | 1600×1200 |
 
 메인의 주최·주관, 인증 기준, 신청 카드는 서브페이지 이미지를 함께 씁니다
 (`partners/*/02_about`, `certification/overview/03_process-bg`, `visuals/apply`, `visuals/benefit-corporate`).
+| certification/overview/04_cycle-bg.jpg | 인증 주기와 자격 — 배너 배경 (파일 없음, 자리만 있음) | 9:4 | 1440×640 |
 2026-10-12 레이아웃 변경으로 서브페이지의 와이드 이미지(`banners/*`, `*/02_about`, `about/02_origin`, `benefit/*`)는 21:9로 잘려 보이며,
 `certification/overview/03_process-1~5`는 현재 쓰이지 않습니다.
 

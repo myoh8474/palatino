@@ -1,9 +1,7 @@
-import SubVisual from "../../components/SubVisual";
-import SubPageHeader from "../../components/SubPageHeader";
-import SubSec from "../../components/SubSec";
+import SubIntro from "../../components/SubIntro";
 import Reveal from "../../components/Reveal";
-import CtaBand from "../../components/CtaBand";
 import Media from "../../components/Media";
+import PanelAccordion from "../../components/motion/PanelAccordion";
 
 export const metadata = { title: "인증개요 | 팔라티노 멤버스" };
 
@@ -20,12 +18,33 @@ const CRITERIA = [
   { img: "지속가능성 이미지", title: "지속가능성", desc: "안정적인 업력과 경영 이력을 바탕으로 장기적으로 브랜드를 유지할 수 있는지 검토합니다." },
 ];
 
+// icon: 카드 우측 상단 아이콘 (24×24 선 아이콘의 path들)
 const PROCESS_STEPS = [
-  { t: "신청", d: "온라인으로 심사 신청서를 제출합니다." },
-  { t: "서류·평판 검증", d: "제출 서류의 진위, 자격 요건, 시장 평판을 확인합니다." },
-  { t: "대표자 인터뷰", d: "경영 철학과 브랜드 방향성을 직접 확인합니다." },
-  { t: "전문위원 평가", d: "[확정 필요: 인증위원회 구성] 전문위원단이 종합 평가를 진행합니다." },
-  { t: "최종 선정", d: "팔라티노의 기준을 충족한 업종별 대표 브랜드로 최종 선정됩니다." },
+  {
+    t: "신청",
+    d: "온라인으로 심사 신청서를 제출합니다.",
+    icon: <><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></>,
+  },
+  {
+    t: "서류·평판 검증",
+    d: "제출 서류의 진위, 자격 요건, 시장 평판을 확인합니다.",
+    icon: <><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3M8.5 11l1.8 1.8 3.4-3.6" /></>,
+  },
+  {
+    t: "대표자 인터뷰",
+    d: "경영 철학과 브랜드 방향성을 직접 확인합니다.",
+    icon: <><path d="M4 4h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3 2.5V13H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" /><path d="M20 9h.5A1.5 1.5 0 0 1 22 10.5v5a1.5 1.5 0 0 1-1.5 1.5H19v2.5L16 17h-4" /></>,
+  },
+  {
+    t: "전문위원 평가",
+    d: "[확정 필요: 인증위원회 구성] 전문위원단이 종합 평가를 진행합니다.",
+    icon: <><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V3h6v1M9 13l2 2 4-4" /></>,
+  },
+  {
+    t: "최종 선정",
+    d: "팔라티노의 기준을 충족한 업종별 대표 브랜드로 최종 선정됩니다.",
+    icon: <><circle cx="12" cy="9" r="6" /><path d="M8.5 14.2L7 21l5-3 5 3-1.5-6.8" /></>,
+  },
 ];
 
 const CYCLE_ITEMS = [
@@ -38,53 +57,96 @@ const CYCLE_ITEMS = [
 export default function CertificationOverviewPage() {
   return (
     <>
-      <SubVisual />
-      <SubPageHeader
+      <SubIntro
+        hideTitle
+        tabs={[]}
         label="Certification"
-        title="선정의 기준과 절차"
-        subtitle="팔라티노가 어떤 기준으로 업종별 대표 브랜드를 선정하는지 안내합니다."
       >
         {INTRO_PARAGRAPHS.map((p) => (
           <p key={p} className="subtitle">{p}</p>
         ))}
-      </SubPageHeader>
+      </SubIntro>
 
-      <SubSec id="criteria" gray label="인증 기준" title="팔라티노가 보는 4가지 평가 영역">
-        <Reveal stagger className="cardGrid col4">
-          {CRITERIA.map((item, i) => (
-            <div className="card" key={item.title}>
-              <Media className="thumb" src={`certification/overview/02_criteria-${i + 1}`} label={item.img} ratio="4:3" />
-              <p className="cat font-inter">0{i + 1}</p>
-              <h4>{item.title}</h4>
-              <p>{item.desc}</p>
+      {/* 인증 기준 — 가로 아코디언 (흰 배경, 본문 폭, 화면 높이에 맞춤) */}
+      <section className="subSec sec4 fit light" id="criteria">
+        <div className="innerWrap">
+          <Reveal className="subHead center">
+            <div><p className="containerTitle">인증 기준</p></div>
+            <div>
+            {/* 타이틀 문구는 초안 (기존: "팔라티노가 보는 4가지 평가 영역") — 확정 전 검토 필요 */}
+            <h2 className="bigCopy">품질부터 지속가능성까지,<br />네 가지 기준으로 브랜드의 품격을 심사합니다.</h2></div>
+          </Reveal>
+          <PanelAccordion
+          items={CRITERIA.map((item, i) => ({
+            title: item.title,
+            desc: item.desc,
+            media: (
+              <Media className="bgImg" src={`certification/overview/02_criteria-${i + 1}`} label={item.img} ratio="4:3">
+                <span className="veil" />
+              </Media>
+            ),
+          }))}
+        />
+        </div>
+      </section>
+
+      {/* 인증 절차 — 화면 높이에 맞춘 배경 이미지 + 반투명 카드 5단계 */}
+      <section className="subSec fullH bgSec" id="process">
+        <Media className="bg" src="certification/overview/03_process-bg" label="인증 절차 배경" ratio="16:9" />
+        <div className="innerWrap">
+          <Reveal className="subHead center">
+            <div><p className="containerTitle">인증 절차</p></div>
+            <div>
+              {/* 타이틀 문구는 초안 (기존: "신청부터 혜택 제공까지") — 확정 전 검토 필요 */}
+              <h2 className="bigCopy">신청부터 최종 선정까지,<br />다섯 단계의 심사를 거쳐 팔라티노 멤버스가 됩니다.</h2>
             </div>
-          ))}
-        </Reveal>
-      </SubSec>
+          </Reveal>
+          <Reveal as="ol" stagger className="glassList">
+            {PROCESS_STEPS.map((step, i) => (
+              <li key={step.t}>
+                {i > 0 && (
+                  <i className="arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M4 12h16M14 6l6 6-6 6" />
+                    </svg>
+                  </i>
+                )}
+                <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  {step.icon}
+                </svg>
+                <span className="num">0{i + 1}</span>
+                <h5>{step.t}</h5>
+                <p>{step.d}</p>
+              </li>
+            ))}
+          </Reveal>
+        </div>
+      </section>
 
-      <SubSec id="process" label="인증 절차" title="신청부터 혜택 제공까지">
-        <Reveal as="ol" className="processList">
-          {PROCESS_STEPS.map((step) => (
-            <li key={step.t}>
-              <h5>{step.t}</h5>
-              <p>{step.d}</p>
-            </li>
-          ))}
-        </Reveal>
-      </SubSec>
+      {/* 인증 주기와 자격 — 1440px 배너(배경 이미지) 안에 왼쪽 두 줄 타이틀 + 오른쪽 카드 4개 */}
+      <section className="subSec fullH" id="cycle">
+        <div className="innerWrap">
+        <div className="bannerBox">
+          <Media className="bg" src="certification/overview/04_cycle-bg" label="인증 주기 배너 배경" ratio="9:4" />
+        <div className="splitSec mid">
+          <Reveal className="splitHead">
+            <p className="containerTitle">인증 주기와 자격</p>
+            {/* 타이틀 문구는 초안 (기존: "선정 자격은 매년 갱신됩니다") — 확정 전 검토 필요 */}
+            <h2 className="bigCopy">선정은 한 번으로 끝나지 않습니다.<br />자격은 매년 다시 심사해 갱신됩니다.</h2>
+          </Reveal>
+          <Reveal stagger className="cardGrid col2">
+            {CYCLE_ITEMS.map((item) => (
+              <div className="infoBox stat" key={item.label}>
+                <p className="cat">{item.label}</p>
+                <h4>{item.value}</h4>
+              </div>
+            ))}
+          </Reveal>
+        </div>
+        </div>
+        </div>
+      </section>
 
-      <SubSec id="cycle" gray label="인증 주기와 자격" title="선정 자격은 매년 갱신됩니다">
-        <Reveal stagger className="cardGrid col4">
-          {CYCLE_ITEMS.map((item) => (
-            <div className="infoBox" key={item.label}>
-              <h4>{item.label}</h4>
-              <p>{item.value}</p>
-            </div>
-          ))}
-        </Reveal>
-      </SubSec>
-
-      <CtaBand />
     </>
   );
 }

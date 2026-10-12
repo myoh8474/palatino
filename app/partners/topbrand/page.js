@@ -1,5 +1,4 @@
-import SubVisual from "../../components/SubVisual";
-import SubPageHeader from "../../components/SubPageHeader";
+import SubIntro from "../../components/SubIntro";
 import SubSec from "../../components/SubSec";
 import Reveal from "../../components/Reveal";
 import PartnerContactBand from "../../components/PartnerContactBand";
@@ -22,15 +21,14 @@ const ACTIVITIES = [
 export default function TopbrandPage() {
   return (
     <>
-      <SubVisual />
-      <SubPageHeader
+      <SubIntro
         label="Partners"
         title="탑브랜드협회"
         subtitle="탑브랜드 기업 대표들의 모임이자 팔라티노 멤버스 프로젝트의 주최 조직입니다."
       >
         <p className="subtitle">팔라티노의 기준으로 선정된 기업에 한해 탑브랜드협회 회원사 자격이 부여됩니다.</p>
         <p className="subtitle">협회는 K브랜드로 결집한 기업들이 함께 교류하고 시장을 넓혀가는 기반을 제공합니다.</p>
-      </SubPageHeader>
+      </SubIntro>
 
       <SubSec
         id="about"

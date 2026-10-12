@@ -1,5 +1,5 @@
 "use client";
-// 풀스크린 탭 — 탭을 고르면 배경이 서서히 바뀌고 해당 설명이 펼쳐진다.
+// 풀스크린 탭 — 설명은 모두 펼쳐 두고, 마우스를 올린 항목만 밝아지며 배경이 서서히 바뀐다.
 // items: [{ title, desc, href, more, media: <Media … /> }]
 import Link from "next/link";
 import { useState } from "react";
@@ -19,12 +19,12 @@ export default function BgTabs({ title, big, items }) {
         <ul className="serviceTabs">
           {items.map((item, i) => (
             <li className={i === active ? "active" : ""} key={item.title}>
-              <button type="button" aria-expanded={i === active} onClick={() => setActive(i)} onMouseEnter={() => setActive(i)}>
+              <button type="button" aria-pressed={i === active} onClick={() => setActive(i)} onMouseEnter={() => setActive(i)}>
                 {item.title}
               </button>
-              <div className="desc">
+              <div className="desc" onMouseEnter={() => setActive(i)}>
                 <p>{item.desc}</p>
-                <Link href={item.href} className="moreBtn" tabIndex={i === active ? 0 : -1}>
+                <Link href={item.href} className="moreBtn" onFocus={() => setActive(i)}>
                   {item.more}
                   <i className="arr" />
                 </Link>

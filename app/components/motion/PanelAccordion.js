@@ -1,6 +1,6 @@
 "use client";
 // 가로 아코디언 — 마우스를 올리거나 포커스한 패널이 넓어지며 배경 이미지와 설명이 나타난다.
-// items: [{ title, desc, href, more, media: <Media … /> }]
+// items: [{ title, desc, media: <Media … />, href?, more? }] — href가 없으면 링크 없이 설명만
 import Link from "next/link";
 import { useState } from "react";
 
@@ -24,10 +24,12 @@ export default function PanelAccordion({ items }) {
             </div>
             <div className="itemContent">
               <p>{item.desc}</p>
-              <Link href={item.href} className="moreBtn">
-                {item.more}
-                <i className="arr" />
-              </Link>
+              {item.href && (
+                <Link href={item.href} className="moreBtn">
+                  {item.more}
+                  <i className="arr" />
+                </Link>
+              )}
             </div>
           </div>
         </li>

@@ -20,7 +20,7 @@ const ITEMS = INDUSTRIES.map((industry) => {
 });
 
 const CARD_W = 420; // globals.css의 .mc-card 폭·.mc-track 간격과 같아야 한다
-const GAP = 16;
+const GAP = 8;
 const STEP = CARD_W + GAP;
 const DURATION = 3000;
 
@@ -76,7 +76,7 @@ export default function MembersCarousel({ footerLink }) {
               className="thumbBox"
               src={`main/04_member-${(i % ITEMS.length) + 1}`}
               label={`${item.industry} 대표 브랜드`}
-              ratio="400:560"
+              ratio="1:1"
             />
             <div className="textArea">
               <p className="cat">{item.industry}</p>

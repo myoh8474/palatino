@@ -1,5 +1,4 @@
-import SubVisual from "../../components/SubVisual";
-import SubPageHeader from "../../components/SubPageHeader";
+import SubIntro from "../../components/SubIntro";
 import SubSec from "../../components/SubSec";
 import Reveal from "../../components/Reveal";
 import PartnerContactBand from "../../components/PartnerContactBand";
@@ -22,8 +21,7 @@ const ACTIVITIES = [
 export default function PremiumInstitutePage() {
   return (
     <>
-      <SubVisual />
-      <SubPageHeader
+      <SubIntro
         label="Partners"
         supertitle="한국프리미엄브랜드진흥원"
         title="인증 기준의 설계자"

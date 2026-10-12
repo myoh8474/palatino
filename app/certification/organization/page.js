@@ -1,5 +1,4 @@
-import SubVisual from "../../components/SubVisual";
-import SubPageHeader from "../../components/SubPageHeader";
+import SubIntro from "../../components/SubIntro";
 import SubSec from "../../components/SubSec";
 import Reveal from "../../components/Reveal";
 import CtaBand from "../../components/CtaBand";
@@ -91,12 +90,10 @@ const JUDGES = [
 export default function CertificationOrganizationPage() {
   return (
     <>
-      <SubVisual />
-      <SubPageHeader
+      <SubIntro
         label="Organization"
         title="인증조직"
         subtitle="팔라티노 인증을 운영하는 조직 구성과 원칙을 소개합니다."
-        hideBanner
       />
 
       <SubSec id="chart" gray>

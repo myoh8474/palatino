@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { NAV_GROUPS, findActiveGroup, groupHref, isGroupActive } from "../config/nav";
+import { NAV_GROUPS, groupHref, isGroupActive } from "../config/nav";
 
 // 헤더 상태
 // - 맨 위: 투명 (메인은 히어로 위라 밝은 글자, 서브페이지는 어두운 글자)
@@ -14,7 +14,8 @@ import { NAV_GROUPS, findActiveGroup, groupHref, isGroupActive } from "../config
 export default function Header() {
   const pathname = usePathname();
   // 페이지 맨 위가 어두운 비주얼(메인 히어로, 서브비주얼)이면 밝은 글자로 시작
-  const overDark = pathname === "/" || !!findActiveGroup(pathname);
+  // (서브페이지 인트로는 흰 배경에서 시작하므로, 실제로 어두운 비주얼이 있는지는 화면에서 확인한다)
+  const [overDark, setOverDark] = useState(pathname === "/" || pathname === "/apply");
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [navHover, setNavHover] = useState(false);
@@ -26,6 +27,10 @@ export default function Header() {
     setMenuOpen(false);
     setNavHover(false);
   }
+
+  useEffect(() => {
+    setOverDark(!!document.querySelector(".sec1, .subVisual, .stackHero"));
+  }, [pathname]);
 
   useEffect(() => {
     let lastY = window.scrollY;
