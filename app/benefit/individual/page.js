@@ -1,8 +1,9 @@
 import Link from "next/link";
 import SubVisual from "../../components/SubVisual";
 import SubPageHeader from "../../components/SubPageHeader";
+import Reveal from "../../components/Reveal";
 
-export const metadata = { title: "개인멤버혜택 | 팔라티노 멤버스" };
+export const metadata = { title: "클럽 혜택 | 팔라티노 멤버스" };
 
 const BENEFITS = [
   {
@@ -28,8 +29,7 @@ export default function BenefitIndividualPage() {
       <SubVisual />
       <SubPageHeader
         label="Benefits"
-        title="개인멤버혜택"
-        subtitle="검증된 선택, 한 곳에서 만나세요."
+        title={<>팔라티노가 검증한 브랜드만<br />경험하는 자격입니다.</>}
         hideBanner
       />
 
@@ -37,30 +37,34 @@ export default function BenefitIndividualPage() {
         <div className="wrap">
           <div className="benefit-list">
             {BENEFITS.map((b, i) => (
-              <div className={`benefit-item${i % 2 === 1 ? " rev" : ""}`} key={b.num}>
-                <div className="benefit-img">
-                  <div className="ph" />
+              <Reveal key={b.num}>
+                <div className={`benefit-item${i % 2 === 1 ? " rev" : ""}`}>
+                  <div className="benefit-img">
+                    <div className="ph" />
+                  </div>
+                  <div className="benefit-body">
+                    <div className="benefit-num">혜택 {b.num}</div>
+                    <div className="benefit-name">{b.title}</div>
+                    <p className="benefit-desc">{b.desc}</p>
+                  </div>
                 </div>
-                <div className="benefit-body">
-                  <div className="benefit-num">혜택 {b.num}</div>
-                  <div className="benefit-name">{b.title}</div>
-                  <p className="benefit-desc">{b.desc}</p>
-                </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       <section style={{ textAlign: "center" }}>
-        <div className="wrap">
-          <p style={{ fontSize: "15px", color: "var(--text-muted)", lineHeight: 1.8 }}>
-            지금 바로 신청하여 팔라티노 개인멤버가 되세요.
-          </p>
-          <Link className="btn btn-primary" style={{ marginTop: "28px" }} href="/apply">
-            클럽 가입하기
-          </Link>
-        </div>
+        <Reveal>
+          <div className="wrap">
+            <p style={{ fontSize: "15px", color: "var(--text-muted)", lineHeight: 1.8 }}>
+              지금 바로 신청하여 팔라티노 개인멤버가 되세요.
+            </p>
+            <Link className="btn btn-primary" style={{ marginTop: "28px" }} href="/apply">
+              클럽 가입하기
+            </Link>
+          </div>
+        </Reveal>
       </section>
     </>
   );

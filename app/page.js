@@ -1,6 +1,8 @@
 import Link from "next/link";
 import MembersCarousel from "./components/MembersCarousel";
 import CtaBand from "./components/CtaBand";
+import Reveal from "./components/Reveal";
+import ScrollZoom from "./components/ScrollZoom";
 
 export const metadata = {
   title: "팔라티노 멤버스",
@@ -33,40 +35,47 @@ export default function HomePage() {
       </header>
 
       <section>
-        <div className="wrap intro-copy">
-          <div style={{ fontFamily: "var(--serif)", fontSize: "var(--t-h2)", fontWeight: 800, lineHeight: 1.2, marginBottom: "24px" }}>
-            팔라티노 멤버스란?
+        <Reveal>
+          <div className="wrap intro-copy">
+            <div style={{ fontFamily: "var(--serif)", fontSize: "var(--t-h2)", fontWeight: 800, lineHeight: 1.2, marginBottom: "24px" }}>
+              팔라티노 멤버스란?
+            </div>
+            <p>팔라티노 멤버스는 국내 중소·중견기업의 업종별 탑클래스 브랜드를 선정해 하나의 K브랜드로 결집하는 브랜드 멤버십입니다.</p>
+            <p>기업에는 선정 지위와 공동 이미지를, 소비자에게는 좋은 국내 브랜드를 발견할 기준을 제공합니다.</p>
+            <Link className="sec-link" href="/about/intro">
+              팔라티노 소개 자세히 보기
+            </Link>
           </div>
-          <p>팔라티노 멤버스는 국내 중소·중견기업의 업종별 탑클래스 브랜드를 선정해 하나의 K브랜드로 결집하는 브랜드 멤버십입니다.</p>
-          <p>기업에는 선정 지위와 공동 이미지를, 소비자에게는 좋은 국내 브랜드를 발견할 기준을 제공합니다.</p>
-          <Link className="sec-link" href="/about/intro">
-            팔라티노 소개 자세히 보기
-          </Link>
-        </div>
+        </Reveal>
       </section>
 
-      <div className="wide-img-band">
+      <ScrollZoom className="wide-img-band">
         <div className="ph wide-img-ph">
           <span>[이미지] 팔라티노 대표 비주얼 · 16:4</span>
         </div>
-      </div>
+      </ScrollZoom>
 
       <section className="full-sec">
         <div className="wrap">
-          <div className="sec-head">
-            <div className="sec-title">선정된 팔라티노 기업회원</div>
-            <p className="sec-lead">업종당 단 하나, 심사를 통과한 기업만 이 자리에 오릅니다.</p>
-          </div>
-          <MembersCarousel footerLink={<Link className="sec-link" href="/members/intro">기업멤버 전체 보기</Link>} />
+          <Reveal>
+            <div className="sec-head">
+              <div className="sec-title">선정된 팔라티노 기업회원</div>
+              <p className="sec-lead">업종당 단 하나, 심사를 통과한 기업만 이 자리에 오릅니다.</p>
+            </div>
+            <MembersCarousel footerLink={<Link className="sec-link" href="/members/intro">기업멤버 전체 보기</Link>} />
+          </Reveal>
         </div>
       </section>
 
       <section id="benefit" className="benefit-sec">
         <div className="wrap">
-          <div className="sec-head">
-            <div className="sec-title">멤버스 혜택</div>
-            <p className="sec-lead">기업과 개인, 서로 다른 방식으로 같은 가치를 얻습니다.</p>
-          </div>
+          <Reveal>
+            <div className="sec-head">
+              <div className="sec-title">멤버스 혜택</div>
+              <p className="sec-lead">기업과 개인, 서로 다른 방식으로 같은 가치를 얻습니다.</p>
+            </div>
+          </Reveal>
+          <Reveal>
           <div className="lifestyle-split">
             <div className="lifestyle-card">
               <div className="lifestyle-bg ph">
@@ -140,6 +149,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 

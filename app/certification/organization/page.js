@@ -97,9 +97,10 @@ export default function CertificationOrganizationPage() {
         hideBanner
       />
 
-      <section style={{ paddingTop:"20px" }}>
+      <section style={{ paddingTop:"0", marginTop:"-40px" }}>
         <div className="wrap">
           <Reveal>
+            <div className="org2-box">
             <div className="org2">
               <div className="org2-top">
                 <div className="org2-head">
@@ -123,26 +124,30 @@ export default function CertificationOrganizationPage() {
                 </div>
               </div>
             </div>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      <section>
-        <div className="wrap">
-          <Reveal>
-            <div className="sec-eyebrow" style={{ textAlign:"center" }}>조직별 역할</div>
-            <h2 className="sec-title" style={{ textAlign:"center" }}>각 조직이 맡는 일</h2>
-            <div className="role-grid">
-              {ROLES.map((role, i) => (
-                <div className="role-card" key={role.title}>
-                  <div className="role-card-icon">{role.icon}</div>
-                  <div className="role-card-title">{role.title}</div>
-                  <div className="role-card-desc">{role.desc}</div>
-                </div>
-              ))}
+      <section style={{ padding:0 }}>
+        <Reveal>
+          <div className="role-box">
+            <div className="role-box-label">[이미지] 역할 배경 비주얼 · 16:7</div>
+            <div className="role-box-inner">
+              <div className="sec-eyebrow" style={{ textAlign:"center", color:"inherit" }}>조직별 역할</div>
+              <h2 className="sec-title" style={{ textAlign:"center" }}>각 조직이 맡는 일</h2>
+              <div className="role-grid">
+                {ROLES.map((role) => (
+                  <div className="role-card" key={role.title}>
+                    <div className="role-card-icon">{role.icon}</div>
+                    <div className="role-card-title">{role.title}</div>
+                    <div className="role-card-desc">{role.desc}</div>
+                  </div>
+                ))}
+              </div>
             </div>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </section>
 
       <section>

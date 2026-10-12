@@ -6,7 +6,9 @@
       "PowerShell(Get-Process node -ErrorAction SilentlyContinue)",
       "Bash(Remove-Item -Path \"C:\\\\Users\\\\zzmmh\\\\Downloads\\\\palatino_members_0929\\\\app\\\\partners\\\\sponsors\" -Recurse -Force)",
       "Bash(mkdir -p \"C:\\\\Users\\\\zzmmh\\\\Downloads\\\\palatino_members_0929\\\\app\\\\members\\\\[slug]\")",
-      "Bash(node -e \"const p=require\\('./app/../package.json'\\); console.log\\(p.dependencies?.next || p.devDependencies?.next\\)\")"
+      "Bash(node -e \"const p=require\\('./app/../package.json'\\); console.log\\(p.dependencies?.next || p.devDependencies?.next\\)\")",
+      "mcp__visualize__read_me",
+      "Bash(npx vercel *)"
     ]
   }
 }

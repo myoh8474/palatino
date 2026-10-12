@@ -14,7 +14,7 @@ export default function MembersIntroPage() {
         subtitle="업종별, 연도별로 활동해 온 팔라티노 멤버스입니다."
         hideBanner
       />
-      <section>
+      <section style={{ paddingTop:"10px" }}>
         <div className="wrap">
           <MembersFilter />
         </div>

@@ -37,6 +37,11 @@ export const NAV_GROUPS = [
     children: [{ label: "기업멤버 소개", href: "/members/intro", image: null }],
   },
   {
+    label: "멤버스 소식",
+    image: null,
+    children: [{ label: "멤버스 소식", href: "/members/news", image: null }],
+  },
+  {
     label: "멤버스 신청",
     image: null,
     children: [

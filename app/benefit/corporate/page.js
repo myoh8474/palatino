@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SubVisual from "../../components/SubVisual";
 import SubPageHeader from "../../components/SubPageHeader";
+import Reveal from "../../components/Reveal";
 
 export const metadata = { title: "기업멤버 혜택 | 팔라티노 멤버스" };
 
@@ -38,8 +39,7 @@ export default function BenefitCorporatePage() {
       <SubVisual />
       <SubPageHeader
         label="Benefits"
-        title="기업멤버 혜택"
-        subtitle="브랜드의 지위를, 사업 성과로 연결합니다."
+        title={<>팔라티노 선정이 브랜드를<br />사업 기회로 만듭니다.</>}
         hideBanner
       />
 
@@ -47,30 +47,34 @@ export default function BenefitCorporatePage() {
         <div className="wrap">
           <div className="benefit-list">
             {BENEFITS.map((b, i) => (
-              <div className={`benefit-item${i % 2 === 1 ? " rev" : ""}`} key={b.num}>
-                <div className="benefit-img">
-                  <div className="ph" />
+              <Reveal key={b.num}>
+                <div className={`benefit-item${i % 2 === 1 ? " rev" : ""}`}>
+                  <div className="benefit-img">
+                    <div className="ph" />
+                  </div>
+                  <div className="benefit-body">
+                    <div className="benefit-num">혜택 {b.num}</div>
+                    <div className="benefit-name">{b.title}</div>
+                    <p className="benefit-desc">{b.desc}</p>
+                  </div>
                 </div>
-                <div className="benefit-body">
-                  <div className="benefit-num">혜택 {b.num}</div>
-                  <div className="benefit-name">{b.title}</div>
-                  <p className="benefit-desc">{b.desc}</p>
-                </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       <section style={{ textAlign: "center" }}>
-        <div className="wrap">
-          <p style={{ fontSize: "15px", color: "var(--text-muted)", lineHeight: 1.8 }}>
-            지금 바로 신청하여 팔라티노 기업멤버가 되세요.
-          </p>
-          <Link className="btn btn-primary" style={{ marginTop: "28px" }} href="/apply">
-            기업 심사 요청
-          </Link>
-        </div>
+        <Reveal>
+          <div className="wrap">
+            <p style={{ fontSize: "15px", color: "var(--text-muted)", lineHeight: 1.8 }}>
+              지금 바로 신청하여 팔라티노 기업멤버가 되세요.
+            </p>
+            <Link className="btn btn-primary" style={{ marginTop: "28px" }} href="/apply">
+              기업 심사 요청
+            </Link>
+          </div>
+        </Reveal>
       </section>
     </>
   );
