@@ -1,43 +1,73 @@
-# CLAUDE.md — 팔라티노 멤버스 사이트 작업 지침 (v2: 디자인·인터랙션 단계)
+# 팔라티노 멤버스 사이트 개발 지침
 
-## 1. 프로젝트
-- 팔라티노 멤버스 소개 사이트. 화면 구성(흑백 와이어프레임)은 1단계에서 확정됐고, 지금은 **디자인 톤과 인터랙션을 입히는 단계**다.
-- 기존 페이지 구조·섹션 순서·문구는 유지한다. 구조를 바꿔야 하면 먼저 제안하고 확인받는다.
-- 콘텐츠·메뉴는 계속 바뀐다. 모든 작업은 "곧 수정될 것"을 전제로 한다.
-- 내용 기준: `docs/palatino-members-site-plan.md`. `docs/palatino-members-project-summary.md`와 충돌하면 기획서를 따른다.
-- 디자인 기준: `docs/claude-design-prompts.md`의 "00 공통 디자인 시스템".
+## 프로젝트 목표
 
-## 2. 기술 구성
-- Next.js 16 (App Router, JavaScript). 이 버전은 기존 지식과 다를 수 있으니 `AGENTS.md`를 따르고, 필요한 API는 `node_modules/next/dist/docs/`에서 확인한다.
-- 스타일: `app/globals.css` 한 파일 + CSS 변수(디자인 토큰). CSS-in-JS·Tailwind 도입 금지.
-- 모션: GSAP(ScrollTrigger) + Lenis. 다른 라이브러리가 필요하면 먼저 묻는다.
-- 메뉴: `app/config/nav.js` 한 곳에서 관리. 데이터: `app/data/`.
-- 실행: `npm run dev` (포트 3000). 작업 브랜치: `design-interaction`.
+- 팔라티노 멤버스 소개 사이트를 실제 서비스로 개발하고 운영 가능한 품질로 완성한다.
+- 이미 구현된 화면과 기능은 출발점이다. 유지보수에 한정하지 말고, 사용자 요구와 합의된 범위에 따라 필요한 기능을 구현한다.
+- 기술 구성: Next.js 16 App Router, React 19, JavaScript. 스타일은 `app/globals.css`, 모션은 GSAP/ScrollTrigger와 Lenis를 사용한다.
+- 명령: `npm run dev`, `npm run build`, `npm run lint`.
 
-## 3. 작업 방식
-- 한 번에 전체를 바꾸지 않는다. **공통 요소(토큰·헤더·푸터) → 페이지 → 섹션** 순서.
-- 섹션에 움직임을 넣기 전에 **어떤 움직임인지 텍스트로 먼저 제안**하고 확인받는다. 선택지가 여럿이면 2~3안을 짧게 비교.
-- 기획서가 모호하거나 빠진 내용은 지어내지 말고 질문한다.
-- 작업 후 변경 사항 3~5줄 요약 + `docs/changelog.md` 맨 위에 날짜와 함께 기록.
+## 주요 경로
 
-## 4. 범위
-- 하는 것: 데스크톱 기준(1920px, 최소 1440px), 컬러·타이포·레이아웃 다듬기, 인터랙션, 교체 가능한 이미지·영상, 페이지 링크.
-- 하지 않는 것: 폼·필터·결제·로그인 실제 동작, 기획서에 없는 페이지·섹션·문구 추가, 참고 사이트의 코드·이미지·영상·문구 복사.
-- 모바일: [확정 필요: 대응 시점] — 확정 전에는 새 미디어쿼리를 쓰지 않는다.
+- `/` 메인
+- `/about/intro` 팔라티노 소개
+- `/certification/overview`, `/certification/organization` 인증 안내
+- `/partners/premium-institute`, `/partners/topbrand` 주최·주관 기관
+- `/benefit/corporate`, `/benefit/individual` 멤버스 혜택
+- `/members/intro`, `/members/[slug]` 기업멤버 목록·상세
+- `/members/news`, `/members/news/[slug]` 멤버스 소식 목록·상세
+- `/apply` 멤버스 신청
 
-## 5. 스타일 방향
-- **기준 시안(2026-10-12 결정)**: 사용자가 제공한 NOVAREX 시안(HTML 7개 + `css/style.css`)과 최대한 비슷하게 구성한다. 레이아웃·컬러·폰트·GNB 모두 시안을 따르고, 내용만 팔라티노 것을 넣는다. 이 문서와 `.claude/rules/`의 다른 항목(구조 유지, 둥근 모서리·그림자 금지, 토큰 밖 글자 크기 금지, 기획서에 없는 섹션 금지 등)이 시안과 충돌하면 시안을 따른다.
-- 시안의 클래스 이름(`sec1`~`sec8`, `subVisual`, `subTab`, `subSec`, `subHead`, `bigCopy`, `cardGrid`, `card`, `infoBox`, `specTable`, `processList`, `filterBtns` 등)을 그대로 쓴다. 스타일은 `app/globals.css` 끝의 "NOVAREX 시안 기준 레이아웃" 블록.
-- 디자인 톤: 화이트 & 잉크 블랙, 포인트는 블루 1색. 폰트는 한글 SUIT + 영문·숫자 Inter. `docs/claude-design-prompts.md`의 네이비·아이보리·Pretendard 설명과 충돌하면 이 항목을 따른다.
-- 인터랙션 참고: https://hanvit-ind.com/ — 풀스크린 히어로, 줄 단위 텍스트 등장, 스크롤 연동 미디어 확대, 투명→솔리드 헤더, 메뉴별 드롭다운 + 전체메뉴 오버레이. 움직임과 분위기만 참고해 새로 구현한다.
-- 레이아웃·타이포 스케일 참고: parnashotel.com, daewoongbio.co.kr/ko, hdc-holdings.com/ko/group/intro
-- 키워드: 큰 글씨 · 와이드 · 고급스러움 · 절제된 움직임. 요소는 적게, 여백은 크게, 한 화면에 메시지 하나.
-- 세부 규칙은 `.claude/rules/` (CSS, 모션, 이미지, 콘텐츠).
+메뉴 설정은 `app/config/nav.js`, 콘텐츠 데이터는 `app/data/`에서 관리한다. 공통 UI와 동작은 `app/components/` 및 `app/components/motion/`의 구현을 우선 살핀다.
 
-## 6. 화면설계 주석
-- 각 섹션 좌상단에 기획서 번호의 설계 라벨(예: `4-1-2 팔라티노 소개 요약`)을 표시한다. 단축키로 켜고 끈다. [확정 필요: 디자인 단계에서도 유지할지]
-- `G` 키: 12컬럼 그리드 오버레이 (`GridOverlay`).
+## 제품·콘텐츠 기준
 
-## 7. 콘텐츠 원칙
-- 핵심 메시지: "품격은 스스로 증명하지 않습니다. 팔라티노가 증명합니다."
-- 확정되지 않은 내용은 `[확정 필요: 항목]`으로 표시한다. 사실관계가 확정되지 않은 주장(예: "독립적인 제3자 심사")은 쓰지 않는다.
+- 화면 구조, 확정 문구, 인증 관련 사실은 `docs/palatino-members-site-plan.md`를 기준으로 한다.
+- 기존 URL과 합의된 페이지 구성을 보존한다. 변경이 필요한 경우 영향 범위와 대안을 먼저 제시하고 사용자 확인을 받는다.
+- 미확정 정보는 지어내지 않는다. 필요한 위치에 `[확정 필요: 항목]`으로 표시한다. 확인되지 않은 심사 기준·기관 역할·실적·비용·혜택을 사실처럼 쓰지 않는다.
+- `docs/palatino-members-project-summary.md` 및 `docs/claude-design-prompts.md`는 참고 자료다. 현재 코드, 사이트 기획서, 최신 사용자 결정을 우선한다.
+- 실제 결제, 개인정보 처리, 신청 정보 보관, 이메일·문자 알림 등 외부 효과가 있는 기능은 정책·요건·운영 방식을 확인한 뒤 구현한다. 구현되지 않은 기능을 운영 중인 것처럼 안내하지 않는다.
+
+## 디자인과 스타일
+
+- 현재 사이트 방향: 화이트·잉크 블랙, 블루 포인트, 와이드 레이아웃, 큰 타이포그래피와 절제된 움직임. 상세 기준은 `app/globals.css`와 `docs/changelog.md`의 최신 기록을 확인한다.
+- 한글은 SUIT, 영문·숫자는 Inter를 사용한다. 실제 폰트 설정은 `app/layout.js`를 따른다.
+- 스타일은 `app/globals.css`와 기존 CSS 변수·클래스 체계를 우선 사용한다. Tailwind와 CSS-in-JS는 도입하지 않는다.
+- 현재 데스크톱 우선 레이아웃을 유지한다. 반응형·모바일 범위가 명시되지 않은 작업은 임의로 전체 대응 범위를 확대하지 말고, 필요한 경우 확인한다.
+- 참고 사이트는 분위기와 동작 아이디어만 참고한다. 코드, 이미지·영상, 문구를 복사하지 않는다.
+
+## 컴포넌트와 인터랙션
+
+- 새 UI를 만들기 전에 공통 컴포넌트와 기존 패턴을 확인해 재사용한다. 메뉴 항목과 순서는 `app/config/nav.js`에서만 관리한다.
+- 모션은 가능한 한 재사용 컴포넌트로 구현한다. GSAP 사용 시 클라이언트 컴포넌트에서 `gsap.context()`로 관리하고 정리하며, `prefers-reduced-motion: reduce` 환경을 지원한다.
+- 새 인터랙션은 목적과 사용 흐름에 맞게 구현하고, 기존 내비게이션·키보드 접근성·스크롤 동작을 깨뜨리지 않는다.
+
+## 이미지와 미디어
+
+- 교체 가능한 이미지·영상은 `app/components/Media.js`를 사용하고, 파일명·용도·비율 규칙은 `public/images/README.md`를 따른다.
+- 미디어 자리를 추가하거나 바꾸면 이미지 안내 문서도 함께 갱신한다. 원본 사용 권한이 확인된 자산만 포함한다.
+- 실제 서비스에 사용할 수 없는 샘플·임시 미디어는 최종 자산인 것처럼 표시하지 않는다.
+
+## 서비스 기능과 현재 구현 범위
+
+- 신청·문의 화면은 `/api/apply-corporate`, `/api/apply-individual`, `/api/inquiry`에 요청을 보내며 입력 검증을 수행한다.
+- 현재 API는 접수 데이터를 서버 로그에 기록한다. 영속 저장소나 외부 알림과 연결되어 있지 않으므로 실제 접수 보관·알림 기능으로 간주하지 않는다.
+- 작업할 기능의 완료 조건과 운영상 요구사항을 분명히 하고, 외부 서비스 연동이나 데이터 보관 방식을 임의로 선택하지 않는다. 정책 선택이 필요하면 사용자에게 확인한다.
+
+## 개발·검증 원칙
+
+- 변경 전에 저장소의 `AGENTS.md`와 작업 대상에 해당하는 `.claude/rules/` 지침을 읽는다.
+- 이 프로젝트의 Next.js 버전은 기존 버전과 동작이 다를 수 있다. Next.js API나 규약을 변경할 때는 `node_modules/next/dist/docs/`의 관련 문서를 먼저 확인하고 저장소의 `AGENTS.md`를 따른다.
+- 요구사항과 관련된 파일만 수정하고, 변경으로 발생한 회귀를 점검한다. 적절한 범위에서 lint, build 또는 관련 테스트를 실행하고 실행하지 못한 검증은 결과에 명시한다.
+- 코드·콘텐츠·스타일을 변경한 경우 `docs/changelog.md` 맨 위에 날짜와 핵심 변경을 기록한다.
+- 세부 규칙: 스타일 `.claude/rules/css.md`, 모션 `.claude/rules/motion.md`, 이미지 `.claude/rules/images.md`, 콘텐츠·데이터 `.claude/rules/content.md`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

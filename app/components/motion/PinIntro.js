@@ -8,7 +8,7 @@ import { prefersReducedMotion } from "./config";
 
 const PER_STEP = 70; // 단계(이미지 확대 1 + 문구 수)마다의 스크롤 길이 (화면 높이의 %)
 const TITLE_SCALE = 0.55; // 이미지가 다 커진 뒤 상단 타이틀 크기 비율
-const CARD = "inset(42% 24% 6% 24% round 24px)"; // 시작 카드: 하단 가운데 (globals.css의 .intro-media와 같은 값)
+const CARD = "inset(42% 24% 6% 24% round 0px)"; // 시작 카드: 하단 가운데 (globals.css의 .intro-media와 같은 값)
 
 // hideTitle: 처음에는 타이틀을 보여주고, 스크롤하면 작아져 남는 대신 위로 사라지게 한다.
 export default function PinIntro({ label, heading, slides, media, hideTitle = false }) {

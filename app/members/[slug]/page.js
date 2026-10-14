@@ -1,6 +1,5 @@
 import Link from "next/link";
 import SubPageHeader from "../../components/SubPageHeader";
-import CtaBand from "../../components/CtaBand";
 import { BRANDS, getBrandSlug } from "../../data/brands";
 import Media from "../../components/Media";
 import SubSec from "../../components/SubSec";
@@ -157,9 +156,6 @@ export default async function BrandDetailPage({ params }) {
           : <span className="brand-pager-btn disabled">다음 →</span>
         }
       </nav>
-
-      {/* ⑥ CTA */}
-      <CtaBand />
     </>
   );
 }

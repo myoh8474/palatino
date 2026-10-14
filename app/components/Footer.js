@@ -1,9 +1,12 @@
 import FamilySiteDrop from "./FamilySiteDrop";
+import FooterInquiry from "./FooterInquiry";
 
 export default function Footer() {
   return (
     <footer>
       <div className="innerWrap">
+        {/* 상단: 간단 상담 폼 / 하단: 회사 정보 */}
+        <FooterInquiry />
         <div className="ftTop">
           <div className="brand">
             <span className="brand-en">PALATINO MEMBERS</span>

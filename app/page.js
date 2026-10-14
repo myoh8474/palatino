@@ -4,6 +4,7 @@ import Reveal from "./components/Reveal";
 import Hero from "./components/Hero";
 import Media from "./components/Media";
 import PinExpand from "./components/motion/PinExpand";
+import SectionSnap from "./components/motion/SectionSnap";
 import PanelAccordion from "./components/motion/PanelAccordion";
 import BgTabs from "./components/motion/BgTabs";
 
@@ -112,7 +113,7 @@ const PRINCIPLES = [
 
 export default function HomePage() {
   return (
-    <>
+    <SectionSnap>
       {/* sec1 : 히어로 */}
       <Hero
         media={{ src: "main/01_hero", label: "히어로 메인 비주얼 (영상 가능)", ratio: "16:9", video: true }}
@@ -143,7 +144,7 @@ export default function HomePage() {
       {/* sec3 : 기업회원 */}
       <section className="sec sec3">
         <div className="innerWrap">
-          <Reveal className="titleArea">
+          <Reveal className="titleArea center">
             <h3 className="containerTitle">선정된 팔라티노 기업회원</h3>
             <h4 className="containerSubTitle">업종당 단 하나, 심사를 통과한 기업만 이 자리에 오릅니다.</h4>
           </Reveal>
@@ -163,12 +164,12 @@ export default function HomePage() {
       {/* sec4 : 멤버스 혜택 — 가로 아코디언 */}
       <section className="sec sec4" id="benefit">
         <div className="innerWrap">
-          <Reveal className="titleArea">
+          <Reveal className="titleArea center">
             <h3 className="containerTitle">멤버스 혜택</h3>
-            <h4 className="containerSubTitle">기업과 개인, 서로 다른 방식으로 같은 가치를 얻습니다.</h4>
+            <h4 className="containerSubTitle">기업과 개인,<br />서로 다른 방식으로 같은 가치를 얻습니다.</h4>
           </Reveal>
+          <PanelAccordion items={BENEFITS} />
         </div>
-        <PanelAccordion items={BENEFITS} />
       </section>
 
       {/* sec5 : 주최·주관 — 탭 + 배경 전환 */}
@@ -259,6 +260,6 @@ export default function HomePage() {
           </Link></Reveal>
         </div>
       </section>
-    </>
+    </SectionSnap>
   );
 }

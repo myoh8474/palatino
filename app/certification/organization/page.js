@@ -1,7 +1,6 @@
 import SubIntro from "../../components/SubIntro";
 import SubSec from "../../components/SubSec";
 import Reveal from "../../components/Reveal";
-import CtaBand from "../../components/CtaBand";
 import Media from "../../components/Media";
 
 export const metadata = { title: "인증조직 | 팔라티노 멤버스" };
@@ -91,12 +90,16 @@ export default function CertificationOrganizationPage() {
   return (
     <>
       <SubIntro
+        hideTitle
+        image="visuals/certification-organization"
+        tabs={[]}
         label="Organization"
         title="인증조직"
-        subtitle="팔라티노 인증을 운영하는 조직 구성과 원칙을 소개합니다."
+        subtitle={<>인증의 신뢰는 누가, 어떻게 판단하는지에서 시작됩니다.<br />팔라티노 인증을 운영하는 조직과 그 원칙을 소개합니다.</>}
       />
 
-      <SubSec id="chart" gray>
+      {/* 조직도 — 흰 배경 섹션, 베이지 박스 */}
+      <SubSec id="chart" center label="조직도" title="팔라티노 인증 조직 구성">
         <Reveal>
           <div className="org2-box">
             <div className="org2">
@@ -126,19 +129,22 @@ export default function CertificationOrganizationPage() {
         </Reveal>
       </SubSec>
 
-      <SubSec id="roles" label="조직별 역할" title="각 조직이 맡는 일">
+      <SubSec id="roles" className="fullH" center label="조직별 역할" title="각 조직이 맡는 일">
         <Reveal stagger className="cardGrid">
-          {ROLES.map((role) => (
-            <div className="infoBox" key={role.title}>
-              <div className="ico">{role.icon}</div>
-              <h4>{role.title}</h4>
-              <p>{role.desc}</p>
+          {ROLES.map((role, i) => (
+            <div className="infoBox roleCard" key={role.title}>
+              <Media className="thumb" src={`certification/organization/02_role-${i + 1}`} label={`${role.title} 대표 이미지`} ratio="3:2" />
+              <div className="body">
+                <div className="ico">{role.icon}</div>
+                <h4>{role.title}</h4>
+                <p>{role.desc}</p>
+              </div>
             </div>
           ))}
         </Reveal>
       </SubSec>
 
-      <SubSec id="principles" gray label="운영 원칙" title="네 가지 원칙으로 운영합니다">
+      <SubSec id="principles" gray center label="운영 원칙" title={<>모든 심사는 같은 원칙 위에서 이루어집니다.<br />팔라티노 인증의 네 가지 운영 원칙을 소개합니다.</>}>
         <Reveal stagger className="cardGrid col4">
           {PRINCIPLES.map((p, i) => (
             <div className="card" key={p.t}>
@@ -151,20 +157,29 @@ export default function CertificationOrganizationPage() {
         </Reveal>
       </SubSec>
 
-      <SubSec id="judges" label="심사위원 소개" title="팔라티노를 심사하는 사람들">
-        <Reveal stagger className="cardGrid col4">
-          {JUDGES.map((judge) => (
-            <div className="infoBox center" key={judge.name}>
-              <div className="avatar" />
-              <h4>{judge.name}</h4>
-              <p>{judge.org}</p>
-              <span className="tag">{judge.field}</span>
+      <SubSec id="judges" center label="심사위원 소개" title="팔라티노를 심사하는 사람들">
+        {/* 2열: 왼쪽 프로필 사진 + 오른쪽 이름·소속·분야 */}
+        <Reveal stagger className="judgeList">
+          {JUDGES.map((judge, i) => (
+            <div className="judgeItem" key={judge.name}>
+              <Media className="photo" src={`certification/organization/04_judge-${i + 1}`} label={`${judge.name} 프로필 사진`} ratio="5:6" />
+              <div className="info">
+                <h4>{judge.name}</h4>
+                <dl>
+                  <div>
+                    <dt>소속</dt>
+                    <dd>{judge.org}</dd>
+                  </div>
+                  <div>
+                    <dt>분야</dt>
+                    <dd>{judge.field}</dd>
+                  </div>
+                </dl>
+              </div>
             </div>
           ))}
         </Reveal>
       </SubSec>
-
-      <CtaBand />
     </>
   );
 }

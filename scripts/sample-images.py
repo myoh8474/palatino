@@ -14,6 +14,7 @@ SAMPLES = [
     # 메인
     ("main/01_hero.jpg", 1920, 1080, "dark"),
     ("main/03_brand-band.jpg", 1920, 1080, "light"),
+    *[(f"main/04_member-{i}.jpg", 840, 840, "dark" if i % 2 else "light") for i in range(1, 9)],  # 기업회원 캐러셀
     ("main/05_benefit-corporate.jpg", 1200, 900, "dark"),
     ("main/05_benefit-club.jpg", 1200, 900, "light"),
     # 서브페이지 상단 비주얼 (메뉴 그룹별)
@@ -40,7 +41,7 @@ SAMPLES = [
 ]
 
 def font(size):
-    for f in ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]:
+    for f in ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "C:/Windows/Fonts/arial.ttf"]:
         if os.path.exists(f):
             return ImageFont.truetype(f, size)
     return ImageFont.load_default()

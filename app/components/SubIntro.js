@@ -11,8 +11,9 @@ import SubTab from "./SubTab";
 // 문구 순서: 제목(+요약) → children으로 넘긴 문단들. 제목이 메뉴 이름과 같으면 요약을 첫 문구로 쓴다.
 // 이미지 파일: public/images/visuals/{첫 하위메뉴 경로}.jpg
 // tabs를 넘기면 그 탭(페이지 안 섹션)을, 없으면 같은 메뉴의 하위 페이지를 탭으로 보여준다.
+// image를 넘기면 그룹 공용 대신 그 이미지를 쓴다 (예: "visuals/certification-organization").
 // hideTitle이면 상단 타이틀(라벨 + 페이지명)이 스크롤할 때 작아져 남지 않고 사라진다.
-export default function SubIntro({ label, supertitle, title, subtitle, tabs, hideTitle, children }) {
+export default function SubIntro({ label, supertitle, title, subtitle, tabs, image, hideTitle, children }) {
   const pathname = usePathname();
   const group = findActiveGroup(pathname);
   if (!group) return null;
@@ -39,7 +40,7 @@ export default function SubIntro({ label, supertitle, title, subtitle, tabs, hid
         heading={heading}
         slides={slides}
         hideTitle={hideTitle}
-        media={<Media src={`visuals/${key}`} label={`${group.label} 상단 비주얼`} ratio="16:9" />}
+        media={<Media src={image ?? `visuals/${key}`} label={`${group.label} 상단 비주얼`} ratio="16:9" />}
       />
       {tabItems.length > 0 && <SubTab tabs={tabItems} key={`tab-${pathname}`} />}
     </>

@@ -6,17 +6,18 @@
 - 지금 들어 있는 이미지는 모두 **SAMPLE** 표시가 있는 임시 이미지입니다.
 - 파일을 지우면 그 자리에 회색 박스와 `[이미지] 용도 · 비율` 라벨이 보입니다.
 - 형식은 `.jpg`. 권장 크기보다 크면 용량만 늘어나니 가로 기준으로 맞춰 주세요.
+- `.png`로 저장해도 화면에는 나옵니다(같은 이름 `.jpg`가 없을 때 `.png`를 불러옴). 다만 용량이 크므로 `npm run images:png`를 실행해 웹용 `.jpg`로 바꿔 주세요. 원본은 `img/originals/`로 옮겨집니다. 같은 이름의 `.jpg`와 `.png`가 함께 있으면 `.jpg`가 보입니다.
 - 영상: 메인 히어로는 같은 이름의 `.mp4`(`main/01_hero.mp4`)를 넣으면 영상이 우선 재생되고, 없으면 `.jpg`가 보입니다.
 - 샘플을 다시 만들려면: `python3 scripts/sample-images.py` (이미 있는 파일은 건드리지 않음)
 
 ## 메인 (`/`)
 | 파일 | 용도 | 비율 | 권장 크기 |
 |---|---|---|---|
-| main/01_hero.jpg (+ .mp4) | 히어로 메인 비주얼 | 16:9 | 1920×1080 |
-| main/03_brand-band.jpg | 팔라티노 대표 비주얼 (pin 확장 섹션, 전체 화면) | 16:9 | 1920×1080 |
-| main/04_member-1.jpg ~ 04_member-8.jpg | 기업회원 캐러셀 — 업종 대표 브랜드 (파일 없음, 자리만 있음. 높이는 화면 높이의 36%로 맞춰 잘림) | 1:1 | 840×840 |
-| main/05_benefit-corporate.jpg | 멤버스 혜택 — 기업멤버 패널 배경 | 4:3 | 1600×1200 |
-| main/05_benefit-club.jpg | 멤버스 혜택 — 클럽 패널 배경 | 4:3 | 1600×1200 |
+| main/01_hero.jpg (+ .mp4) | 히어로 메인 비주얼 (원본 `img/main_hero.png` 3168×1344에서 비율 유지 최적화, 화면에 맞춰 잘림. `.png`는 불러오지 않으니 `.jpg`로 넣을 것) | 16:9 이상 | 2560×1086 |
+| main/03_brand-band.jpg | 팔라티노 멤버스 소개 배경 (원본 `img/main_01.jpg` 중앙 크롭) | 16:9 | 1920×1080 |
+| main/04_member-1.jpg ~ 04_member-8.jpg | 기업회원 캐러셀 — 업종 대표 브랜드 (현재 SAMPLE 임시 이미지. 높이는 화면 높이의 36%로 맞춰 잘림) | 1:1 | 840×840 |
+| main/05_benefit-corporate.jpg | 멤버스 혜택 — 기업멤버 패널 배경 (원본 `img/benefit_corporate.jpg` 중앙 크롭, 출처: [확정 필요: 출처·라이선스]) | 4:3 | 1600×1200 |
+| main/05_benefit-club.jpg | 멤버스 혜택 — 클럽 패널 배경 (원본 `img/benefit_club.jpg` 중앙 크롭, 출처: [확정 필요: 출처·라이선스]) | 4:3 | 1600×1200 |
 
 메인의 주최·주관, 인증 기준, 신청 카드는 서브페이지 이미지를 함께 씁니다
 (`partners/*/02_about`, `certification/overview/03_process-bg`, `visuals/apply`, `visuals/benefit-corporate`).
@@ -29,6 +30,7 @@
 |---|---|---|
 | visuals/about-intro.jpg | 팔라티노 소개 | 1920×720 |
 | visuals/certification-overview.jpg | 인증안내 | 1920×720 |
+| visuals/certification-organization.jpg | 인증조직 페이지 전용 인트로 (`SubIntro image` 속성, 원본 `img/certification_organization.jpg` 중앙 크롭, 출처: [확정 필요: 출처·라이선스]) | 1920×1080 |
 | visuals/partners-premium-institute.jpg | 주최·주관 | 1920×720 |
 | visuals/benefit-corporate.jpg | 멤버스 혜택 | 1920×720 |
 | visuals/members-intro.jpg | 기업멤버 소개 | 1920×720 |
@@ -65,7 +67,9 @@
 ## 인증조직 (`/certification/organization`)
 | 파일 | 용도 | 비율 | 권장 크기 |
 |---|---|---|---|
+| certification/organization/02_role-1~3.jpg | 조직별 역할 카드 상단 이미지(인증위원회·심사팀·사무국) (파일 없음, 자리만 있음) | 3:2 | 1200×800 |
 | certification/organization/principle-1~4.jpg | 운영 원칙(공정성·독립성·전문성·투명성) | 4:3 | 1200×900 |
+| certification/organization/04_judge-1~4.jpg | 심사위원 소개 프로필 사진 (실제 위원 확정 후, 본인 사용 동의 받은 사진만. 파일 없음, 자리만 있음) | 5:6 | 600×720 |
 
 ## 주최·주관
 | 파일 | 용도 | 비율 | 권장 크기 |
