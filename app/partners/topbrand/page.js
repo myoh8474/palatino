@@ -71,9 +71,9 @@ export default function TopbrandPage() {
       <PartnerContactBand
         orgName="탑브랜드협회"
         desc="협회 가입 및 프로젝트 참여에 관해 문의하세요."
-        contact="홍길동 팀장"
-        email="info@topbrand.or.kr"
-        phone="02-000-0000"
+        contact="[확정 필요: 담당자]"
+        email="[확정 필요: 이메일]"
+        phone="[확정 필요: 전화번호]"
       />
     </>
   );

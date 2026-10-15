@@ -14,13 +14,15 @@
 | 파일 | 용도 | 비율 | 권장 크기 |
 |---|---|---|---|
 | main/01_hero.jpg (+ .mp4) | 히어로 메인 비주얼 (원본 `img/main_hero.png` 3168×1344에서 비율 유지 최적화, 화면에 맞춰 잘림. `.png`는 불러오지 않으니 `.jpg`로 넣을 것) | 16:9 이상 | 2560×1086 |
-| main/03_brand-band.jpg | 팔라티노 멤버스 소개 배경 (원본 `img/main_01.jpg` 중앙 크롭) | 16:9 | 1920×1080 |
-| main/04_member-1.jpg ~ 04_member-8.jpg | 기업회원 캐러셀 — 업종 대표 브랜드 (현재 SAMPLE 임시 이미지. 높이는 화면 높이의 36%로 맞춰 잘림) | 1:1 | 840×840 |
-| main/05_benefit-corporate.jpg | 멤버스 혜택 — 기업멤버 패널 배경 (원본 `img/benefit_corporate.jpg` 중앙 크롭, 출처: [확정 필요: 출처·라이선스]) | 4:3 | 1600×1200 |
-| main/05_benefit-club.jpg | 멤버스 혜택 — 클럽 패널 배경 (원본 `img/benefit_club.jpg` 중앙 크롭, 출처: [확정 필요: 출처·라이선스]) | 4:3 | 1600×1200 |
+| main/03_brand-band.jpg | 팔라티노 멤버스란? 배경 — 어두운 갤러리의 업종별 오브제 (AI 생성(Gemini), 원본 `img/originals/main/03_brand-band_gallery.png`, 워터마크 피해 위쪽 기준 크롭) | 16:9 | 1920×1080 |
+| main/04_member-1.jpg ~ 04_member-8.jpg | 기업회원 캐러셀 — 업종 이미지 (1~8 모두 AI 생성 업종 분위기 이미지(Gemini), 회원사 실제 이미지로 교체 예정. 원본 `img/originals/main/members/`. 높이는 화면 높이의 36%로 맞춰 잘림) | 1:1 | 840×840 |
+| main/05_benefit-corporate.jpg | 멤버스 혜택 — 좌우 분할 쇼케이스 배경(기업멤버 쪽 선택 시 전체 배경, 기본). 가로로 넓게 잘리므로 피사체 가운데·16:9 권장 (원본 `img/benefit_corporate.jpg` 중앙 크롭, 출처: [확정 필요: 출처·라이선스]) | 4:3 | 1600×1200 |
+| main/05_benefit-club.jpg | 멤버스 혜택 — 좌우 분할 쇼케이스 배경(클럽 쪽 선택 시 전체 배경). 피사체 가운데·16:9 권장 (원본 `img/benefit_club.jpg` 중앙 크롭, 출처: [확정 필요: 출처·라이선스]) | 4:3 | 1600×1200 |
+| main/07_criteria-1.jpg ~ 07_criteria-4.jpg | 인증 기준 4칸 이미지 (1 품질: 태블릿 데이터 · 2 경영 철학: 빈 집무실 · 3 시장 신뢰: 쇼룸의 사람들 · 4 지속가능성: 들판의 나무). AI 생성(Gemini) 임시안, 추후 수정 예정. 원본 `img/originals/main/` | 4:3 | 1200×900 |
+| main/08_principle-1.jpg ~ 08_principle-3.jpg | 철학 — 겹쳐 쌓이는 원칙 카드 이미지 (1 심사를 통과해야만 · 2 가입이 아니라 지위 · 3 매년 다시 인증). 파일 없음, 자리만 있음 | 5:3 | 1500×900 |
 
-메인의 주최·주관, 인증 기준, 신청 카드는 서브페이지 이미지를 함께 씁니다
-(`partners/*/02_about`, `certification/overview/03_process-bg`, `visuals/apply`, `visuals/benefit-corporate`).
+메인의 신청 카드는 서브페이지 이미지를 함께 씁니다
+(`visuals/apply`, `visuals/benefit-corporate`).
 | certification/overview/04_cycle-bg.jpg | 인증 주기와 자격 — 배너 배경 (파일 없음, 자리만 있음) | 9:4 | 1440×640 |
 2026-10-12 레이아웃 변경으로 서브페이지의 와이드 이미지(`banners/*`, `*/02_about`, `about/02_origin`, `benefit/*`)는 21:9로 잘려 보이며,
 `certification/overview/03_process-1~5`는 현재 쓰이지 않습니다.

@@ -1,14 +1,14 @@
 "use client";
-// 화면이 고정된 채 제목 아래의 작은 창이 전체 화면으로 열리고(이미지 먼저, 지나가는 만큼 제목이 흰색으로),
-// 다 열린 뒤 제목 아래 가운데에 설명 문구가 나타난다 (스크롤 연동). 제목은 처음부터 같은 자리.
-// CSS의 기본 배치는 마지막 상태(제목 위 · 문구 아래)라서 동작 줄이기 설정이면 그대로 보인다.
+// 화면이 고정된 채, 가운데 제목 아래의 작은 창이 본문 폭의 와이드 배너로 커지고(이미지 먼저),
+// 다 커지면 배너 안쪽 정중앙에 흰 글씨로 설명 문구가 나타난다 (스크롤 연동). 제목은 처음부터 같은 자리.
+// 제목 · 배너를 한 묶음으로 화면 세로 가운데에 둔다. CSS 기본 배치가 마지막 상태라 동작 줄이기 설정이면 그대로 보인다.
 // <PinExpand title="제목" media={<Media … />}>문구</PinExpand>
 import { useRef } from "react";
 import { gsap, useIsoLayoutEffect } from "./gsap";
 import { MOTION, prefersReducedMotion } from "./config";
 
-const WINDOW = "inset(46% 32% 8% 32% round 0px)"; // 시작 창: 폭 36% · 높이 46%, 제목 아래 가운데, 직각
-const SCROLL_LENGTH = "+=150%"; // 고정된 채 스크롤되는 길이
+const WINDOW = "inset(14% 32% 14% 32% round 0px)"; // 시작 창: 배너 가운데의 작은 창(배너 폭 36%), 직각
+const SCROLL_LENGTH = "+=100%"; // 고정된 채 스크롤되는 길이
 
 export default function PinExpand({ title, media, children, className = "" }) {
   const stageRef = useRef(null);
@@ -24,10 +24,10 @@ export default function PinExpand({ title, media, children, className = "" }) {
         defaults: { ease: "none" },
         scrollTrigger: { trigger: stage, start: "top top", end: SCROLL_LENGTH, pin: true, scrub: true },
       });
-      // 0 ~ 0.6: 이미지 창이 가운데에서 전체 화면으로 열림
+      // 0 ~ 0.6: 작은 창이 와이드 배너 크기로 커짐
       tl.fromTo(boxRef.current, { clipPath: WINDOW }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 0.6, ease: MOTION.easeInOut }, 0)
         .fromTo(mediaRef.current, { scale: 1.2 }, { scale: 1, duration: 0.6 }, 0)
-        // 0.65 ~ 1: 설명 문구 등장
+        // 0.65 ~ 1: 배너 안쪽 정중앙에 설명 문구 등장
         .fromTo(copyRef.current, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.35 }, 0.65);
     }, stage);
     return () => ctx.revert();
@@ -36,20 +36,16 @@ export default function PinExpand({ title, media, children, className = "" }) {
   return (
     <section className={`pin-expand${className ? ` ${className}` : ""}`}>
       <div className="pin-expand-stage" ref={stageRef}>
-        <div className="wrap pin-expand-head">
+        <div className="wrap pin-expand-inner">
           <h2 className="pin-expand-title">{title}</h2>
-        </div>
-        <div className="pin-expand-box" ref={boxRef}>
-          <div className="pin-expand-media" ref={mediaRef}>
-            {media}
-          </div>
-          <div className="pin-expand-veil" />
-          {/* 창 안쪽에서만 보이는 밝은 색 제목 (창이 지나가는 만큼만 색이 바뀐다) */}
-          <div className="wrap pin-expand-head" aria-hidden="true">
-            <div className="pin-expand-title">{title}</div>
-          </div>
-          <div className="wrap pin-expand-copy" ref={copyRef}>
-            {children}
+          <div className="pin-expand-box" ref={boxRef}>
+            <div className="pin-expand-media" ref={mediaRef}>
+              {media}
+            </div>
+            <div className="pin-expand-veil" />
+            <div className="pin-expand-copy" ref={copyRef}>
+              {children}
+            </div>
           </div>
         </div>
       </div>

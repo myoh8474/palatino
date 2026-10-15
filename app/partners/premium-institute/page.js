@@ -67,9 +67,9 @@ export default function PremiumInstitutePage() {
       <PartnerContactBand
         orgName="한국프리미엄브랜드진흥원"
         desc="심사 기준·절차 및 사업 협력에 관해 문의하세요."
-        contact="홍길동 팀장"
-        email="info@kpbi.or.kr"
-        phone="02-000-0000"
+        contact="[확정 필요: 담당자]"
+        email="[확정 필요: 이메일]"
+        phone="[확정 필요: 전화번호]"
       />
     </>
   );

@@ -1,0 +1,55 @@
+"use client";
+// 좌우 분할 쇼케이스 — 화면을 채운 배경 이미지 위를 가운데 세로선으로 나눠 두 항목을 보여 준다.
+// 한쪽에 마우스를 올리거나(키보드 포커스·탭 포함) 하면 배경이 그 항목의 이미지로 서서히 바뀌고,
+// 그쪽 절반만 조금 더 어두워지며 설명과 링크가 나타난다. 처음에는 첫 항목이 선택된 상태.
+// items: [{ en, title, lead, desc?, href?, more?, media: <Media … /> }] — 두 개 기준
+// 동작 줄이기 설정이면 globals.css에서 전환 시간을 0으로 둔다.
+import Link from "next/link";
+import { useState } from "react";
+
+export default function SplitShowcase({ items }) {
+  const [active, setActive] = useState(0);
+
+  return (
+    <div className="splitShow">
+      <div className="splitShow-bg" aria-hidden="true">
+        {items.map((item, i) => (
+          <div className={`splitShow-img${i === active ? " is-on" : ""}`} key={item.title}>
+            {item.media}
+          </div>
+        ))}
+        <span className="splitShow-veil" />
+      </div>
+
+      <div className="splitShow-cols">
+        {items.map((item, i) => (
+          <div
+            className={`splitShow-col${i === active ? " is-active" : ""}`}
+            key={item.title}
+            onMouseEnter={() => setActive(i)}
+            onFocus={() => setActive(i)}
+            onClick={() => setActive(i)}
+          >
+            <div className="splitShow-text">
+              {item.en && <span className="splitShow-en">{item.en}</span>}
+              <h4 className="splitShow-tit">{item.title}</h4>
+              <p className="splitShow-lead">{item.lead}</p>
+              <div className="splitShow-more">
+                {item.desc && <p>{item.desc}</p>}
+                {item.href && (
+                  <Link href={item.href} className="moreBtn">
+                    {item.more ?? "자세히 보기"}
+                    <i className="arr" />
+                  </Link>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* 가운데 세로선 위 + 표시 */}
+      <span className="splitShow-plus" aria-hidden="true" />
+    </div>
+  );
+}

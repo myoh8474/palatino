@@ -1,17 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { CERT_PROCESS } from "../data/process";
 
 const DOMAINS = ["naver.com", "gmail.com", "kakao.com", "daum.net", "hanmail.net", "직접입력"];
 
-const CORP_STEPS = [
-  { n: "01", t: "신청서 제출", d: "온라인 신청서 작성 및 기초 서류 제출" },
-  { n: "02", t: "서류 검토", d: "제출 서류 및 기본 자격 요건 검토" },
-  { n: "03", t: "현장 심사", d: "전문 심사위원 현장 방문 평가" },
-  { n: "04", t: "선정 의결", d: "인증위원회 최종 심의 및 의결" },
-  { n: "05", t: "선정서 발급", d: "팔라티노 멤버스 공식 선정서 발급" },
-];
+// 기업 심사 절차는 인증개요와 같은 데이터를 쓴다 (app/data/process.js)
+const CORP_STEPS = CERT_PROCESS.map((s, i) => ({ n: `0${i + 1}`, ...s }));
 
+// 클럽 가입 절차는 기획서에 없는 초안 — 화면에 [확정 필요] 안내를 함께 표시한다
 const CLUB_STEPS = [
   { n: "01", t: "신청서 제출", d: "개인 신청서 및 기본 정보 제출" },
   { n: "02", t: "자격 확인", d: "가입 자격 및 관심 업종 확인" },
@@ -46,7 +43,6 @@ export default function ApplyTabs() {
   const [domainMode, setDomainMode] = useState("select");
   const [agreed, setAgreed] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
 
   const update = key => e => setForm(f => ({ ...f, [key]: e.target.value }));
 
@@ -63,22 +59,6 @@ export default function ApplyTabs() {
 
   const steps = tab === "corporate" ? CORP_STEPS : CLUB_STEPS;
   const benefit = tab === "corporate" ? CORP_BENEFIT : CLUB_BENEFIT;
-
-  if (submitted) return (
-    <div style={{ textAlign: "center", padding: "80px 0" }}>
-      <p style={{ fontFamily: "var(--serif)", fontSize: "20px", lineHeight: 1.7 }}>
-        문의가 정상적으로 접수되었습니다.<br />담당자가 확인 후 연락드리겠습니다.
-      </p>
-      <button
-        type="button"
-        className="inq-submit"
-        style={{ marginTop: "32px" }}
-        onClick={() => { setForm(initial); setAgreed(false); setSubmitted(false); }}
-      >
-        새 문의 작성하기
-      </button>
-    </div>
-  );
 
   return (
     <>
@@ -118,6 +98,7 @@ export default function ApplyTabs() {
             <h2 className="apply-steps-title">
               {tab === "corporate" ? "기업 심사 절차" : "클럽 가입 절차"}
             </h2>
+            {tab === "individual" && <p className="apply-steps-note">[확정 필요: 클럽 가입 절차·승인 방식]</p>}
             <div className="apply-steps">
               {steps.map((s, i, arr) => (
                 <div className="apply-step-wrap" key={s.n}>
@@ -167,7 +148,7 @@ export default function ApplyTabs() {
                     <tr>
                       <td>이름, 연락처, 이메일, 회사명, 문의 내용</td>
                       <td>문의 접수 및 답변 제공</td>
-                      <td>처리 완료 후 1년</td>
+                      <td>[확정 필요: 보유 기간]</td>
                     </tr>
                   </tbody>
                 </table>
@@ -181,7 +162,8 @@ export default function ApplyTabs() {
           </div>
 
           {/* 폼 테이블 */}
-          <form className="inq-form" onSubmit={e => { e.preventDefault(); setSubmitted(true); }}>
+          {/* 접수 연결 전: 저장·알림 방식이 정해지지 않아 제출을 막아 둔다 (CLAUDE.md 서비스 기능 기준) */}
+          <form className="inq-form" onSubmit={e => e.preventDefault()}>
             <div className="inq-table">
 
               {tab === "corporate" && (
@@ -254,9 +236,10 @@ export default function ApplyTabs() {
             </div>
 
             <div className="inq-submit-wrap">
-              <button type="submit" className="inq-submit" disabled={!agreed}>
-                {tab === "corporate" ? "심사 문의 보내기" : "가입 문의 보내기"}
+              <button type="submit" className="inq-submit" disabled>
+                접수 준비 중
               </button>
+              <p className="inq-submit-note">온라인 접수는 준비 중입니다.</p>
             </div>
           </form>
         </div>

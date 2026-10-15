@@ -1,6 +1,7 @@
 import SubIntro from "../../components/SubIntro";
 import Reveal from "../../components/Reveal";
 import Media from "../../components/Media";
+import { CERT_PROCESS } from "../../data/process";
 import PanelAccordion from "../../components/motion/PanelAccordion";
 
 export const metadata = { title: "인증개요 | 팔라티노 멤버스" };
@@ -21,28 +22,23 @@ const CRITERIA = [
 // icon: 카드 우측 상단 아이콘 (24×24 선 아이콘의 path들)
 const PROCESS_STEPS = [
   {
-    t: "신청",
-    d: "온라인으로 심사 신청서를 제출합니다.",
+    ...CERT_PROCESS[0],
     icon: <><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></>,
   },
   {
-    t: "서류·평판 검증",
-    d: "제출 서류의 진위, 자격 요건, 시장 평판을 확인합니다.",
+    ...CERT_PROCESS[1],
     icon: <><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3M8.5 11l1.8 1.8 3.4-3.6" /></>,
   },
   {
-    t: "대표자 인터뷰",
-    d: "경영 철학과 브랜드 방향성을 직접 확인합니다.",
+    ...CERT_PROCESS[2],
     icon: <><path d="M4 4h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3 2.5V13H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" /><path d="M20 9h.5A1.5 1.5 0 0 1 22 10.5v5a1.5 1.5 0 0 1-1.5 1.5H19v2.5L16 17h-4" /></>,
   },
   {
-    t: "전문위원 평가",
-    d: "[확정 필요: 인증위원회 구성] 전문위원단이 종합 평가를 진행합니다.",
+    ...CERT_PROCESS[3],
     icon: <><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V3h6v1M9 13l2 2 4-4" /></>,
   },
   {
-    t: "최종 선정",
-    d: "팔라티노의 기준을 충족한 업종별 대표 브랜드로 최종 선정됩니다.",
+    ...CERT_PROCESS[4],
     icon: <><circle cx="12" cy="9" r="6" /><path d="M8.5 14.2L7 21l5-3 5 3-1.5-6.8" /></>,
   },
 ];
