@@ -1,6 +1,4 @@
-import Link from "next/link";
 import BenefitPage from "../../components/BenefitPage";
-import SubSec from "../../components/SubSec";
 
 export const metadata = { title: "클럽 혜택 | 팔라티노 멤버스" };
 
@@ -31,19 +29,6 @@ export default function BenefitIndividualPage() {
       benefits={BENEFITS}
       imgBase="benefit/club"
       heroSrc="visuals/benefit-corporate"
-    >
-      <SubSec
-        id="cta"
-        gray={BENEFITS.length % 2 === 0}
-        label="클럽 가입하기"
-        title="지금 바로 신청하여 팔라티노 개인멤버가 되세요."
-        more={
-          <Link className="moreBtn" href="/apply">
-            클럽 가입하기
-            <i className="arr" />
-          </Link>
-        }
-      />
-    </BenefitPage>
+    />
   );
 }

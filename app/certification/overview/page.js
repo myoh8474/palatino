@@ -126,6 +126,8 @@ export default function CertificationOverviewPage() {
           <Media className="bg" src="certification/overview/04_cycle-bg" label="인증 주기 배너 배경" ratio="9:4" />
         <div className="splitSec mid">
           <Reveal className="splitHead">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="bannerEmblem" src="/images/brand/emblem.png" alt="팔라티노 멤버스 엠블럼" width="600" height="801" />
             <p className="containerTitle">인증 주기와 자격</p>
             {/* 타이틀 문구는 초안 (기존: "선정 자격은 매년 갱신됩니다") — 확정 전 검토 필요 */}
             <h2 className="bigCopy">선정은 한 번으로 끝나지 않습니다.<br />자격은 매년 다시 심사해 갱신됩니다.</h2>

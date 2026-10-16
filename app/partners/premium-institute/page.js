@@ -1,10 +1,14 @@
 import SubIntro from "../../components/SubIntro";
-import SubSec from "../../components/SubSec";
 import Reveal from "../../components/Reveal";
-import PartnerContactBand from "../../components/PartnerContactBand";
 import Media from "../../components/Media";
+import WidenImage from "../../components/motion/WidenImage";
+import ImageMarquee from "../../components/motion/ImageMarquee";
+import PinnedEssay from "../../components/motion/PinnedEssay";
 
 export const metadata = { title: "한국프리미엄브랜드진흥원 | 팔라티노 멤버스" };
+
+// 항목 설명은 아직 확정되지 않아 [확정 필요]로 둔다 (2026-10-16 사용자 결정)
+const DESC_TBD = "[확정 필요: 설명]";
 
 const FEATURES = [
   { img: "업종별 자문단", t: "업종별 전문 자문단 운영" },
@@ -12,64 +16,82 @@ const FEATURES = [
   { img: "기준 재검토", t: "매년 기준 재검토·갱신" },
 ];
 
+// 주요 활동 설명 d는 임시 초안(2026-10-16) — 실제 활동 내용 확정 후 교체. 수치·외부 위원·독립성 등 확인되지 않은 내용은 넣지 않는다.
 const ACTIVITIES = [
-  { img: "평가 기준 연구", t: "프리미엄 브랜드 평가 기준 연구·개발" },
-  { img: "심사위원단 운영", t: "업종별 심사위원단 구성 및 운영" },
-  { img: "사후 관리", t: "인증 기업 사후 관리 및 갱신 심사" },
+  { img: "평가 기준 연구", t: "프리미엄 브랜드 평가 기준 연구·개발", d: "업종별 시장 환경과 소비자 인식을 살펴 프리미엄 브랜드를 판단하는 평가 항목을 연구하고, 실제 심사에 적용할 수 있는 기준으로 정리합니다." },
+  { img: "심사위원단 운영", t: "업종별 심사위원단 구성 및 운영", d: "업종의 특성을 이해하는 전문가로 심사위원단을 꾸리고, 모든 신청 기업이 같은 기준으로 평가받도록 심사 과정을 운영합니다." },
+  { img: "사후 관리", t: "인증 기업 사후 관리 및 갱신 심사", d: "선정 이후에도 인증 기업이 기준을 지켜 가는지 살피고, 매년 갱신 심사를 통해 자격을 다시 확인합니다." },
+];
+
+// 흐르는 사진 띠 — 이 페이지의 사진들
+const STRIP = [
+  { src: "partners/premium-institute/02_about", label: "기관 소개" },
+  ...FEATURES.map((f, i) => ({ src: `partners/premium-institute/03_feature-${i + 1}`, label: f.img })),
+  ...ACTIVITIES.map((a, i) => ({ src: `partners/premium-institute/04_activity-${i + 1}`, label: a.img })),
 ];
 
 export default function PremiumInstitutePage() {
   return (
     <>
       <SubIntro
+        hideTitle
+        tabs={[]}
         label="Partners"
-        supertitle="한국프리미엄브랜드진흥원"
-        title="인증 기준의 설계자"
-        subtitle="팔라티노 인증의 심사 기준과 절차를 설계하고, 심사 운영·회원 관리·브랜드 콘텐츠를 구체화합니다."
+        subtitle={<>한국프리미엄브랜드진흥원은 팔라티노 인증의 기준과 절차를 설계하고,<br />심사 운영부터 회원 관리까지 구체화합니다.</>}
       />
 
-      <SubSec
-        id="about"
-        gray
-        label="기관 소개"
-        title={<>심사 운영과 사업 실행을<br />담당합니다</>}
-        lead="팔라티노 멤버스의 사업 주관 및 실행 조직입니다. 심사 운영, 회원 관리, 브랜드 콘텐츠, 프로모션 운영을 구체화합니다."
-      >
-        <Reveal>
-          <Media className="wideThumb" src="partners/premium-institute/02_about" label="기관 소개 이미지" ratio="21:9" />
-        </Reveal>
-      </SubSec>
+      {/* 기관 소개 — 좁은 이미지가 본문 폭으로 넓어지고 문장이 떠오름 */}
+      <section className="subSec" id="about">
+        <div className="innerWrap">
+          <WidenImage
+            title={<>심사 운영과 사업 실행을<br />담당합니다</>}
+            // 기존 역할 범위를 풀어 쓴 초안 (2026-10-16 사용자 선택 A안) — 실제 운영 방식과 맞는지 확인 필요
+            lines={[
+              "한국프리미엄브랜드진흥원은 팔라티노 멤버스의 사업을 주관하고 실행하는 조직입니다.",
+              "팔라티노 인증이 일관된 기준 위에서 운영되도록 심사 기준과 절차를 설계하고, 심사 과정 전반을 운영합니다.",
+              "선정된 기업멤버의 회원 관리부터 브랜드 콘텐츠 제작, 프로모션 운영까지",
+              "인증 이후의 활동이 실제 브랜드 가치로 이어지도록 구체화합니다.",
+            ]}
+            media={<Media src="partners/premium-institute/02_about" label="기관 소개 이미지" ratio="21:9" />}
+          />
+        </div>
+      </section>
 
-      <SubSec id="feature" label="주요 특징" title="다른 기관과 다른 점">
-        <Reveal stagger className="cardGrid">
-          {FEATURES.map((f, i) => (
-            <div className="card" key={f.t}>
-              <Media className="thumb" src={`partners/premium-institute/03_feature-${i + 1}`} label={f.img} ratio="4:3" />
-              <p className="cat font-inter">0{i + 1}</p>
-              <h4>{f.t}</h4>
-            </div>
-          ))}
-        </Reveal>
-      </SubSec>
+      {/* 흐르는 사진 띠 */}
+      <ImageMarquee items={STRIP} />
 
-      <SubSec id="activity" gray label="하고 있는 일" title="주요 활동">
-        <Reveal stagger className="cardGrid">
-          {ACTIVITIES.map((a, i) => (
-            <div className="card" key={a.t}>
-              <Media className="thumb" src={`partners/premium-institute/04_activity-${i + 1}`} label={a.img} ratio="4:3" />
-              <p className="cat font-inter">0{i + 1}</p>
-              <h4>{a.t}</h4>
-            </div>
-          ))}
-        </Reveal>
-      </SubSec>
+      {/* 주요 특징 — 위 제목, 아래 3열 카드 */}
+      <section className="subSec fullH roleFit" id="feature">
+        <div className="innerWrap roleSec">
+          <Reveal className="roleHead">
+            <p className="roleEn">주요 특징</p>
+            {/* 아래 세 특징(자문단·정량·정성 기준·매년 재검토)을 받는 제목 — 특징 확정 시 함께 확인 (2026-10-16 사용자 선택 A안) */}
+            <h2 className="roleTitle">업종의 차이를 이해하고, 시간이 지나도 흔들리지 않는<br />기준을 만드는 방식</h2>
+          </Reveal>
+          <Reveal as="ol" stagger className="roleCards">
+            {FEATURES.map((f, i) => (
+              <li className="roleCard" key={f.t}>
+                <span className="roleNum">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{f.t}</h3>
+                  <p>{DESC_TBD}</p>
+                </div>
+              </li>
+            ))}
+          </Reveal>
+        </div>
+      </section>
 
-      <PartnerContactBand
-        orgName="한국프리미엄브랜드진흥원"
-        desc="심사 기준·절차 및 사업 협력에 관해 문의하세요."
-        contact="[확정 필요: 담당자]"
-        email="[확정 필요: 이메일]"
-        phone="[확정 필요: 전화번호]"
+      {/* 주요 활동 — 고정된 화면에서 왼쪽 이미지가 바뀌고 오른쪽 글이 채워짐 */}
+      <PinnedEssay
+        // 라벨·제목은 탑브랜드협회와 같은 체계: 라벨 "주요 활동" + 세 활동을 묶은 제목 (2026-10-16)
+        en="주요 활동"
+        title={<>기준을 연구하고, 심사를 운영하고,<br />자격을 관리합니다</>}
+        items={ACTIVITIES.map((a, i) => ({
+          title: a.t,
+          desc: a.d,
+          media: <Media src={`partners/premium-institute/04_activity-${i + 1}`} label={a.img} ratio="4:5" />,
+        }))}
       />
     </>
   );

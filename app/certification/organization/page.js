@@ -5,38 +5,30 @@ import Media from "../../components/Media";
 
 export const metadata = { title: "인증조직 | 팔라티노 멤버스" };
 
-const ORG_DEPTS = [
-  {
-    name: "인증위원회",
-    items: ["심사 기준 수립", "최종 인증 의결", "위원 관리"],
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
-        <path d="M12 3v18M6 7l-3 6a3 3 0 006 0L6 7zM18 7l-3 6a3 3 0 006 0L18 7z" />
-        <path d="M5 21h14M8 7h8" />
-      </svg>
-    ),
-  },
-  {
-    name: "심사팀",
-    items: ["서류 검토", "현장 실사", "평가 분석"],
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
-        <circle cx="11" cy="11" r="7" />
-        <path d="M21 21l-4-4" />
-      </svg>
-    ),
-  },
-  {
-    name: "사무국",
-    items: ["신청 접수", "인증서 발급", "행정 지원"],
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
-        <rect x="4" y="3" width="16" height="18" rx="0" />
-        <path d="M8 7h8M8 11h8M8 15h5" />
-      </svg>
-    ),
-  },
+// 조직도 — 임시안(2026-10-16). 기획서 인증 절차(신청 → 서류·평판 검증 → 대표자 인터뷰 → 전문위원 평가 → 최종 선정) 기준으로 구성.
+// 실제 조직 구성은 확정 필요. 독립성·외부 위원 등 확인되지 않은 표현은 쓰지 않는다.
+const ORG_COMMITTEE = { name: "인증위원회", tag: "의결", items: ["심사 기준 수립·개정", "최종 인증 의결", "위원 위촉·관리"] };
+const ORG_UNITS = [
+  { name: "업종별 전문위원단", tag: "평가", items: ["업종별 평가 기준 자문", "전문위원 평가 수행", "평가 의견서 제출"] },
+  { name: "심사팀", tag: "검증", items: ["서류·평판 검증", "대표자 인터뷰", "현장 실사", "평가 결과 분석·보고"] },
+  { name: "사무국", tag: "운영", items: ["신청 접수·일정 관리", "인증서 발급·갱신 안내", "기업멤버 행정 지원"] },
 ];
+
+function OrgUnit({ unit, className = "" }) {
+  return (
+    <div className={`org2-dept${className ? ` ${className}` : ""}`}>
+      <div className="org2-dept-head">
+        <span className="org2-tag">{unit.tag}</span>
+        <div className="org2-dept-name">{unit.name}</div>
+      </div>
+      <div className="org2-dept-items">
+        {unit.items.map((item) => (
+          <div className="org2-dept-item" key={item}>{item}</div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 // 임시 문구 — 실제 내용 확정되면 아래 값만 바꾸면 됩니다.
 const ROLES = [
@@ -108,24 +100,21 @@ export default function CertificationOrganizationPage() {
                   <div className="org2-head-label">위원장</div>
                 </div>
               </div>
+              {/* 2단: 인증위원회 (의결) */}
+              <div className="org2-mid">
+                <OrgUnit unit={ORG_COMMITTEE} className="is-committee" />
+              </div>
+              {/* 3단: 평가 · 검증 · 운영 */}
               <div className="org2-depts-wrap">
                 <div className="org2-depts">
-                  {ORG_DEPTS.map((dept) => (
-                    <div className="org2-dept" key={dept.name}>
-                      <div className="org2-dept-head">
-                        <div className="org2-dept-name">{dept.name}</div>
-                      </div>
-                      <div className="org2-dept-items">
-                        {dept.items.map((item) => (
-                          <div className="org2-dept-item" key={item}>{item}</div>
-                        ))}
-                      </div>
-                    </div>
+                  {ORG_UNITS.map((unit) => (
+                    <OrgUnit unit={unit} key={unit.name} />
                   ))}
                 </div>
               </div>
             </div>
           </div>
+          <p className="org2-note">[확정 필요: 조직 구성 — 임시안]</p>
         </Reveal>
       </SubSec>
 

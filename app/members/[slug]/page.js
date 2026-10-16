@@ -121,6 +121,11 @@ export default async function BrandDetailPage({ params }) {
 
       {/* ④ 인증 정보 */}
       <SubSec id="cert" gray>
+        <div className="certRow">
+        <Reveal className="certEmblem">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/brand/emblem.png" alt="팔라티노 멤버스 엠블럼" width="600" height="801" />
+        </Reveal>
         <Reveal as="ul" className="statGrid col3">
           {brand.stats.map((s) => (
             <li key={s.label}>
@@ -129,6 +134,7 @@ export default async function BrandDetailPage({ params }) {
             </li>
           ))}
         </Reveal>
+        </div>
       </SubSec>
 
       {/* ⑤ 주요 제품·서비스 */}

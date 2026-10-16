@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CERT_PROCESS } from "../data/process";
+import Media from "./Media";
 
 const DOMAINS = ["naver.com", "gmail.com", "kakao.com", "daum.net", "hanmail.net", "직접입력"];
 
@@ -91,9 +92,14 @@ export default function ApplyTabs() {
       {/* 절차 */}
       <div className="apply-block">
         <div className="apply-steps-box">
-          <div className="apply-steps-box-label">
-            {tab === "corporate" ? "[이미지] 절차 배경 비주얼 · 16:5" : "[이미지] 절차 배경 비주얼 · 16:5"}
-          </div>
+          {/* 배경 이미지: 기업 = apply/03_process-corporate, 클럽 = apply/03_process-club */}
+          <Media
+            key={tab}
+            className="apply-steps-bg"
+            src={tab === "corporate" ? "apply/03_process-corporate" : "apply/03_process-club"}
+            label={tab === "corporate" ? "기업 심사 절차 배경" : "클럽 가입 절차 배경"}
+            ratio="16:5"
+          />
           <div className="apply-steps-inner">
             <h2 className="apply-steps-title">
               {tab === "corporate" ? "기업 심사 절차" : "클럽 가입 절차"}

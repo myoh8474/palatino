@@ -15,7 +15,7 @@ export default function Header() {
   const pathname = usePathname();
   // 페이지 맨 위가 어두운 비주얼(메인 히어로, 서브비주얼)이면 밝은 글자로 시작
   // (서브페이지 인트로는 흰 배경에서 시작하므로, 실제로 어두운 비주얼이 있는지는 화면에서 확인한다)
-  const [overDark, setOverDark] = useState(pathname === "/" || pathname === "/apply");
+  const [overDark, setOverDark] = useState(pathname === "/");
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [navHover, setNavHover] = useState(false);
@@ -55,33 +55,40 @@ export default function Header() {
   }, [menuOpen]);
 
   const solid = scrolled || navHover;
-  const cls = ["site-header", solid ? "is-solid" : "", overDark && !solid ? "on-hero" : "", hidden && !navHover ? "is-hidden" : ""]
+  const cls = ["site-header", solid ? "is-solid" : "", navHover ? "nav-open" : "", overDark && !solid ? "on-hero" : "", hidden && !navHover ? "is-hidden" : ""]
     .filter(Boolean)
     .join(" ");
 
   return (
     <>
-      <header className={cls}>
+      {/* 메뉴에 마우스를 올리거나 포커스하면 전체 하위메뉴 패널이 열리고, 헤더(패널 포함)를 벗어나면 닫힌다 */}
+      <header
+        className={cls}
+        onMouseLeave={() => setNavHover(false)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setNavHover(false);
+        }}
+      >
         <div className="header-inner">
-          <Link className="brand" href="/">
-            <span className="brand-en">PALATINO MEMBERS</span>
-            <span className="brand-ko">팔라티노 멤버스</span>
+          <Link className="brand" href="/" aria-label="팔라티노 멤버스 홈">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="brand-logo brand-logo-dark" src="/images/brand/logo.png" alt="" width="526" height="160" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="brand-logo brand-logo-light" src="/images/brand/logo-white.png" alt="" width="526" height="160" />
           </Link>
-          <nav className="gnb" onMouseEnter={() => setNavHover(true)} onMouseLeave={() => setNavHover(false)}>
+          <nav className="gnb" onMouseEnter={() => setNavHover(true)} onFocus={() => setNavHover(true)}>
             {NAV_GROUPS.map((group) => (
               <div className="gnb-item" key={group.label}>
                 <Link className={`gnb-link${isGroupActive(pathname, group) ? " on" : ""}`} href={groupHref(group)}>
                   {group.label}
                 </Link>
-                {group.children.length > 1 && (
-                  <div className="gnb-drop">
-                    {group.children.map((child) => (
-                      <Link key={child.href} href={child.href} className={pathname === child.href ? "on" : ""}>
-                        {child.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
+                <div className="gnb-drop">
+                  {group.children.map((child) => (
+                    <Link key={child.href} href={child.href} className={pathname === child.href ? "on" : ""}>
+                      {child.label}
+                    </Link>
+                  ))}
+                </div>
               </div>
             ))}
           </nav>
@@ -93,14 +100,15 @@ export default function Header() {
             </button>
           </div>
         </div>
+        <div className="gnb-panel" aria-hidden="true" />
       </header>
 
       <div className={`sitemap${menuOpen ? " open" : ""}`} aria-hidden={!menuOpen} data-lenis-prevent>
         <div className="sitemap-inner">
           <div className="sitemap-top">
-            <Link className="brand" href="/" tabIndex={menuOpen ? 0 : -1}>
-              <span className="brand-en">PALATINO MEMBERS</span>
-              <span className="brand-ko">팔라티노 멤버스</span>
+            <Link className="brand" href="/" tabIndex={menuOpen ? 0 : -1} aria-label="팔라티노 멤버스 홈">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="brand-logo" src="/images/brand/logo-white.png" alt="" width="526" height="160" />
             </Link>
             <button className="sitemap-close" type="button" aria-label="전체메뉴 닫기" tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)} />
           </div>

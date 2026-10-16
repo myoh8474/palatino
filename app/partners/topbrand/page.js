@@ -1,7 +1,6 @@
 import SubIntro from "../../components/SubIntro";
 import SubSec from "../../components/SubSec";
 import Reveal from "../../components/Reveal";
-import PartnerContactBand from "../../components/PartnerContactBand";
 import Media from "../../components/Media";
 
 export const metadata = { title: "탑브랜드협회 | 팔라티노 멤버스" };
@@ -22,6 +21,9 @@ export default function TopbrandPage() {
   return (
     <>
       <SubIntro
+        hideTitle
+        image="visuals/partners-topbrand"
+        tabs={[]}
         label="Partners"
         title="탑브랜드협회"
         subtitle="탑브랜드 기업 대표들의 모임이자 팔라티노 멤버스 프로젝트의 주최 조직입니다."
@@ -30,19 +32,24 @@ export default function TopbrandPage() {
         <p className="subtitle">협회는 K브랜드로 결집한 기업들이 함께 교류하고 시장을 넓혀가는 기반을 제공합니다.</p>
       </SubIntro>
 
-      <SubSec
-        id="about"
-        gray
-        label="기관 소개"
-        title={<>기업 대표들이 함께 만드는<br />K브랜드 네트워크</>}
-        lead="팔라티노 멤버스 프로젝트를 주최하는 조직으로, 탑브랜드 대표들이 함께 모여 경영 경험을 나누고 코마케팅과 제휴를 전개합니다."
-      >
-        <Reveal>
-          <Media className="wideThumb" src="partners/topbrand/02_about" label="기관 소개 이미지" ratio="21:9" />
-        </Reveal>
-      </SubSec>
+      {/* 기관 소개 — 와이드 이미지 위 가운데에 문구 */}
+      <section className="subSec gray" id="about">
+        <div className="innerWrap">
+          <Reveal className="originBanner is-center">
+            <Media className="originBanner-bg" src="partners/topbrand/02_about" label="기관 소개 이미지" ratio="21:9" />
+            <div className="originBanner-text">
+              <p className="containerTitle">기관 소개</p>
+              <h2 className="bigCopy">기업 대표들이 함께 만드는<br />K브랜드 네트워크</h2>
+              <p className="lead">
+                팔라티노 멤버스 프로젝트를 주최하는 조직으로, 탑브랜드 대표들이 함께 모여 경영 경험을 나누고 코마케팅과 제휴를 전개합니다.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
-      <SubSec id="feature" label="주요 특징" title="다른 기관과 다른 점">
+      {/* 제목은 아래 세 특징(주최 조직의 취지 · 대표자 교류 · 코마케팅)을 묶은 문구 — 2026-10-16 "다른 기관과 다른 점"에서 변경 */}
+      <SubSec id="feature" center label="주요 특징" title={<>개별 기업의 경쟁을 넘어,<br />K브랜드가 함께 성장하는 방식</>}>
         <Reveal stagger className="cardGrid">
           {FEATURES.map((f, i) => (
             <div className="card" key={f.t}>
@@ -55,7 +62,8 @@ export default function TopbrandPage() {
         </Reveal>
       </SubSec>
 
-      <SubSec id="activity" gray label="하고 있는 일" title="주요 활동">
+      {/* 라벨·제목은 진흥원과 같은 체계: 라벨 "주요 활동" + 세 활동을 묶은 제목 (2026-10-16) */}
+      <SubSec id="activity" gray center label="주요 활동" title={<>프로젝트를 이끌고, 대표자를 잇고,<br />함께 시장을 넓힙니다</>}>
         <Reveal stagger className="cardGrid">
           {ACTIVITIES.map((a, i) => (
             <div className="card" key={a.t}>
@@ -67,14 +75,6 @@ export default function TopbrandPage() {
           ))}
         </Reveal>
       </SubSec>
-
-      <PartnerContactBand
-        orgName="탑브랜드협회"
-        desc="협회 가입 및 프로젝트 참여에 관해 문의하세요."
-        contact="[확정 필요: 담당자]"
-        email="[확정 필요: 이메일]"
-        phone="[확정 필요: 전화번호]"
-      />
     </>
   );
 }

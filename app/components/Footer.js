@@ -9,8 +9,8 @@ export default function Footer() {
         <FooterInquiry />
         <div className="ftTop">
           <div className="brand">
-            <span className="brand-en">PALATINO MEMBERS</span>
-            <span className="brand-ko">팔라티노 멤버스</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="brand-logo" src="/images/brand/logo-white.png" alt="팔라티노 멤버스" width="526" height="160" />
           </div>
           <FamilySiteDrop />
         </div>

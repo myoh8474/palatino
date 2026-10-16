@@ -3,7 +3,7 @@ import MembersCarousel from "./components/MembersCarousel";
 import Reveal from "./components/Reveal";
 import Hero from "./components/Hero";
 import Media from "./components/Media";
-import PinExpand from "./components/motion/PinExpand";
+import EmblemReveal from "./components/motion/EmblemReveal";
 import SectionSnap from "./components/motion/SectionSnap";
 import SplitShowcase from "./components/motion/SplitShowcase";
 import ScrollRevealCopy from "./components/motion/ScrollRevealCopy";
@@ -88,17 +88,20 @@ export default function HomePage() {
       </Hero>
 
       {/* sec2 : 팔라티노 소개 요약 — 이미지 확장 (pin) */}
-      <PinExpand
+      {/* 팔라티노 멤버스란? — 연한 물결 배경 + 가운데 엠블럼, 아래 문구가 스크롤에 따라 한 자씩 나타남 */}
+      <EmblemReveal
+        bg={<Media src="main/02_about-bg" label="팔라티노 멤버스란? 배경" ratio="16:9" />}
+        emblem={{ src: "/images/brand/emblem.png", width: 600, height: 801, alt: "팔라티노 멤버스 엠블럼" }}
         title="팔라티노 멤버스란?"
-        media={<Media src="main/03_brand-band" label="팔라티노 대표 비주얼" ratio="16:9" />}
-      >
-        <h4>팔라티노 멤버스는 국내 중소·중견기업의 업종별 탑클래스 브랜드를 선정해 하나의 K브랜드로 결집하는 브랜드 멤버십입니다.</h4>
-        <p>기업에는 선정 지위와 공동 이미지를, 소비자에게는 좋은 국내 브랜드를 발견할 기준을 제공합니다.</p>
-        <Link className="moreBtn" href="/about/intro">
-          팔라티노 소개 자세히 보기
-          <i className="arr" />
-        </Link>
-      </PinExpand>
+        // 기존 두 문장을 한 문장으로 정리 (2026-10-16) — 내용은 기존 문구 범위 안에서만
+        lines={["팔라티노 멤버스는 국내 중소·중견기업의 업종별 탑클래스 브랜드를 선정해 하나의 K브랜드로 결집하고, 기업에는 선정 지위를, 소비자에게는 좋은 국내 브랜드를 고를 기준을 제공하는 브랜드 멤버십입니다."]}
+        more={
+          <Link className="moreBtn" href="/about/intro">
+            팔라티노 소개 자세히 보기
+            <i className="arr" />
+          </Link>
+        }
+      />
 
       {/* sec3 : 기업회원 — 왼쪽 제목 + 오른쪽 화면 끝까지 흐르는 캐러셀 (비대칭) */}
       <section className="sec sec3">
@@ -171,7 +174,7 @@ export default function HomePage() {
         <div className="innerWrap linkCards">
           <Reveal>
             <Link href="/apply">
-            <Media className="bgImg" src="visuals/apply" label="기업 심사 요청 배경" ratio="16:9">
+            <Media className="bgImg" src="main/09_cta-corporate" label="기업 심사 요청 배경" ratio="16:9">
               <span className="veil" />
             </Media>
             <div className="txt">
@@ -185,7 +188,7 @@ export default function HomePage() {
           </Link></Reveal>
           <Reveal delay={0.12}>
             <Link href="/apply">
-            <Media className="bgImg" src="visuals/benefit-corporate" label="클럽 가입 배경" ratio="16:9">
+            <Media className="bgImg" src="main/09_cta-club" label="클럽 가입 배경" ratio="16:9">
               <span className="veil" />
             </Media>
             <div className="txt">
