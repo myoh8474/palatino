@@ -1,0 +1,5 @@
+# 배포에 올리지 않는 것: 원본 이미지(용량 큼), 에이전트·스킬 도구 파일
+img/
+.agents/
+.claude/
+skills-lock.json
