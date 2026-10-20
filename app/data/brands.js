@@ -1,5 +1,6 @@
 export const YEARS = ["2027", "2028"];
 
+// label = 분야(큰 분류), subs = 업종(선정 단위). 업종마다 한 곳만 선정된다 (2026-10-19 피드백)
 export const CATEGORIES = [
   { label: "리빙·홈퍼니싱", subs: ["가구", "침구", "생활용품"] },
   { label: "뷰티·코스메틱", subs: ["스킨케어", "색조", "헤어"] },
@@ -11,13 +12,27 @@ export const CATEGORIES = [
   { label: "인테리어·건축자재", subs: ["인테리어 시공", "마감재"] },
 ];
 
-export const BRANDS = [
-  { year: "2027", industry: "뷰티·코스메틱", sub: "스킨케어", name: "클레어 스킨", logo: null, consecutive: 2, slug: "claire" },
-  { year: "2027", industry: "리빙·홈퍼니싱", sub: "침구", name: "세레노 슬립", logo: null, consecutive: 3, slug: "sereno" },
-  ...CATEGORIES.flatMap((cat) =>
-    cat.subs.map((sub) => ({ year: "2027", industry: cat.label, sub, name: "브랜드명 입력", logo: null, consecutive: 1, slug: null }))
-  ),
-];
+// 예시 데이터 — 실제 선정 결과가 나오면 교체한다.
+// 상세 페이지가 있는 예시 브랜드 (업종별 한 곳)
+const SAMPLE = {
+  스킨케어: { name: "클레어 스킨", slug: "claire" },
+  침구: { name: "세레노 슬립", slug: "sereno" },
+};
+// 공석 카드 예시 — 아직 대표가 없는 업종 (어느 업종이 공석인지는 실제 결과로 교체)
+const VACANT_SUBS = ["슈즈", "시계", "카페", "마감재"];
+
+// 업종마다 한 칸: 선정 브랜드 또는 공석(vacant)
+export const ENTRIES = CATEGORIES.flatMap((cat) =>
+  cat.subs.map((sub) => {
+    const base = { year: "2027", industry: cat.label, sub, logo: null };
+    if (VACANT_SUBS.includes(sub)) return { ...base, vacant: true, name: null, slug: null };
+    const sample = SAMPLE[sub];
+    return { ...base, vacant: false, name: sample?.name ?? "브랜드명 입력", slug: sample?.slug ?? null };
+  })
+);
+
+// 선정 브랜드만 (캐러셀·상세 이전/다음)
+export const BRANDS = ENTRIES.filter((e) => !e.vacant);
 
 export function getBrandSlug(b) {
   return b.slug ?? `${encodeURIComponent(b.industry)}-${encodeURIComponent(b.sub)}`;

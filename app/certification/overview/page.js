@@ -1,4 +1,5 @@
 import SubIntro from "../../components/SubIntro";
+import SubSec from "../../components/SubSec";
 import Reveal from "../../components/Reveal";
 import Media from "../../components/Media";
 import { CERT_PROCESS } from "../../data/process";
@@ -43,6 +44,15 @@ const PROCESS_STEPS = [
   },
 ];
 
+// 선정 조건·근거 원칙 — 2026-10-19 피드백(진흥원) 문구. 숫자를 그대로 보여 준다.
+// "프리미엄 영역"은 피드백 표기 그대로 — 위 4개 심사 기준(품질·경영 철학·시장 신뢰·지속가능성) 중 어느 영역인지, 영역별 배점은 확정 필요
+const SELECT_ITEMS = [
+  { label: "총점", value: "80점 이상" },
+  { label: "프리미엄 영역", value: "8점 이상" },
+  { label: "나머지 영역", value: "각 6점 이상" },
+  { label: "적격 브랜드가 없으면", value: "그 자리는 비워둡니다" },
+];
+
 const CYCLE_ITEMS = [
   { label: "선정 주기", value: "연 1회" },
   { label: "유효기간", value: "1년" },
@@ -63,14 +73,14 @@ export default function CertificationOverviewPage() {
         ))}
       </SubIntro>
 
-      {/* 인증 기준 — 가로 아코디언 (흰 배경, 본문 폭, 화면 높이에 맞춤) */}
+      {/* 심사 기준 — 가로 아코디언 (흰 배경, 본문 폭, 화면 높이에 맞춤) */}
       <section className="subSec sec4 fit light" id="criteria">
         <div className="innerWrap">
           <Reveal className="subHead center">
-            <div><p className="containerTitle">인증 기준</p></div>
+            <div><p className="containerTitle">심사 기준</p></div>
             <div>
-            {/* 타이틀 문구는 초안 (기존: "팔라티노가 보는 4가지 평가 영역") — 확정 전 검토 필요 */}
-            <h2 className="bigCopy">품질부터 지속가능성까지,<br />네 가지 기준으로 브랜드의 품격을 심사합니다.</h2></div>
+            {/* 2026-10-19 피드백: 권위의 근거가 숫자임을 제목에서 */}
+            <h2 className="bigCopy">쉽게 얻을 수 있다면, 권위가 아닙니다.<br />네 가지 항목, 100점 만점.</h2></div>
           </Reveal>
           <PanelAccordion
           items={CRITERIA.map((item, i) => ({
@@ -86,12 +96,30 @@ export default function CertificationOverviewPage() {
         </div>
       </section>
 
-      {/* 인증 절차 — 화면 높이에 맞춘 배경 이미지 + 반투명 카드 5단계 */}
+      {/* 선정 조건 + 근거 원칙 — 한 섹션 (2026-10-19 피드백 신설, 2026-10-20 사용자 요청으로 통합)
+          위: 숫자 카드 4개 / 아래: 근거 원칙 — "돈을 내면 주는 상"이라는 의심을 먼저 해소 */}
+      <SubSec id="condition" gray center label="선정 조건" title="하나라도 모자라면 선정하지 않습니다.">
+        <Reveal stagger className="cardGrid col4">
+          {SELECT_ITEMS.map((item) => (
+            <div className="infoBox stat onLight" key={item.label}>
+              <p className="cat">{item.label}</p>
+              <h4>{item.value}</h4>
+            </div>
+          ))}
+        </Reveal>
+        <Reveal className="evidenceNote">
+          <p className="containerTitle">근거 원칙</p>
+          <h3>스스로 하는 자랑은 점수가 되지 않습니다.</h3>
+          <p>광고·협찬·자사 보도자료는 근거에서 제외합니다.<br />회비와 계약은 선정 이후의 일이며 점수에 반영되지 않습니다.</p>
+        </Reveal>
+      </SubSec>
+
+      {/* 심사 절차 — 화면 높이에 맞춘 배경 이미지 + 반투명 카드 5단계 */}
       <section className="subSec fullH bgSec" id="process">
-        <Media className="bg" src="certification/overview/03_process-bg" label="인증 절차 배경" ratio="16:9" />
+        <Media className="bg" src="certification/overview/03_process-bg" label="심사 절차 배경" ratio="16:9" />
         <div className="innerWrap">
           <Reveal className="subHead center">
-            <div><p className="containerTitle">인증 절차</p></div>
+            <div><p className="containerTitle">심사 절차</p></div>
             <div>
               {/* 타이틀 문구는 초안 (기존: "신청부터 혜택 제공까지") — 확정 전 검토 필요 */}
               <h2 className="bigCopy">신청부터 최종 선정까지,<br />다섯 단계의 심사를 거쳐 팔라티노 멤버스가 됩니다.</h2>
@@ -119,18 +147,19 @@ export default function CertificationOverviewPage() {
         </div>
       </section>
 
-      {/* 인증 주기와 자격 — 1440px 배너(배경 이미지) 안에 왼쪽 두 줄 타이틀 + 오른쪽 카드 4개 */}
+      {/* 선정 주기와 자격 — 1440px 배너(배경 이미지) 안에 왼쪽 두 줄 타이틀 + 오른쪽 카드 4개 */}
       <section className="subSec fullH" id="cycle">
         <div className="innerWrap">
         <div className="bannerBox">
-          <Media className="bg" src="certification/overview/04_cycle-bg" label="인증 주기 배너 배경" ratio="9:4" />
+          <Media className="bg" src="certification/overview/04_cycle-bg" label="선정 주기 배너 배경" ratio="9:4" />
         <div className="splitSec mid">
           <Reveal className="splitHead">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="bannerEmblem" src="/images/brand/emblem.png" alt="팔라티노 멤버스 엠블럼" width="600" height="801" />
-            <p className="containerTitle">인증 주기와 자격</p>
-            {/* 타이틀 문구는 초안 (기존: "선정 자격은 매년 갱신됩니다") — 확정 전 검토 필요 */}
+            <p className="containerTitle">선정 주기와 자격</p>
             <h2 className="bigCopy">선정은 한 번으로 끝나지 않습니다.<br />자격은 매년 다시 심사해 갱신됩니다.</h2>
+            {/* 2026-10-19 피드백: 기존 회원 유효기간 중 신청은 다음 갱신 회차 대기 — 손실 회피 카피 */}
+            <p className="bannerNote">그동안 같은 업종의 자리는 열리지 않습니다.</p>
           </Reveal>
           <Reveal stagger className="cardGrid col2">
             {CYCLE_ITEMS.map((item) => (

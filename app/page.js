@@ -14,25 +14,25 @@ export const metadata = {
   title: "팔라티노 멤버스",
 };
 
-// sec4 — 멤버스 혜택 (문구는 기존 그대로, 첫 문장을 lead로 나눔)
+// sec4 — 멤버스 혜택. 멤버스 홈페이지는 기업회원 전용 — 클럽 혜택 카드는 팔라티노 플랫폼 링크로 바꿈 (2026-10-19 피드백)
 const BENEFITS = [
   {
     en: "Corporate",
     title: "기업멤버 혜택",
-    lead: "브랜드의 지위를, 사업 성과로.",
-    desc: "업종 대표 브랜드 심사·선정부터 탑브랜드협회 회원 자격, 클럽 회원 대상 큐레이션 노출까지.",
+    lead: "브랜드의 지위를, 새로운 고객 접점으로.",
+    desc: "업종 대표 브랜드 심사·선정부터 탑브랜드협회 회원 자격, 브랜드 스토리와 코마케팅 제안까지.",
     href: "/benefit/corporate",
     more: "자세히 보기",
     media: <Media src="main/05_benefit-corporate" label="기업멤버 혜택 배경" ratio="16:9" />,
   },
   {
-    en: "Club",
-    title: "클럽 혜택",
-    lead: "검증된 선택, 한 곳에서.",
-    desc: "조사 시간과 실패 위험을 줄이는, 검증된 브랜드 큐레이션.",
+    en: "Platform",
+    title: "팔라티노 플랫폼",
+    lead: "선정 이후, 고객을 만나는 곳.",
+    desc: "좋은 한국 브랜드를 찾는 고객이라면 → 팔라티노 플랫폼",
     href: "/benefit/individual",
     more: "자세히 보기",
-    media: <Media src="main/05_benefit-club" label="클럽 혜택 배경" ratio="16:9" />,
+    media: <Media src="main/05_benefit-club" label="팔라티노 플랫폼 배경" ratio="16:9" />,
   },
 ];
 
@@ -40,7 +40,7 @@ const BENEFITS = [
 const PARTNERS = [
   {
     title: "한국프리미엄브랜드진흥원",
-    desc: "팔라티노 인증의 심사 기준과 절차를 설계하고, 심사 운영·회원 관리·브랜드 콘텐츠를 구체화합니다.",
+    desc: "팔라티노 멤버스의 선정 기준을 만들고, 그 기준으로 심사하며, 선정 이후의 활동까지 책임집니다.",
     href: "/partners/premium-institute",
     more: "자세히 보기",
   },
@@ -52,7 +52,7 @@ const PARTNERS = [
   },
 ];
 
-// sec6 — 인증 기준 (인증개요 페이지의 4가지 평가 영역)
+// sec6 — 심사 기준 (인증개요 페이지의 4가지 심사 기준)
 const CRITERIA = [
   { title: "품질", desc: "제품·서비스의 실질적 완성도와 소비자가 납득할 수 있는 수준의 품격을 심사합니다." },
   { title: "경영 철학", desc: "브랜드를 이끄는 경영 이념과 방향성이 일관성 있게 구현되고 있는지 확인합니다." },
@@ -64,7 +64,7 @@ const CRITERIA = [
 const PRINCIPLES = [
   { title: "심사를 통과해야만 들어올 수 있습니다", desc: "누구나 가입하는 조직이 아니라, 심사를 통과한 기업만 자리를 얻습니다." },
   { title: "가입이 아니라, 지위를 얻습니다", desc: "선정은 곧 업종을 대표하는 지위이며, 혜택은 그 지위에서 파생됩니다." },
-  { title: "인증은 매년 다시 이루어집니다", desc: "매년 자격을 다시 심사하며, 신뢰를 함께 쌓아가는 제도입니다." },
+  { title: "심사는 매년 다시 이루어집니다", desc: "매년 자격을 다시 심사하며, 신뢰를 함께 쌓아가는 제도입니다." },
 ].map((p, i) => ({
   ...p,
   media: <Media src={`main/08_principle-${i + 1}`} label={`원칙 ${i + 1} 이미지`} ratio="5:3" />,
@@ -76,14 +76,15 @@ export default function HomePage() {
       {/* sec1 : 히어로 */}
       <Hero
         media={{ src: "main/01_hero", label: "히어로 메인 비주얼 (영상 가능)", ratio: "16:9", video: true }}
-        lines={["품격은 스스로 증명하지 않습니다.", "팔라티노가 증명합니다."]}
-        sub="업종당 단 하나, 엄격한 기준을 통과한 기업만이 팔라티노 멤버스가 됩니다."
+        // 헤드라인 안A (2026-10-19 피드백·사용자 선택), 서브는 "엄격한" 대신 5년이라는 숫자로
+        lines={["업종마다, 단 하나의 자리.", "그 이름, 팔라티노 멤버스."]}
+        sub="5년 이상 한 이름으로 한 분야를 지켜온 한국 브랜드 가운데, 심사를 통과한 단 한 곳에게만 주어지는 명품 K브랜드 자격입니다."
       >
         <Link className="btn btn-primary" href="/apply">
           기업 심사 요청
         </Link>
-        <Link className="btn btn-ghost" href="/benefit/individual">
-          클럽 혜택 보기
+        <Link className="btn btn-ghost" href="/certification/overview#criteria">
+          심사 기준 보기
         </Link>
       </Hero>
 
@@ -93,8 +94,8 @@ export default function HomePage() {
         bg={<Media src="main/02_about-bg" label="팔라티노 멤버스란? 배경" ratio="16:9" />}
         emblem={{ src: "/images/brand/emblem.png", width: 600, height: 801, alt: "팔라티노 멤버스 엠블럼" }}
         title="팔라티노 멤버스란?"
-        // 기존 두 문장을 한 문장으로 정리 (2026-10-16) — 내용은 기존 문구 범위 안에서만
-        lines={["팔라티노 멤버스는 국내 중소·중견기업의 업종별 탑클래스 브랜드를 선정해 하나의 K브랜드로 결집하고, 기업에는 선정 지위를, 소비자에게는 좋은 국내 브랜드를 고를 기준을 제공하는 브랜드 멤버십입니다."]}
+        // 2026-10-19 피드백 문구
+        lines={["팔라티노 멤버스는 업종별 탑클래스 한국 브랜드가 함께 쓰는 하나의 이름입니다. 각자의 이름은 그대로, 신뢰는 함께."]}
         more={
           <Link className="moreBtn" href="/about/intro">
             팔라티노 소개 자세히 보기
@@ -103,11 +104,11 @@ export default function HomePage() {
         }
       />
 
-      {/* sec3 : 기업회원 — 왼쪽 제목 + 오른쪽 화면 끝까지 흐르는 캐러셀 (비대칭) */}
+      {/* sec3 : 기업멤버 — 왼쪽 제목 + 오른쪽 화면 끝까지 흐르는 캐러셀 (비대칭) */}
       <section className="sec sec3">
         <div className="sec3-layout">
           <Reveal className="sec3-head">
-            <h3 className="containerTitle">선정된 팔라티노 기업회원</h3>
+            <h3 className="containerTitle">팔라티노 멤버스 선정 브랜드</h3>
             <h4 className="containerSubTitle">업종당 단 하나, 심사를 통과한 기업만 이 자리에 오릅니다.</h4>
             <Link className="moreBtn" href="/members/intro">
               기업멤버 전체 보기
@@ -134,16 +135,16 @@ export default function HomePage() {
       {/* sec5 : 주최·주관 — 블랙 배경, 왼쪽 기관 목록 + 오른쪽 아래 큰 Partners (이미지 없음) */}
       <BgTabs title="주최·주관" big="Partners" items={PARTNERS} />
 
-      {/* sec6 : 인증 기준 — 제목 묶음 + 오른쪽 링크, 아래 가로 4칸(이미지 · 번호 · 영역명 · 설명) */}
+      {/* sec6 : 심사 기준 — 제목 묶음 + 오른쪽 링크, 아래 가로 4칸(이미지 · 번호 · 영역명 · 설명) */}
       <section className="sec sec6">
         <div className="innerWrap">
           <Reveal className="titleArea criteriaHead">
             <div className="titleStack">
-              <h3 className="containerTitle">인증 기준</h3>
-              <h4 className="containerSubTitle">팔라티노가 보는 4가지 평가 영역</h4>
+              <h3 className="containerTitle">심사 기준</h3>
+              <h4 className="containerSubTitle">쉽게 얻을 수 있다면, 권위가 아닙니다.<br />팔라티노 멤버스의 4가지 심사 기준</h4>
             </div>
-            <Link className="moreBtn" href="/certification/overview">
-              인증 기준 자세히 보기
+            <Link className="moreBtn" href="/certification/overview#criteria">
+              심사 기준 자세히 보기
               <i className="arr" />
             </Link>
           </Reveal>
@@ -165,7 +166,7 @@ export default function HomePage() {
       {/* sec7 : 철학 — 왼쪽 고정 제목(작은 두 줄 + 큰 단어) + 오른쪽 겹쳐 쌓이는 원칙 카드 3장 (연회색) */}
       <section className="sec sec7">
         <div className="innerWrap">
-          <StackCards lead={["팔라티노가", "지키는 세 가지"]} word="원칙." items={PRINCIPLES} />
+          <StackCards lead={["팔라티노 멤버스의", "세 가지"]} word="원칙." items={PRINCIPLES} />
         </div>
       </section>
 
@@ -179,24 +180,25 @@ export default function HomePage() {
             </Media>
             <div className="txt">
               <h4>기업멤버</h4>
-              <p>지금 바로 신청하여 팔라티노 기업멤버가 되세요.</p>
+              <p>내 업종의 대표 이름, 지금 바로 확인해보세요.</p>
             </div>
             <span className="moreBtn">
               기업 심사 요청
               <i className="arr" />
             </span>
           </Link></Reveal>
+          {/* 개인회원은 이 사이트에서 가입받지 않고 팔라티노 플랫폼 안내로 보냄 (2026-10-19 피드백) */}
           <Reveal delay={0.12}>
-            <Link href="/apply">
-            <Media className="bgImg" src="main/09_cta-club" label="클럽 가입 배경" ratio="16:9">
+            <Link href="/benefit/individual">
+            <Media className="bgImg" src="main/09_cta-club" label="팔라티노 플랫폼 배경" ratio="16:9">
               <span className="veil" />
             </Media>
             <div className="txt">
-              <h4>팔라티노 클럽</h4>
-              <p>지금 바로 신청하여 팔라티노 개인멤버가 되세요.</p>
+              <h4>팔라티노 플랫폼</h4>
+              <p>좋은 한국 브랜드를 찾는 고객이라면, 팔라티노 플랫폼에서 만나보세요.</p>
             </div>
             <span className="moreBtn">
-              클럽 가입하기
+              팔라티노 플랫폼 보기
               <i className="arr" />
             </span>
           </Link></Reveal>

@@ -697,6 +697,11 @@
   .brand-badge{ font-size:15px; color:var(--text-muted); font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
   .brand-name{ font-family:var(--serif); font-size:15px; font-weight:700; margin-top:6px; line-height:1.3; }
   .brand-meta{ font-size:15px; color:var(--text-muted); margin-top:4px; }
+  /* 공석 카드 (2026-10-19) — 빈 자리를 점선으로 */
+  .brand-card.is-vacant{ border-style:dashed; background:var(--bg-alt); }
+  .brand-card.is-vacant .brand-card-img{ background:transparent; }
+  .brand-vacant-mark{ font-size:var(--t-caption); font-weight:700; letter-spacing:.2em; color:var(--accent); }
+  .brand-card.is-vacant .brand-meta{ color:var(--accent); font-weight:600; }
   .brand-card.empty{ opacity:.5; cursor:default; }
 
   /* brand detail */
@@ -787,18 +792,26 @@
   .judgeItem dt{ flex:none; width:40px; font-size:var(--t-caption); font-weight:600; color:var(--text-muted); }
   .judgeItem dd{ margin:0; font-size:var(--t-lead); color:var(--text); word-break:keep-all; }
 
-  /* ---------- 문의하기 (/apply) ---------- */
+  /* ---------- 기업 심사 요청 (/apply) ---------- */
 
-  /* 탭 */
-  .apply-tabs{ display:grid; grid-template-columns:1fr 1fr; border-bottom:2px solid var(--line); }
-  .apply-tab{ background:none; border:none; border-bottom:2px solid transparent; margin-bottom:-2px; padding:20px 0; font-family:var(--serif); font-size:18px; font-weight:700; color:var(--text-muted); cursor:pointer; letter-spacing:-.01em; transition:color .2s, border-color .2s; }
-  .apply-tab.active{ color:var(--text); border-bottom-color:var(--text); }
-  .apply-tab:hover:not(.active){ color:var(--text); }
   .apply-block{ margin-top:80px; }
 
   /* 혜택 타이틀 */
   .apply-benefit-title{ font-family:var(--serif); font-size:var(--t-h1); font-weight:700; line-height:1.15; color:var(--text); letter-spacing:-.02em; }
   .apply-benefit-lead{ margin-top:28px; font-size:var(--t-lead); color:var(--text-muted); line-height:1.8; max-width:640px; }
+  .apply-block-first{ margin-top:0; }
+  .apply-platform-note{ margin-top:20px; font-size:var(--t-caption); color:var(--text-muted); }
+  .apply-platform-note a{ color:var(--text); text-decoration:underline; text-underline-offset:3px; }
+  .apply-platform-note a:hover{ color:var(--accent); }
+
+  /* 제출 자료 (2026-10-19) */
+  .apply-prep{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:56px 0; text-align:center; }
+  .apply-prep .containerTitle{ color:var(--accent); }
+  .apply-prep-title{ margin-top:16px; font-size:var(--t-h3); font-weight:700; line-height:1.35; color:var(--text); }
+  .apply-prep-tail{ margin-top:16px; font-size:var(--t-lead); line-height:1.7; color:var(--text-muted); }
+  .apply-prep-tail strong{ color:var(--text); font-weight:700; }
+  /* 약속 — 신청 버튼 바로 위 */
+  .apply-promise{ margin:40px auto 0; max-width:760px; padding:28px 32px; background:var(--bg-alt); font-size:var(--t-body); line-height:1.7; color:var(--text); text-align:center; word-break:keep-all; }
 
   /* 절차 박스 */
   .apply-steps-box{ position:relative; background:var(--line); aspect-ratio:16/5; display:flex; align-items:center; overflow:hidden; }
@@ -806,7 +819,6 @@
   .apply-steps-bg::after{ content:""; position:absolute; inset:0; background:rgba(var(--navy-rgb),.55); } /* 제목·단계 카드가 읽히도록 어둡게 */
   .apply-steps-inner{ position:relative; z-index:1; width:100%; padding:0 60px; }
   .apply-steps-title{ font-family:var(--serif); font-size:var(--t-h3); font-weight:700; color:var(--on-dark); margin-bottom:28px; text-align:center; }
-  .apply-steps-note{ margin:-16px 0 28px; text-align:center; font-size:var(--t-caption); color:var(--on-dark-muted); }
 
   /* 절차 스텝 */
   .apply-steps{ display:flex; align-items:flex-start; gap:0; }
@@ -1115,6 +1127,10 @@
   .card .cat{ font:600 13px/1 var(--sans); color:var(--accent); margin-bottom:12px; }
   .card h4{ font-size:24px; font-weight:600; line-height:1.3; color:var(--text); margin-bottom:12px; }
   .card p{ font-size:15px; line-height:1.6; color:var(--text-muted); }
+  /* 카드 아래 텍스트 버튼 (인증조직 투명성 — 심사 기준서 받기) */
+  .card .cardAction{ margin-top:20px; color:var(--text); }
+  .card .cardAction.is-disabled{ cursor:default; }
+  .card .cardAction-note{ margin-top:8px; font-size:var(--t-caption); color:var(--text-muted); }
   .card .thumb.logo{ display:flex; align-items:center; justify-content:center; background:var(--ivory); }
   .subSec.gray .card .thumb.logo{ background:var(--bg); }
   .card .thumb.logo svg{ width:40px; height:40px; stroke:var(--text-muted); opacity:.5; }
@@ -1226,6 +1242,8 @@
   .stackIntro{ background:var(--navy); color:var(--on-dark); min-height:100vh; display:flex; align-items:center; padding:140px 20px; }
   .stackIntro .inner{ max-width:1000px; width:100%; margin:0 auto; text-align:center; }
   .stackIntro h2{ font-size:36px; font-weight:700; line-height:1.4; letter-spacing:-.02em; margin:0; }
+  .stackIntro-desc{ margin:28px auto 0; max-width:760px; font-size:var(--t-lead); line-height:1.7; color:var(--on-dark-muted); word-break:keep-all; }
+  .stackIntro-note{ margin-top:48px; font-size:var(--t-caption); color:var(--accent-light); }
   .circleList{ display:flex; justify-content:center; list-style:none; margin:64px 0 0; padding:0; }
   .circleList li{ margin-left:-4px; }
   .circleList li:first-child{ margin-left:0; }
@@ -1330,12 +1348,19 @@
   .infoBox.stat{ min-height:220px; padding:36px; display:flex; flex-direction:column; justify-content:space-between; gap:40px; }
   .infoBox.stat .cat{ font-size:15px; font-weight:600; line-height:1.2; color:var(--accent-light); } /* 배너(어두운 바탕) 안 */
   .infoBox.stat h4{ margin:0; font-size:28px; font-weight:700; line-height:1.35; letter-spacing:-.02em; color:var(--text); }
+  .infoBox.stat.onLight .cat{ color:var(--accent); } /* 흰·크림 바탕 (인증개요 선정 조건) */
+  /* 선정 조건 아래 근거 원칙 (2026-10-20 한 섹션으로 통합) */
+  .evidenceNote{ margin-top:72px; padding-top:56px; border-top:1px solid var(--line); text-align:center; }
+  .evidenceNote .containerTitle{ color:var(--accent); }
+  .evidenceNote h3{ margin-top:16px; font-size:var(--t-h3); font-weight:700; line-height:1.35; color:var(--text); }
+  .evidenceNote p:not(.containerTitle){ margin-top:16px; font-size:var(--t-lead); line-height:1.7; color:var(--text-muted); word-break:keep-all; }
   /* ---------- 배너 박스: 본문 폭의 배경 이미지 박스에 내용을 담는다 ---------- */
   .bannerBox{ position:relative; padding:96px 80px; border-radius:0; overflow:hidden; background:var(--navy-2); color:var(--on-dark); }
   .bannerBox > .bg{ position:absolute; inset:0; width:100%; height:100%; }
   .bannerBox > .bg::after{ content:""; position:absolute; inset:0; background:rgba(var(--navy-rgb),.65); } /* 배경을 더 어둡게 (45 → 65%) */
   .bannerBox > .splitSec{ position:relative; z-index:1; }
   .bannerBox .bigCopy{ color:var(--on-dark); }
+  .bannerBox .bannerNote{ margin-top:20px; font-size:var(--t-lead); line-height:1.6; color:var(--accent-light); }
   .bannerBox .infoBox.stat{ background:rgba(var(--ivory-rgb),.14); border-color:rgba(var(--ivory-rgb),.22); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); }
   .bannerBox .infoBox.stat .cat{ color:rgba(var(--ivory-rgb),.7); }
   .bannerBox .infoBox.stat h4{ color:var(--on-dark); }
@@ -1444,6 +1469,11 @@
   .originBanner-text .containerTitle{ color:var(--accent-light); }
   .originBanner-text .bigCopy{ margin-top:16px; color:var(--on-dark); }
   .originBanner-text .lead{ max-width:560px; margin:28px 0 0; font-size:var(--t-lead); line-height:1.7; color:rgba(var(--ivory-rgb),.8); word-break:keep-all; }
+  /* 탄생배경 안 이름의 유래 (2026-10-20) — 가는 선으로 나누고 한 단계 작은 글자 */
+  .originBanner.has-sub .originBanner-text{ bottom:6%; }
+  .originBanner-sub{ max-width:560px; margin-top:36px; padding-top:28px; border-top:1px solid rgba(var(--ivory-rgb),.3); }
+  .originBanner-sub h3{ margin-top:12px; font-size:var(--t-h3); font-weight:700; line-height:1.3; color:var(--on-dark); }
+  .originBanner-sub p:not(.containerTitle){ margin-top:12px; font-size:var(--t-body); line-height:1.7; color:rgba(var(--ivory-rgb),.8); word-break:keep-all; }
   /* 가운데형: 이미지 전체에 어두운 막, 문구는 정중앙 (탑브랜드협회 기관 소개) */
   .originBanner.is-center .originBanner-bg::after{ content:""; position:absolute; inset:0; background:rgba(var(--navy-rgb),.55); }
   .originBanner.is-center .originBanner-text{ left:0; right:0; bottom:0; align-items:center; text-align:center; padding:0 10%; }

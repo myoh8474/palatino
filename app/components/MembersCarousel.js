@@ -10,7 +10,8 @@ const INDUSTRIES = [
 ];
 
 const ITEMS = INDUSTRIES.map((industry) => {
-  const brand = BRANDS.find((b) => b.industry === industry);
+  // 상세 페이지가 있는 브랜드를 먼저 보여 준다
+  const brand = BRANDS.find((b) => b.industry === industry && b.slug) ?? BRANDS.find((b) => b.industry === industry);
   return {
     industry,
     href: brand ? `/members/${getBrandSlug(brand)}` : "/members/intro",

@@ -10,7 +10,7 @@ export const metadata = { title: "팔라티노 소개 | 팔라티노 멤버스" 
 const PILLARS = [
   { title: "심사를 통과해야만 들어올 수 있습니다", desc: "누구나 가입하는 조직이 아니라, 심사를 통과한 기업만 자리를 얻습니다." },
   { title: "가입이 아니라, 지위를 얻습니다", desc: "선정은 곧 업종을 대표하는 지위이며, 혜택은 그 지위에서 파생됩니다." },
-  { title: "인증은 매년 다시 이루어집니다", desc: "매년 자격을 다시 심사하며, 신뢰를 함께 쌓아가는 제도입니다." },
+  { title: "심사는 매년 다시 이루어집니다", desc: "매년 자격을 다시 심사하며, 신뢰를 함께 쌓아가는 제도입니다." },
 ];
 
 export default function AboutIntroPage() {
@@ -20,20 +20,29 @@ export default function AboutIntroPage() {
         hideTitle
         label="Introduction"
         title="팔라티노 소개"
-        subtitle="팔라티노는 국내 중소·중견기업 브랜드를 대상으로 품격과 경영 철학을 심사하는 인증제도이며, 이 심사를 통과해 업종별 단 하나로 인증된 기업을 팔라티노 멤버스라 부릅니다."
+        // 정의 문장: "팔라티노 = 인증제도"가 아니라 팔라티노 멤버스 = 자격 (2026-10-19 피드백)
+        subtitle="팔라티노 멤버스는 5년 이상 한 이름으로 한 분야를 지켜온 국내 중소·중견기업 브랜드 가운데, 심사를 통과한 업종별 단 한 곳에 주어지는 명품 K브랜드 자격입니다."
       />
 
-      {/* 탄생배경 — 왼쪽에 엠블럼이 있는 이미지, 비어 있는 오른쪽에 문구 */}
+      {/* 탄생배경 — 왼쪽에 엠블럼이 있는 이미지, 비어 있는 오른쪽에 문구. 대표가 "내 이야기"로 읽는 장면으로 (2026-10-19 피드백)
+          이름의 유래도 이 섹션 안에, 탄생배경 아래 이어서 (2026-10-20 사용자 요청) */}
       <section className="subSec gray" id="origin">
         <div className="innerWrap">
-          <Reveal className="originBanner">
+          <Reveal className="originBanner has-sub">
             <Media className="originBanner-bg" src="about/02_origin" label="탄생배경 이미지" ratio="2:1" />
             <div className="originBanner-text">
               <p className="containerTitle">탄생배경</p>
-              <h2 className="bigCopy">왜 팔라티노가 필요했는가</h2>
+              <h2 className="bigCopy">좋은 제품을 만드는 일과,<br />좋은 브랜드로 인정받는 일은 다릅니다.</h2>
               <p className="lead">
-                제품력은 충분한데, 그걸 시장에 설명할 기회를 갖지 못한 기업들이 있었습니다. 어디서 어떤 브랜드를 선택해야 할지 기준을 찾지 못한 소비자들도 있었습니다. 팔라티노는 이 두 가지 필요가 만나는 지점에서 시작됐습니다.
+                원료 하나, 공정 하나를 타협하지 않고 지켜온 시간. 그런데 고객은 그 시간을 보지 못합니다. 광고비가 큰 브랜드가 먼저 보이고, 수십 년의 기준은 &quot;중소기업 제품&quot;이라는 한마디에 묻힙니다. 품질은 이미 증명하셨습니다. 필요한 것은, 그것을 증명해 줄 이름입니다.
               </p>
+              <div className="originBanner-sub">
+                <p className="containerTitle">이름의 유래</p>
+                <h3>작은 언덕에서, 세계로.</h3>
+                <p>
+                  팔라티노(Palatino)는 로마의 일곱 언덕 중 하나에서 왔습니다. 전설 속 로마가 처음 시작된 곳이자, &apos;궁전(palace)&apos;이라는 말이 태어난 곳입니다.
+                </p>
+              </div>
             </div>
           </Reveal>
         </div>
@@ -44,7 +53,7 @@ export default function AboutIntroPage() {
         <div className="innerWrap splitSec">
           <Reveal className="splitHead">
             <p className="containerTitle">철학</p>
-            <h2 className="bigCopy">팔라티노의 원칙·기준</h2>
+            <h2 className="bigCopy">팔라티노 멤버스의<br />세 가지 원칙.</h2>
           </Reveal>
           <Reveal>
             <Accordion items={PILLARS} showAll />

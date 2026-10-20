@@ -1,6 +1,9 @@
 "use client";
+// 기업 심사 요청 — 2026-10-19 피드백으로 기업회원/팔라티노 클럽 탭을 없애고 기업 심사 요청 하나로 통일.
+// 개인회원(클럽) 가입은 이 사이트에서 받지 않고 팔라티노 플랫폼으로 보낸다.
 
 import { useState } from "react";
+import Link from "next/link";
 import { CERT_PROCESS } from "../data/process";
 import Media from "./Media";
 
@@ -9,26 +12,22 @@ const DOMAINS = ["naver.com", "gmail.com", "kakao.com", "daum.net", "hanmail.net
 // 기업 심사 절차는 인증개요와 같은 데이터를 쓴다 (app/data/process.js)
 const CORP_STEPS = CERT_PROCESS.map((s, i) => ({ n: `0${i + 1}`, ...s }));
 
-// 클럽 가입 절차는 기획서에 없는 초안 — 화면에 [확정 필요] 안내를 함께 표시한다
-const CLUB_STEPS = [
-  { n: "01", t: "신청서 제출", d: "개인 신청서 및 기본 정보 제출" },
-  { n: "02", t: "자격 확인", d: "가입 자격 및 관심 업종 확인" },
-  { n: "03", t: "가입 승인", d: "담당자 검토 후 가입 승인 안내" },
-  { n: "04", t: "혜택 이용", d: "선정 기업 큐레이션 및 멤버스 혜택 제공" },
-];
-
 const CORP_BENEFIT = {
-  title: "브랜드의 품격을\n공식적으로 증명합니다",
+  title: "지켜온 시간을,\n이제 이름으로 증명해보세요.",
   lead: "팔라티노 멤버스 선정 기업은 탑브랜드협회 회원사 자격, 브랜드 홍보 지원, 대표자 교류 프로그램 등 K브랜드 네트워크의 핵심 혜택을 누립니다.",
 };
 
-const CLUB_BENEFIT = {
-  title: "검증된 브랜드만을\n경험하는 특별한 자격",
-  lead: "팔라티노 클럽 회원은 선정 기업 큐레이션, 전용 행사 참여, 업종별 프리미엄 브랜드 정보를 우선 제공받습니다.",
+// 제출 자료·약속 — 2026-10-19 피드백 문구. 심사가 엄격할수록 커지는 "복잡하겠다"는 망설임을 줄인다.
+const PREP = {
+  title: "준비할 것은 많지 않습니다. 이미 지켜오셨으니까요.",
+  items: ["2쪽 신청서", "사업자등록증 사본", "기존 소개자료 1개"],
+  tail: "면 충분합니다.",
 };
+const PROMISE =
+  "새 보고서는 필요 없습니다. 보완 요청은 한 번으로 모아 드립니다. 접수 후 5영업일 안에 결과를 알려드리며, 선정되지 않으면 어느 단계가 부족했는지 알려드립니다.";
 
 const initial = {
-  type: "기업회원 문의",
+  type: "기업 심사 요청",
   company: "",
   name: "",
   phone: "",
@@ -39,7 +38,6 @@ const initial = {
 };
 
 export default function ApplyTabs() {
-  const [tab, setTab] = useState("corporate");
   const [form, setForm] = useState(initial);
   const [domainMode, setDomainMode] = useState("select");
   const [agreed, setAgreed] = useState(false);
@@ -58,55 +56,34 @@ export default function ApplyTabs() {
     }
   };
 
-  const steps = tab === "corporate" ? CORP_STEPS : CLUB_STEPS;
-  const benefit = tab === "corporate" ? CORP_BENEFIT : CLUB_BENEFIT;
-
   return (
     <>
-      {/* 탭 */}
-      <div className="apply-tabs">
-        <button
-          className={`apply-tab${tab === "corporate" ? " active" : ""}`}
-          onClick={() => setTab("corporate")}
-        >
-          기업회원
-        </button>
-        <button
-          className={`apply-tab${tab === "individual" ? " active" : ""}`}
-          onClick={() => setTab("individual")}
-        >
-          팔라티노 클럽
-        </button>
-      </div>
-
       {/* 혜택 타이틀 */}
-      <div className="apply-block">
+      <div className="apply-block apply-block-first">
         <h2 className="apply-benefit-title">
-          {benefit.title.split("\n").map((line, i) => (
+          {CORP_BENEFIT.title.split("\n").map((line, i) => (
             <span key={i}>{line}{i === 0 && <br />}</span>
           ))}
         </h2>
-        <p className="apply-benefit-lead">{benefit.lead}</p>
+        <p className="apply-benefit-lead">{CORP_BENEFIT.lead}</p>
+        <p className="apply-platform-note">
+          개인회원(클럽) 가입은 팔라티노 플랫폼에서 받습니다. <Link href="/benefit/individual">팔라티노 플랫폼 안내 보기 →</Link>
+        </p>
       </div>
 
       {/* 절차 */}
       <div className="apply-block">
         <div className="apply-steps-box">
-          {/* 배경 이미지: 기업 = apply/03_process-corporate, 클럽 = apply/03_process-club */}
           <Media
-            key={tab}
             className="apply-steps-bg"
-            src={tab === "corporate" ? "apply/03_process-corporate" : "apply/03_process-club"}
-            label={tab === "corporate" ? "기업 심사 절차 배경" : "클럽 가입 절차 배경"}
+            src="apply/03_process-corporate"
+            label="기업 심사 절차 배경"
             ratio="16:5"
           />
           <div className="apply-steps-inner">
-            <h2 className="apply-steps-title">
-              {tab === "corporate" ? "기업 심사 절차" : "클럽 가입 절차"}
-            </h2>
-            {tab === "individual" && <p className="apply-steps-note">[확정 필요: 클럽 가입 절차·승인 방식]</p>}
+            <h2 className="apply-steps-title">기업 심사 절차</h2>
             <div className="apply-steps">
-              {steps.map((s, i, arr) => (
+              {CORP_STEPS.map((s, i, arr) => (
                 <div className="apply-step-wrap" key={s.n}>
                   <div className="apply-step">
                     <div className="apply-step-n">{s.n}</div>
@@ -121,12 +98,24 @@ export default function ApplyTabs() {
         </div>
       </div>
 
-      {/* 문의 폼 */}
+      {/* 제출 자료 */}
+      <div className="apply-block">
+        <div className="apply-prep">
+          <p className="containerTitle">제출 자료</p>
+          <h3 className="apply-prep-title">{PREP.title}</h3>
+          <p className="apply-prep-tail">
+            {PREP.items.map((item, i) => (
+              <span key={item}>{i > 0 && ", "}<strong>{item}</strong></span>
+            ))}
+            {PREP.tail}
+          </p>
+        </div>
+      </div>
+
+      {/* 요청 폼 */}
       <div className="apply-block">
         <div className="sec-head">
-          <h2 className="sec-title">
-            {tab === "corporate" ? "기업 심사 문의" : "클럽 가입 문의"}
-          </h2>
+          <h2 className="sec-title">기업 심사 요청</h2>
         </div>
 
         <div className="inq-wrap">
@@ -172,14 +161,12 @@ export default function ApplyTabs() {
           <form className="inq-form" onSubmit={e => e.preventDefault()}>
             <div className="inq-table">
 
-              {tab === "corporate" && (
-                <div className="inq-row">
-                  <div className="inq-label">회사명 <span className="req">*</span></div>
-                  <div className="inq-field">
-                    <input type="text" placeholder="(주)팔라티노" value={form.company} onChange={update("company")} required />
-                  </div>
+              <div className="inq-row">
+                <div className="inq-label">회사명 <span className="req">*</span></div>
+                <div className="inq-field">
+                  <input type="text" placeholder="(주)팔라티노" value={form.company} onChange={update("company")} required />
                 </div>
-              )}
+              </div>
 
               <div className="inq-row">
                 <div className="inq-label">이름 <span className="req">*</span></div>
@@ -228,10 +215,7 @@ export default function ApplyTabs() {
                 <div className="inq-label">내용 <span className="req">*</span></div>
                 <div className="inq-field">
                   <textarea
-                    placeholder={tab === "corporate"
-                      ? "브랜드명, 업종, 신청 배경 등 간단히 소개해 주세요."
-                      : "관심 있는 브랜드 업종이나 궁금한 점을 남겨주세요."
-                    }
+                    placeholder="브랜드명, 업종, 신청 배경 등 간단히 소개해 주세요."
                     value={form.message}
                     onChange={update("message")}
                     required
@@ -240,6 +224,9 @@ export default function ApplyTabs() {
               </div>
 
             </div>
+
+            {/* 약속 — 신청 버튼 바로 위 (2026-10-19 피드백) */}
+            <p className="apply-promise">{PROMISE}</p>
 
             <div className="inq-submit-wrap">
               <button type="submit" className="inq-submit" disabled>

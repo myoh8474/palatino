@@ -10,7 +10,7 @@ export default function MembersIntroPage() {
         hideTitle
         label="Members"
         title="기업멤버 소개"
-        subtitle="업종별, 연도별로 활동해 온 팔라티노 멤버스입니다."
+        subtitle="업종마다 단 하나. 그 자리에 선정된 브랜드들입니다."
       />
       <section>
         <div className="wrap">

@@ -28,7 +28,7 @@ export const NAV_GROUPS = [
     image: null,
     children: [
       { label: "기업멤버 혜택", href: "/benefit/corporate", image: null },
-      { label: "클럽 혜택", href: "/benefit/individual", image: null },
+      { label: "팔라티노 플랫폼", href: "/benefit/individual", image: null },
     ],
   },
   {
@@ -42,10 +42,10 @@ export const NAV_GROUPS = [
     children: [{ label: "멤버스 소식", href: "/members/news", image: null }],
   },
   {
-    label: "멤버스 신청",
+    label: "기업 심사 요청",
     image: null,
     children: [
-      { label: "멤버스 신청", href: "/apply", image: null },
+      { label: "기업 심사 요청", href: "/apply", image: null },
     ],
   },
 ];

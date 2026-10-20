@@ -8,7 +8,7 @@ import SmoothScroll from "./components/motion/SmoothScroll";
 
 export const metadata = {
   title: "팔라티노 멤버스",
-  description: "품격은 스스로 증명하지 않습니다. 팔라티노가 증명합니다.",
+  description: "업종마다, 단 하나의 자리. 그 이름, 팔라티노 멤버스.",
 };
 
 export default function RootLayout({ children }) {

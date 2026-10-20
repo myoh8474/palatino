@@ -26,12 +26,12 @@
 | main/03_brand-band.jpg | (현재 미사용) 이전 팔라티노 멤버스란? 배경 — 어두운 갤러리의 업종별 오브제 (AI 생성(Gemini), 원본 `img/originals/main/03_brand-band_gallery.png`) | 16:9 | 1920×1080 |
 | main/04_member-1.jpg ~ 04_member-8.jpg | 기업회원 캐러셀 — 업종 이미지 (1~8 모두 AI 생성 업종 분위기 이미지(Gemini), 회원사 실제 이미지로 교체 예정. 원본 `img/originals/main/members/`. 높이는 화면 높이의 36%로 맞춰 잘림) | 1:1 | 840×840 |
 | main/05_benefit-corporate.jpg | 멤버스 혜택 — 좌우 분할 쇼케이스 배경(기업멤버 쪽 선택 시 전체 배경, 기본). 가로로 넓게 잘리므로 피사체 가운데·16:9 권장 (원본 `img/benefit_corporate.jpg` 중앙 크롭, 출처: [확정 필요: 출처·라이선스]) | 4:3 | 1600×1200 |
-| main/05_benefit-club.jpg | 멤버스 혜택 — 좌우 분할 쇼케이스 배경(클럽 쪽 선택 시 전체 배경). 피사체 가운데·16:9 권장 (원본 `img/benefit_club.jpg` 중앙 크롭, 출처: [확정 필요: 출처·라이선스]) | 4:3 | 1600×1200 |
-| main/07_criteria-1.jpg ~ 07_criteria-4.jpg | 인증 기준 4칸 이미지 (1 품질: 태블릿 데이터 · 2 경영 철학: 빈 집무실 · 3 시장 신뢰: 쇼룸의 사람들 · 4 지속가능성: 들판의 나무). AI 생성(Gemini) 임시안, 추후 수정 예정. 원본 `img/originals/main/` | 4:3 | 1200×900 |
+| main/05_benefit-club.jpg | 멤버스 혜택 — 좌우 분할 쇼케이스 배경(팔라티노 플랫폼 쪽 선택 시 전체 배경, 2026-10-19 클럽 혜택 → 플랫폼 카드). 피사체 가운데·16:9 권장 (원본 `img/benefit_club.jpg` 중앙 크롭, 출처: [확정 필요: 출처·라이선스]) | 4:3 | 1600×1200 |
+| main/07_criteria-1.jpg ~ 07_criteria-4.jpg | 심사 기준 4칸 이미지 (1 품질: 태블릿 데이터 · 2 경영 철학: 빈 집무실 · 3 시장 신뢰: 쇼룸의 사람들 · 4 지속가능성: 들판의 나무). AI 생성(Gemini) 임시안, 추후 수정 예정. 원본 `img/originals/main/` | 4:3 | 1200×900 |
 | main/08_principle-1.jpg ~ 08_principle-3.jpg | 철학 — 겹쳐 쌓이는 원칙 카드 이미지 (1 심사: 돋보기로 서류 검토 · 2 지위: 조명 받은 흰 의자 하나 · 3 매년 다시: 높아지는 화살표, 임시안). 사용자 제공 이미지, 원본 `img/originals/main/`, 출처: [확정 필요: 출처·라이선스] | 5:3 | 1500×900 |
-| main/09_cta-corporate.jpg, 09_cta-club.jpg | 메인 맨 아래 신청 카드 배경 (기업멤버: 빛 속에 선 세 사람 · 팔라티노 클럽: 라운지 인테리어). 메인 전용 — 서브페이지 visuals 이미지와 분리. 사용자 제공 이미지, 출처: [확정 필요: 출처·라이선스] | 16:9 | 1600×900 |
+| main/09_cta-corporate.jpg, 09_cta-club.jpg | 메인 맨 아래 신청 카드 배경 (기업멤버: 빛 속에 선 세 사람 · 팔라티노 플랫폼 안내: 라운지 인테리어, 2026-10-19 클럽 가입 → 플랫폼 안내 카드). 메인 전용 — 서브페이지 visuals 이미지와 분리. 사용자 제공 이미지, 출처: [확정 필요: 출처·라이선스] | 16:9 | 1600×900 |
 
-| certification/overview/04_cycle-bg.jpg | 인증 주기와 자격 — 배너 배경, 노을 속 높아지는 화살표 (메인 원칙 카드 3과 같은 사진) | 9:4 | 1440×640 |
+| certification/overview/04_cycle-bg.jpg | 선정 주기와 자격 — 배너 배경, 노을 속 높아지는 화살표 (메인 원칙 카드 3과 같은 사진) | 9:4 | 1440×640 |
 2026-10-12 레이아웃 변경으로 서브페이지의 와이드 이미지(`banners/*`, `*/02_about`, `about/02_origin`, `benefit/*`)는 21:9로 잘려 보이며,
 `certification/overview/03_process-1~5`는 현재 쓰이지 않습니다.
 
@@ -63,16 +63,16 @@
 | about/02_origin.jpg | 탄생배경 — 검은 배경 왼쪽에 금색 PALATINO MEMBERS 로고·엠블럼, 아래 받침대(윗면만 살짝 보이고 나머지 잘림). 오른쪽 빈 자리에 문구가 올라가므로 오른쪽은 비워 둘 것 (AI 생성, 원본 `img/originals/about/02_origin_emblem-left.png`, 워터마크가 빠지도록 2:1로 자름. 이전 원본 `02_origin_emblem.png`·`02_origin_src.jpg` 보관) | 2:1 | 2100×1050 |
 | about/cycle-1.jpg | 신뢰 흐름 — 팔라티노 심사 장면 (서류에 도장 찍는 손) | 4:3 | 1200×900 |
 | about/cycle-2.jpg | 신뢰 흐름 — 기업 대표 브랜드 (회색 큐브 사이 노란 큐브 하나) | 4:3 | 1200×900 |
-| about/cycle-3.jpg | 신뢰 흐름 — 소비자 브랜드 경험 (별 다섯 개 체크 블록을 집는 손) | 4:3 | 1200×900 |
+| about/cycle-3.jpg | 신뢰 흐름 — 팔라티노 플랫폼에서 만나는 브랜드(2026-10-19 문구 변경, 사진은 그대로) (별 다섯 개 체크 블록을 집는 손) | 4:3 | 1200×900 |
 
 ## 인증개요 (`/certification/overview`)
 | 파일 | 용도 | 비율 | 권장 크기 |
 |---|---|---|---|
-| certification/overview/02_criteria-1.jpg | 인증 기준 — 품질 평가 (메인 `07_criteria-1`과 같은 이미지, 1~4 동일 규칙) | 4:3 | 1200×900 |
-| certification/overview/02_criteria-2.jpg | 인증 기준 — 경영 철학 | 4:3 | 1200×900 |
-| certification/overview/02_criteria-3.jpg | 인증 기준 — 시장 신뢰 | 4:3 | 1200×900 |
-| certification/overview/02_criteria-4.jpg | 인증 기준 — 지속가능성 | 4:3 | 1200×900 |
-| certification/overview/03_process-bg.jpg | 인증절차 섹션 배경 — 노을 속 회의 실루엣 (인증조직 인트로와 같은 사진) | 풀블리드 | 1920×1080 |
+| certification/overview/02_criteria-1.jpg | 심사 기준 — 품질 평가 (메인 `07_criteria-1`과 같은 이미지, 1~4 동일 규칙) | 4:3 | 1200×900 |
+| certification/overview/02_criteria-2.jpg | 심사 기준 — 경영 철학 | 4:3 | 1200×900 |
+| certification/overview/02_criteria-3.jpg | 심사 기준 — 시장 신뢰 | 4:3 | 1200×900 |
+| certification/overview/02_criteria-4.jpg | 심사 기준 — 지속가능성 | 4:3 | 1200×900 |
+| certification/overview/03_process-bg.jpg | 심사 절차 섹션 배경 — 노을 속 회의 실루엣 (인증조직 인트로와 같은 사진) | 풀블리드 | 1920×1080 |
 | certification/overview/03_process-1~5.jpg | 절차 단계(신청·서류 검토·대표자 인터뷰·전문위원 평가·최종 선정) | 1:1 | 900×900 |
 
 ## 인증조직 (`/certification/organization`)
@@ -96,13 +96,13 @@
 | 파일 | 용도 | 비율 | 권장 크기 |
 |---|---|---|---|
 | benefit/corporate/01~05.jpg | 기업멤버 혜택 01~05 | 4:3 | 1200×900 |
-| benefit/club/01~03.jpg | 클럽 혜택 01~03 | 4:3 | 1200×900 |
+| benefit/club/01~03.jpg | 팔라티노 플랫폼 01 기업멤버 · 02 클럽회원 · 03 팔라티노 클럽이란? (2026-10-19 클럽 혜택 → 팔라티노 플랫폼) | 4:3 | 1200×900 |
 
 ## 멤버스 신청 (`/apply`)
 | 파일 | 용도 | 비율 | 권장 크기 |
 |---|---|---|---|
 | apply/03_process-corporate.jpg | 기업 심사 절차 상자 배경 — 노트북·서류가 놓인 회의 테이블 (원본 `img/originals/stock/workTable.jpg`, 출처: [확정 필요: 출처·라이선스]). 위에 어두운 막과 단계 카드가 올라감 | 16:5 | 2400×750 |
-| apply/03_process-club.jpg | 클럽 가입 절차 상자 배경 — 꺼진 전구들 사이 켜진 전구 하나 (원본 `img/originals/stock/bulbsWarm.jpg`, 출처: [확정 필요: 출처·라이선스]) | 16:5 | 2400×750 |
+| apply/03_process-club.jpg | [현재 미사용 — 2026-10-19 신청 페이지 클럽 탭 삭제] 클럽 가입 절차 상자 배경 — 꺼진 전구들 사이 켜진 전구 하나 (원본 `img/originals/stock/bulbsWarm.jpg`, 출처: [확정 필요: 출처·라이선스]) | 16:5 | 2400×750 |
 
 ## 기업멤버 상세 (`/members/[브랜드]`) — 샘플 없음
 | 파일 | 용도 | 비율 | 권장 크기 |

@@ -1,7 +1,7 @@
 import SubIntro from "../components/SubIntro";
 import ApplyTabs from "../components/ApplyTabs";
 
-export const metadata = { title: "문의하기 | 팔라티노 멤버스" };
+export const metadata = { title: "기업 심사 요청 | 팔라티노 멤버스" };
 
 export default function ApplyPage() {
   return (
@@ -9,7 +9,7 @@ export default function ApplyPage() {
       <SubIntro
         hideTitle
         label="Apply"
-        subtitle="업종당 단 하나, 엄격한 기준을 통과한 기업만이 팔라티노 멤버스가 됩니다."
+        subtitle="5년 이상 한 이름으로 한 분야를 지켜온 한국 브랜드 가운데, 심사를 통과한 단 한 곳에게만 주어지는 명품 K브랜드 자격입니다."
       />
       <section className="subSec">
         <div className="innerWrap">
