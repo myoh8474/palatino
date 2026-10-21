@@ -9,6 +9,7 @@ import SplitShowcase from "./components/motion/SplitShowcase";
 import ScrollRevealCopy from "./components/motion/ScrollRevealCopy";
 import StackCards from "./components/motion/StackCards";
 import BgTabs from "./components/motion/BgTabs";
+import { CRITERIA } from "./data/criteria";
 
 export const metadata = {
   title: "팔라티노 멤버스",
@@ -52,13 +53,7 @@ const PARTNERS = [
   },
 ];
 
-// sec6 — 심사 기준 (인증개요 페이지의 4가지 심사 기준)
-const CRITERIA = [
-  { title: "품질", desc: "제품·서비스의 실질적 완성도와 소비자가 납득할 수 있는 수준의 품격을 심사합니다." },
-  { title: "경영 철학", desc: "브랜드를 이끄는 경영 이념과 방향성이 일관성 있게 구현되고 있는지 확인합니다." },
-  { title: "시장 신뢰", desc: "시장 내 인지도와 소비자·파트너로부터 쌓아온 평판을 종합적으로 평가합니다." },
-  { title: "지속가능성", desc: "안정적인 업력과 경영 이력을 바탕으로 장기적으로 브랜드를 유지할 수 있는지 검토합니다." },
-];
+// sec6 — 심사 기준. 인증개요와 같은 데이터 (app/data/criteria.js)
 
 // sec7 — 철학 (팔라티노 소개 페이지의 3원칙)
 const PRINCIPLES = [
@@ -151,10 +146,10 @@ export default function HomePage() {
           <Reveal as="ol" stagger className="criteriaRow">
             {CRITERIA.map((c, i) => (
               <li key={c.title}>
-                <Media className="thumb" src={`main/07_criteria-${i + 1}`} label={`${c.title} 이미지`} ratio="4:3" />
+                <Media className="thumb" src={`main/07_criteria-${c.img}`} label={`${c.title} 이미지`} ratio="4:3" />
                 <div className="criteriaBody">
                   <span className="num">{String(i + 1).padStart(2, "0")}</span>
-                  <h5>{c.title}</h5>
+                  <h5>{c.title}<span className="pts">{c.pts}점</span></h5>
                   <p>{c.desc}</p>
                 </div>
               </li>

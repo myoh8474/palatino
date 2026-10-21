@@ -27,7 +27,7 @@
 | main/04_member-1.jpg ~ 04_member-8.jpg | 기업회원 캐러셀 — 업종 이미지 (1~8 모두 AI 생성 업종 분위기 이미지(Gemini), 회원사 실제 이미지로 교체 예정. 원본 `img/originals/main/members/`. 높이는 화면 높이의 36%로 맞춰 잘림) | 1:1 | 840×840 |
 | main/05_benefit-corporate.jpg | 멤버스 혜택 — 좌우 분할 쇼케이스 배경(기업멤버 쪽 선택 시 전체 배경, 기본). 가로로 넓게 잘리므로 피사체 가운데·16:9 권장 (원본 `img/benefit_corporate.jpg` 중앙 크롭, 출처: [확정 필요: 출처·라이선스]) | 4:3 | 1600×1200 |
 | main/05_benefit-club.jpg | 멤버스 혜택 — 좌우 분할 쇼케이스 배경(팔라티노 플랫폼 쪽 선택 시 전체 배경, 2026-10-19 클럽 혜택 → 플랫폼 카드). 피사체 가운데·16:9 권장 (원본 `img/benefit_club.jpg` 중앙 크롭, 출처: [확정 필요: 출처·라이선스]) | 4:3 | 1600×1200 |
-| main/07_criteria-1.jpg ~ 07_criteria-4.jpg | 심사 기준 4칸 이미지 (1 품질: 태블릿 데이터 · 2 경영 철학: 빈 집무실 · 3 시장 신뢰: 쇼룸의 사람들 · 4 지속가능성: 들판의 나무). AI 생성(Gemini) 임시안, 추후 수정 예정. 원본 `img/originals/main/` | 4:3 | 1200×900 |
+| main/07_criteria-1.jpg ~ 07_criteria-4.jpg | 심사 기준 4칸 이미지 (1 태블릿 데이터 → 프리미엄 · 2 빈 집무실 → 철학 · 3 쇼룸의 사람들 → 시장신뢰 · 4 들판의 나무 → 고유성, 2026-10-21 항목 변경으로 다시 배정. 화면 순서는 철학·프리미엄·고유성·시장신뢰, 배정은 `app/data/criteria.js`의 img). AI 생성(Gemini) 임시안, 추후 수정 예정. 원본 `img/originals/main/` | 4:3 | 1200×900 |
 | main/08_principle-1.jpg ~ 08_principle-3.jpg | 철학 — 겹쳐 쌓이는 원칙 카드 이미지 (1 심사: 돋보기로 서류 검토 · 2 지위: 조명 받은 흰 의자 하나 · 3 매년 다시: 높아지는 화살표, 임시안). 사용자 제공 이미지, 원본 `img/originals/main/`, 출처: [확정 필요: 출처·라이선스] | 5:3 | 1500×900 |
 | main/09_cta-corporate.jpg, 09_cta-club.jpg | 메인 맨 아래 신청 카드 배경 (기업멤버: 빛 속에 선 세 사람 · 팔라티노 플랫폼 안내: 라운지 인테리어, 2026-10-19 클럽 가입 → 플랫폼 안내 카드). 메인 전용 — 서브페이지 visuals 이미지와 분리. 사용자 제공 이미지, 출처: [확정 필요: 출처·라이선스] | 16:9 | 1600×900 |
 
@@ -68,10 +68,10 @@
 ## 인증개요 (`/certification/overview`)
 | 파일 | 용도 | 비율 | 권장 크기 |
 |---|---|---|---|
-| certification/overview/02_criteria-1.jpg | 심사 기준 — 품질 평가 (메인 `07_criteria-1`과 같은 이미지, 1~4 동일 규칙) | 4:3 | 1200×900 |
-| certification/overview/02_criteria-2.jpg | 심사 기준 — 경영 철학 | 4:3 | 1200×900 |
-| certification/overview/02_criteria-3.jpg | 심사 기준 — 시장 신뢰 | 4:3 | 1200×900 |
-| certification/overview/02_criteria-4.jpg | 심사 기준 — 지속가능성 | 4:3 | 1200×900 |
+| certification/overview/02_criteria-1.jpg | 심사 기준 — 프리미엄 (메인 `07_criteria-1`과 같은 이미지, 1~4 동일 규칙) | 4:3 | 1200×900 |
+| certification/overview/02_criteria-2.jpg | 심사 기준 — 철학 | 4:3 | 1200×900 |
+| certification/overview/02_criteria-3.jpg | 심사 기준 — 시장신뢰 | 4:3 | 1200×900 |
+| certification/overview/02_criteria-4.jpg | 심사 기준 — 고유성 | 4:3 | 1200×900 |
 | certification/overview/03_process-bg.jpg | 심사 절차 섹션 배경 — 노을 속 회의 실루엣 (인증조직 인트로와 같은 사진) | 풀블리드 | 1920×1080 |
 | certification/overview/03_process-1~5.jpg | 절차 단계(신청·서류 검토·대표자 인터뷰·전문위원 평가·최종 선정) | 1:1 | 900×900 |
 

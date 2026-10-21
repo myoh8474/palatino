@@ -3,6 +3,7 @@ import SubSec from "../../components/SubSec";
 import Reveal from "../../components/Reveal";
 import Media from "../../components/Media";
 import { CERT_PROCESS } from "../../data/process";
+import { CRITERIA } from "../../data/criteria";
 import PanelAccordion from "../../components/motion/PanelAccordion";
 
 export const metadata = { title: "인증개요 | 팔라티노 멤버스" };
@@ -13,12 +14,6 @@ const INTRO_PARAGRAPHS = [
   "선정은 연 1회 진행되며 유효기간은 1년입니다. 자격 요건이 변경되거나 기준을 충족하지 못할 경우 자격이 취소됩니다.",
 ];
 
-const CRITERIA = [
-  { img: "품질 평가 이미지", title: "품질", desc: "제품·서비스의 실질적 완성도와 소비자가 납득할 수 있는 수준의 품격을 심사합니다." },
-  { img: "경영 철학 이미지", title: "경영 철학", desc: "브랜드를 이끄는 경영 이념과 방향성이 일관성 있게 구현되고 있는지 확인합니다." },
-  { img: "시장 신뢰 이미지", title: "시장 신뢰", desc: "시장 내 인지도와 소비자·파트너로부터 쌓아온 평판을 종합적으로 평가합니다." },
-  { img: "지속가능성 이미지", title: "지속가능성", desc: "안정적인 업력과 경영 이력을 바탕으로 장기적으로 브랜드를 유지할 수 있는지 검토합니다." },
-];
 
 // icon: 카드 우측 상단 아이콘 (24×24 선 아이콘의 path들)
 const PROCESS_STEPS = [
@@ -45,7 +40,7 @@ const PROCESS_STEPS = [
 ];
 
 // 선정 조건·근거 원칙 — 2026-10-19 피드백(진흥원) 문구. 숫자를 그대로 보여 준다.
-// "프리미엄 영역"은 피드백 표기 그대로 — 위 4개 심사 기준(품질·경영 철학·시장 신뢰·지속가능성) 중 어느 영역인지, 영역별 배점은 확정 필요
+// 2026-10-21 배점(프리미엄 40 · 나머지 각 20) 기준으로 최소 점수(8점·6점)가 맞는지 확정 필요 — 40점 영역 기준이 20점 영역보다 비율이 낮음
 const SELECT_ITEMS = [
   { label: "총점", value: "80점 이상" },
   { label: "프리미엄 영역", value: "8점 이상" },
@@ -83,11 +78,12 @@ export default function CertificationOverviewPage() {
             <h2 className="bigCopy">쉽게 얻을 수 있다면, 권위가 아닙니다.<br />네 가지 항목, 100점 만점.</h2></div>
           </Reveal>
           <PanelAccordion
-          items={CRITERIA.map((item, i) => ({
+          items={CRITERIA.map((item) => ({
             title: item.title,
+            pts: `${item.pts}점`,
             desc: item.desc,
             media: (
-              <Media className="bgImg" src={`certification/overview/02_criteria-${i + 1}`} label={item.img} ratio="4:3">
+              <Media className="bgImg" src={`certification/overview/02_criteria-${item.img}`} label={`${item.title} 이미지`} ratio="4:3">
                 <span className="veil" />
               </Media>
             ),
