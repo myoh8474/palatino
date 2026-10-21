@@ -2,7 +2,7 @@ import BenefitPage from "../../components/BenefitPage";
 
 // 메뉴 "클럽 혜택" → "팔라티노 플랫폼" (2026-10-19 피드백). URL은 그대로 둔다.
 // 개인회원 가입을 이 사이트에서 받지 않고, 플랫폼으로 가는 길과 기업에게 플랫폼의 가치를 함께 보여 준다.
-// 문구는 피드백 예시 그대로. 플랫폼 주소는 확정 전이라 링크 없이 [확정 필요]로 둔다.
+// 문구는 피드백 예시 그대로. 플랫폼 주소 안내 문구(note)는 2026-10-21 사용자 요청으로 삭제 — 주소가 정해지면 링크로 다시 넣는다.
 export const metadata = { title: "팔라티노 플랫폼 | 팔라티노 멤버스" };
 
 const BENEFITS = [
@@ -30,10 +30,9 @@ export default function BenefitIndividualPage() {
       heading="팔라티노 플랫폼"
       lead={<>선정된 브랜드가, 그 가치를<br />알아보는 사람들과 만나는 곳.</>}
       intro="팔라티노 플랫폼은 선정된 기업멤버의 브랜드를 클럽회원에게 소개하고, 클럽회원이 자신과 가족을 위한 좋은 선택을 발견하는 공간입니다."
-      note="좋은 한국 브랜드를 찾는 고객이라면 → 팔라티노 플랫폼 [확정 필요: 팔라티노 플랫폼 주소]"
       benefits={BENEFITS}
       imgBase="benefit/club"
-      heroSrc="visuals/benefit-corporate"
+      heroSrc="visuals/benefit-platform"
     />
   );
 }

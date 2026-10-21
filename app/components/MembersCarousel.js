@@ -20,9 +20,8 @@ const ITEMS = INDUSTRIES.map((industry) => {
   };
 });
 
-const CARD_W = 420; // globals.css의 .mc-card 폭·.mc-track 간격과 같아야 한다
-const GAP = 8;
-const STEP = CARD_W + GAP;
+// 카드 폭은 CSS 변수 --mc-card-w(globals.css, 화면 폭에 따라 다름), 간격은 .mc-track gap(8px)과 같아야 한다
+const STEP = "(var(--mc-card-w) + 8px)";
 const DURATION = 3000;
 
 export default function MembersCarousel({ footerLink }) {
@@ -67,7 +66,7 @@ export default function MembersCarousel({ footerLink }) {
       <div
         className="mc-track"
         style={{
-          transform: `translateX(-${index * STEP}px)`,
+          transform: `translateX(calc(${STEP} * ${-index}))`,
           transition: animate ? "transform 0.5s cubic-bezier(0.4,0,0.2,1)" : "none",
         }}
       >

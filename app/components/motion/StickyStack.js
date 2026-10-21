@@ -4,7 +4,7 @@
 //   --p   : 섹션이 올라온 정도 (0 = 화면 아래, 1 = 화면을 꽉 채움) → 큰 단어 이동
 //   --dim : 다음 섹션에 덮인 정도 → 이전 섹션이 어두워짐
 import { useEffect, useRef } from "react";
-import { prefersReducedMotion } from "./config";
+import { staticMotion } from "./config";
 import { getLenis } from "./SmoothScroll";
 
 export default function StickyStack({ children }) {
@@ -14,7 +14,7 @@ export default function StickyStack({ children }) {
     const el = ref.current;
     if (!el) return;
     const secs = Array.from(el.children);
-    if (prefersReducedMotion()) {
+    if (staticMotion()) {
       secs.forEach((sec) => {
         sec.style.setProperty("--p", "1");
         sec.classList.add("is_active");

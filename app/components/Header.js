@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV_GROUPS, groupHref, isGroupActive } from "../config/nav";
+import { staticMotion } from "./motion/config";
 
 // 헤더 상태
 // - 맨 위: 투명 (메인은 히어로 위라 밝은 글자, 서브페이지는 어두운 글자)
@@ -29,7 +30,9 @@ export default function Header() {
   }
 
   useEffect(() => {
-    setOverDark(!!document.querySelector(".sec1, .subVisual, .stackHero"));
+    // 서브페이지 인트로는 고정 모션이 꺼진 상태(휴대폰·동작 줄이기)면 처음부터 어두운 사진이 화면을 채운다
+    const darkIntro = staticMotion() && document.querySelector(".pinIntro");
+    setOverDark(!!(document.querySelector(".sec1, .subVisual, .stackHero") || darkIntro));
   }, [pathname]);
 
   useEffect(() => {

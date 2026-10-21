@@ -4,7 +4,7 @@
 // slides: [{ title, desc? }] — 개수에 따라 고정 길이가 자동으로 정해진다.
 import { useRef } from "react";
 import { gsap, useIsoLayoutEffect } from "./gsap";
-import { prefersReducedMotion } from "./config";
+import { staticMotion } from "./config";
 
 const PER_STEP = 70; // 단계(이미지 확대 1 + 문구 수)마다의 스크롤 길이 (화면 높이의 %)
 const TITLE_SCALE = 0.55; // 이미지가 다 커진 뒤 상단 타이틀 크기 비율
@@ -17,7 +17,7 @@ export default function PinIntro({ label, heading, slides, media, hideTitle = fa
 
   useIsoLayoutEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
+    if (!el || staticMotion()) return;
     const ctx = gsap.context(() => {
       const texts = gsap.utils.toArray(".intro-text");
       const bars = gsap.utils.toArray(".intro-progress span");

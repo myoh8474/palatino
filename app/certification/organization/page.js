@@ -92,7 +92,7 @@ export default function CertificationOrganizationPage() {
         tabs={[]}
         label="Organization"
         title="인증조직"
-        subtitle={<>선정의 신뢰는 누가, 어떻게 판단하는지에서 시작됩니다.<br />팔라티노 멤버스를 심사하는 조직과 그 원칙을 소개합니다.</>}
+        subtitle={<>선정의 신뢰는 누가, 어떻게 판단하는지에서 시작됩니다. <br />팔라티노 멤버스를 심사하는 조직과 그 원칙을 소개합니다.</>}
       />
 
       {/* 조직도 — 흰 배경 섹션, 베이지 박스 */}

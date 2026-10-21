@@ -5,10 +5,10 @@
 // 덮이는 카드는 뒤로 살짝 기울고 조금 작아지며 글이 사라진다. 마지막 카드가 자리 잡으면 고정이 풀리고 묶음 전체가 함께 지나간다.
 // (카드마다 따로 고정하면 끝 위치가 어긋나 앞 카드가 남아 보일 수 있어, 묶음 하나만 고정한다)
 // <StackCards lead={["첫 줄", "둘째 줄"]} word="큰 단어" items={[{ title, desc, media }]} />
-// 동작 줄이기 설정이면 고정·겹침 없이 카드가 위아래로 나열되고 제목은 처음부터 진하게 보인다(globals.css).
+// 동작 줄이기 설정이거나 휴대폰 폭이면(staticMotion) 고정·겹침 없이 카드가 위아래로 나열되고 제목은 처음부터 진하게 보인다(globals.css).
 import { useRef } from "react";
 import { gsap, ScrollTrigger, useIsoLayoutEffect } from "./gsap";
-import { prefersReducedMotion } from "./config";
+import { staticMotion } from "./config";
 
 const GAP = 28; // 카드마다 멈추는 위치를 이만큼 아래로 — 덮인 카드의 윗부분이 층층이 보인다
 const STEP = 1.3; // 카드 한 장이 올라오는 데 쓰는 스크롤 길이 (화면 높이 배수) — 천천히 읽히도록 길게
@@ -18,7 +18,7 @@ export default function StackCards({ lead = [], word, items }) {
 
   useIsoLayoutEffect(() => {
     const root = ref.current;
-    if (!root || prefersReducedMotion()) return;
+    if (!root || staticMotion()) return;
     const ctx = gsap.context(() => {
       const head = root.querySelector(".stackCards-head");
       const list = root.querySelector(".stackCards-list");

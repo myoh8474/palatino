@@ -2,17 +2,17 @@
 // 고정 에세이 — 화면이 고정된 채, 왼쪽 큰 이미지(위에 섹션 제목)는 제자리에서 다음 사진으로 서서히 바뀌고
 // 오른쪽 글 단락들이 위로 흘러간다. 지금 읽는 단락은 글자색이 왼쪽부터 진하게 채워진다 (스크롤 연동).
 // <PinnedEssay en="Activities" title="주요 활동" items={[{ title, desc, media }]} />
-// 동작 줄이기 설정이면 고정 없이 이미지와 글이 차례로 나열된다(globals.css).
+// 동작 줄이기 설정이거나 휴대폰 폭이면(staticMotion) 고정 없이 이미지와 글이 차례로 나열된다(globals.css).
 import { useRef } from "react";
 import { gsap, useIsoLayoutEffect } from "./gsap";
-import { prefersReducedMotion } from "./config";
+import { staticMotion } from "./config";
 
 export default function PinnedEssay({ en, title, items }) {
   const ref = useRef(null);
 
   useIsoLayoutEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
+    if (!el || staticMotion()) return;
     const ctx = gsap.context(() => {
       const imgs = gsap.utils.toArray(".pinnedEssay-img", el);
       const boxes = gsap.utils.toArray(".pinnedEssay-box", el);

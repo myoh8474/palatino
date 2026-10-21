@@ -4,17 +4,17 @@
 // 폭(width)을 바꾸면 이미지 높이가 함께 변해 페이지 길이가 달라지고 아래쪽 고정 구간(PinnedEssay 등)이 끝날 때 화면이 튄다.
 // 그래서 자리는 처음부터 최종 크기로 두고, 보이는 영역(clip-path)만 가운데에서 양옆으로 넓힌다.
 // <WidenImage title={<>첫 줄<br />둘째 줄</>} lines={["설명 줄", ...]} media={<Media … />} />
-// CSS 기본 배치가 마지막 상태(넓은 이미지 · 보이는 글)라 동작 줄이기 설정이면 그대로 보인다.
+// CSS 기본 배치가 마지막 상태(넓은 이미지 · 보이는 글)라 동작 줄이기 설정이거나 휴대폰 폭이면(staticMotion) 효과 없이 그대로 보인다.
 import { useRef } from "react";
 import { gsap, useIsoLayoutEffect } from "./gsap";
-import { prefersReducedMotion } from "./config";
+import { staticMotion } from "./config";
 
 export default function WidenImage({ title, lines = [], media }) {
   const ref = useRef(null);
 
   useIsoLayoutEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
+    if (!el || staticMotion()) return;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         defaults: { ease: "none" },

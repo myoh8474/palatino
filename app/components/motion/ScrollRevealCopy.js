@@ -4,10 +4,10 @@
 // 지금까지 나타난 문구가 늘 화면 가운데에 오도록 묶음 전체를 옮기므로, 마지막에는 전체 문구가 한 화면에 함께 보인다.
 // <ScrollRevealCopy label="멤버스 혜택" phases={[["첫 줄", "둘째 줄"], ["마지막 문장"]]} />
 // 화면 읽기 프로그램에는 전체 문장을 한 번에 읽어 주고, 글자 조각은 숨긴다.
-// 동작 줄이기 설정이면 애니메이션 없이 마지막 상태(전체 문구)를 그대로 보여 준다.
+// 동작 줄이기 설정이거나 휴대폰 폭이면(staticMotion) 애니메이션 없이 마지막 상태(전체 문구)를 그대로 보여 준다.
 import { useRef } from "react";
 import { gsap, useIsoLayoutEffect } from "./gsap";
-import { prefersReducedMotion } from "./config";
+import { staticMotion } from "./config";
 
 function Chars({ text }) {
   return Array.from(text).map((ch, i) => (
@@ -23,7 +23,7 @@ export default function ScrollRevealCopy({ label, phases }) {
 
   useIsoLayoutEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
+    if (!el || staticMotion()) return;
     const ctx = gsap.context(() => {
       const phaseEls = gsap.utils.toArray(".revealCopy-phase");
       gsap.set(".revealCopy-char, .revealCopy-label", { opacity: 0 });

@@ -3,10 +3,10 @@
 // 제목은 아래에서 떠오르고, 문장은 흐린 글자가 왼쪽부터 한 자씩 진해진다. 마지막에 버튼이 나타난다.
 // <EmblemReveal bg={<Media … />} emblem={{ src, width, height, alt }} title="제목" lines={["문장", …]} more={<Link … />} />
 // 글자 조각(span)은 이어진 글로 읽히므로 따로 화면 읽기용 문장을 두지 않는다 (복사 시 문장이 두 번 붙지 않게).
-// CSS 기본 상태가 마지막 상태라, 동작 줄이기 설정이면 고정 없이 모든 글이 처음부터 보인다.
+// CSS 기본 상태가 마지막 상태라, 동작 줄이기 설정이거나 휴대폰 폭이면(staticMotion) 고정 없이 모든 글이 처음부터 보인다.
 import { useRef } from "react";
 import { gsap, useIsoLayoutEffect } from "./gsap";
-import { prefersReducedMotion } from "./config";
+import { staticMotion } from "./config";
 
 const SCROLL_LENGTH = "+=160%"; // 고정된 채 스크롤되는 길이
 
@@ -27,7 +27,7 @@ export default function EmblemReveal({ bg, emblem, title, lines = [], more }) {
 
   useIsoLayoutEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
+    if (!el || staticMotion()) return;
     const ctx = gsap.context(() => {
       const lineEls = gsap.utils.toArray(".emblemReveal-line");
       const tl = gsap.timeline({

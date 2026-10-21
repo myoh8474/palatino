@@ -4,6 +4,7 @@
 // 그쪽 절반만 조금 더 어두워지며 설명과 링크가 나타난다. 처음에는 첫 항목이 선택된 상태.
 // items: [{ en, title, lead, desc?, href?, more?, media: <Media … /> }] — 두 개 기준
 // 동작 줄이기 설정이면 globals.css에서 전환 시간을 0으로 둔다.
+// 휴대폰 폭도 좌우 분할 그대로 — 누른 쪽이 선택되고, 선택된 쪽에만 버튼이 보이며 그 칸을 누르면 이동한다(globals.css).
 import Link from "next/link";
 import { useState } from "react";
 

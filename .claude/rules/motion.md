@@ -30,4 +30,5 @@ paths:
 - gsap은 클라이언트 컴포넌트에서 `gsap.context()`로 만들고 언마운트 시 `revert()`한다.
 - 절제: 한 화면에서 동시에 움직이는 요소는 적게. 회전·튕김·과한 패럴랙스 금지.
 - `prefers-reduced-motion: reduce`이면 모든 모션을 끄고 최종 상태로 보여준다.
+- 휴대폰 폭(767px 이하)에서는 화면 고정(pin)·스냅을 쓰는 컴포넌트(EmblemReveal·PinIntro·PinnedEssay·StackCards·StickyStack·SectionSnap)와 메인 스크롤 카피(ScrollRevealCopy)·넓어지는 이미지(WidenImage)도 끈다 — `config.js`의 `staticMotion()`으로 판단한다. 등장(Reveal)·히어로처럼 짧은 모션은 그대로 둔다.
 - 헤더: 맨 위에서는 투명, 스크롤하거나 GNB에 마우스를 올리면 흰 배경. 메인에서는 아래로 스크롤하면 숨고 위로 스크롤하면 다시 나타난다(서브페이지는 탭이 헤더 아래에 붙어 있어 숨기지 않음). GNB에 hover·포커스하면 헤더 아래 흰 패널이 내려오며 모든 대메뉴의 하위메뉴가 각 메뉴 아래에 한꺼번에 보임(헤더를 벗어나면 닫힘), 우측 버튼으로 전체메뉴 오버레이. 메뉴 데이터는 `app/config/nav.js`에서만 읽는다.

@@ -29,7 +29,9 @@ export default function AboutIntroPage() {
       <section className="subSec gray" id="origin">
         <div className="innerWrap">
           <Reveal className="originBanner has-sub">
-            <Media className="originBanner-bg" src="about/02_origin" label="탄생배경 이미지" ratio="2:1" />
+            {/* 휴대폰(767px 이하)은 세로 이미지로 바꿔 보인다 — 전환은 globals.css 반응형 구역 */}
+            <Media className="originBanner-bg is-desktop" src="about/02_origin" label="탄생배경 이미지" ratio="2:1" />
+            <Media className="originBanner-bg is-mobile" src="about/02_origin-mobile" label="탄생배경 이미지 (휴대폰)" ratio="4:5" />
             <div className="originBanner-text">
               <p className="containerTitle">탄생배경</p>
               <h2 className="bigCopy">좋은 제품을 만드는 일과,<br />좋은 브랜드로 인정받는 일은 다릅니다.</h2>

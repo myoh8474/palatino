@@ -35,7 +35,7 @@ export default function PremiumInstitutePage() {
         hideTitle
         tabs={[]}
         label="Partners"
-        subtitle={<>한국프리미엄브랜드진흥원은 팔라티노 멤버스의 선정 기준을 만들고,<br />그 기준으로 심사하며, 선정 이후의 활동까지 책임집니다.</>}
+        subtitle={<>한국프리미엄브랜드진흥원은 팔라티노 멤버스의 선정 기준을 만들고, <br />그 기준으로 심사하며, 선정 이후의 활동까지 책임집니다.</>}
       />
 
       {/* 기관 소개 — 좁은 이미지가 본문 폭으로 넓어지고 문장이 떠오름 */}
