@@ -72,6 +72,12 @@ const FALLBACK = {
   ],
 };
 
+// 선정 브랜드 상세 페이지를 빌드할 때 모두 미리 만든다 (HTML 내보내기 필수). 목록에 없는 주소는 404
+export function generateStaticParams() {
+  return BRANDS.map((b) => ({ slug: getBrandSlug(b) }));
+}
+export const dynamicParams = false;
+
 export default async function BrandDetailPage({ params }) {
   const { slug } = await params;
   const brand = BRAND_DB[slug] ?? FALLBACK;

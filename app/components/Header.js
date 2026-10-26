@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { NAV_GROUPS, groupHref, isGroupActive } from "../config/nav";
+import { NAV_GROUPS, groupHref, isGroupActive, samePath } from "../config/nav";
 import { staticMotion } from "./motion/config";
 
 // 헤더 상태
@@ -87,7 +87,7 @@ export default function Header() {
                 </Link>
                 <div className="gnb-drop">
                   {group.children.map((child) => (
-                    <Link key={child.href} href={child.href} className={pathname === child.href ? "on" : ""}>
+                    <Link key={child.href} href={child.href} className={samePath(pathname, child.href) ? "on" : ""}>
                       {child.label}
                     </Link>
                   ))}
@@ -120,7 +120,7 @@ export default function Header() {
               <div className="sitemap-col" key={group.label}>
                 <h3>{group.label}</h3>
                 {group.children.map((child) => (
-                  <Link key={child.href} href={child.href} className={pathname === child.href ? "on" : ""} tabIndex={menuOpen ? 0 : -1}>
+                  <Link key={child.href} href={child.href} className={samePath(pathname, child.href) ? "on" : ""} tabIndex={menuOpen ? 0 : -1}>
                     {child.label}
                   </Link>
                 ))}

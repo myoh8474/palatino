@@ -7,17 +7,25 @@
 import { useRef } from "react";
 import { gsap, useIsoLayoutEffect } from "./gsap";
 import { staticMotion } from "./config";
+import { splitEmphasis } from "../emphasis";
 
 const SCROLL_LENGTH = "+=160%"; // 고정된 채 스크롤되는 길이
 
+// {중괄호} 부분은 강조 글자(.em) — app/components/emphasis.js, "\n"은 줄바꿈
 function Chars({ text }) {
   return (
     <>
-      {Array.from(text).map((ch, i) => (
-        <span className="emblemReveal-char" key={i}>
-          {ch}
-        </span>
-      ))}
+      {splitEmphasis(text).flatMap((part, j) =>
+        Array.from(part.text).map((ch, i) =>
+          ch === "\n" ? (
+            <br key={`${j}-${i}`} />
+          ) : (
+            <span className={`emblemReveal-char${part.em ? " em" : ""}`} key={`${j}-${i}`}>
+              {ch}
+            </span>
+          )
+        )
+      )}
     </>
   );
 }

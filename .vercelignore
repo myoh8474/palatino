@@ -3,3 +3,4 @@ img/
 .agents/
 .claude/
 skills-lock.json
+out/

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getLenis } from "./motion/SmoothScroll";
+import { samePath } from "../config/nav";
 
 const OFFSET = 140; // 헤더 + 탭 높이만큼 띄운다
 
@@ -49,7 +50,7 @@ export default function SubTab({ tabs }) {
                   {t.label}
                 </a>
               ) : (
-                <Link href={t.href} className={pathname === t.href ? "on" : ""}>
+                <Link href={t.href} className={samePath(pathname, t.href) ? "on" : ""}>
                   {t.label}
                 </Link>
               )}

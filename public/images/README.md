@@ -43,6 +43,10 @@
 | visuals/certification-organization.jpg | 인증조직 페이지 전용 인트로 (`SubIntro image` 속성, 원본 `img/certification_organization.jpg` 중앙 크롭, 출처: [확정 필요: 출처·라이선스]) | 1920×1080 |
 | visuals/partners-premium-institute.jpg | 주최·주관 (한국프리미엄브랜드진흥원 인트로) | 1920×720 |
 | visuals/partners-topbrand.jpg | 탑브랜드협회 페이지 전용 인트로 (`SubIntro image` 속성) — 나무 블록 BRAND 글자, 흐린 배경 (원본 `img/originals/visuals/partners-topbrand_src.jpg`, 출처: [확정 필요: 출처·라이선스]) | 1920×1080 |
+| visuals/partners-international-management.jpg | 한국경제인협회 국제경영원 상단 비주얼 — 빛 드는 빈 복도 (4번, 사용자 제공 2026-10-21 사진 중 임시 배정, 원본 `img/originals/2026-10-21/`, 출처: [확정 필요: 출처·라이선스]) | 16:9 | 1920×1080 |
+| partners/international-management/02_about.jpg | 국제경영원 기관 소개 배너 — 전구를 둘러싼 나무 인형들 (51번, 2026-10-26 사용자 제공, 사용자 제공 2026-10-21 사진 중 임시 배정, 원본 `img/originals/2026-10-21/`, 출처: [확정 필요: 출처·라이선스]) | 21:9 | 2100×900 |
+| partners/international-management/03_feature-1~3.jpg | 국제경영원 주요 특징 카드 — 1 태블릿에 펜으로 쓰는 손(17번) · 2 햇살 드는 책상(6번) · 3 액자 갤러리(12번, AI 표시 잘라냄). 사용자 제공 2026-10-21 사진 중 임시 배정, 원본 `img/originals/2026-10-21/`, 출처: [확정 필요: 출처·라이선스] | 4:3 | 1200×900 |
+| partners/international-management/04_activity-1~3.jpg | 국제경영원 주요 활동 카드 — 1 금색 트로피(10번, WINNER 명판 잘라냄) · 2 서류에 서명하는 손(9번) · 3 라운지(7번). 사용자 제공 2026-10-21 사진 중 임시 배정, 원본 `img/originals/2026-10-21/`, 출처: [확정 필요: 출처·라이선스] | 4:3 | 1200×900 |
 | visuals/benefit-corporate.jpg | 멤버스 혜택 | 1920×720 |
 | visuals/benefit-platform.jpg | 팔라티노 플랫폼 상단 비주얼 — 조명 비친 라운지 (7번, 원본 `img/originals/2026-10-21/`, 사용자 제공 2026-10-21, 출처: [확정 필요: 출처·라이선스]) | 16:9 | 1920×1080 |
 | visuals/members-intro.jpg | 기업멤버 소개 — PALATINO MEMBERS 액자가 걸린 갤러리. 오른쪽 아래 AI 생성 표시는 잘라냄. 액자 속 로고는 시안 — 실제 엠블럼과 다르면 교체 (12번, 원본 `img/originals/2026-10-21/`, 사용자 제공 2026-10-21, 출처: [확정 필요: 출처·라이선스]) | 16:9 | 1920×1080 |
@@ -82,6 +86,7 @@
 |---|---|---|---|
 | certification/organization/02_role-1~3.jpg | 조직별 역할 카드 상단 이미지 — 1 심사위원회: 중후한 회의실(11번, 원본 `img/originals/2026-10-21/`, 사용자 제공 2026-10-21, 출처: [확정 필요: 출처·라이선스]) · 2 심사팀 · 3 사무국(파일 없음, 자리만 있음) | 3:2 | 1200×800 |
 | certification/organization/principle-1~4.jpg | 운영 원칙(공정성·독립성·전문성·투명성) | 4:3 | 1200×900 |
+| certification/organization/04_judge-chair.jpg | 심사위원장(권태신) 프로필 사진 — 파일 없음, 자리만 (2026-10-26 추가). 본인 사진 확보 후 같은 이름으로 넣기 | 5:6 | 600×720 |
 | certification/organization/04_judge-1~4.jpg | 심사위원 소개 프로필 사진. 현재 4장 모두 AI 생성 임시 인물 — 실제 위원 사진(본인 사용 동의 받은 사진)으로 교체 필수. 원본 `img/originals/certification/organization/` | 5:6 | 600×720 |
 
 ## 주최·주관

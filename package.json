@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "images:png": "node scripts/convert-png.mjs"
+    "images:png": "node scripts/convert-png.mjs",
+    "build:static": "node scripts/build-static.mjs",
+    "preview:static": "node scripts/preview-static.cjs"
   },
   "dependencies": {
     "@google/genai": "^2.29.1",

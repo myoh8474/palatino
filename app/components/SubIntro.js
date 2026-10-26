@@ -13,7 +13,7 @@ import SubTab from "./SubTab";
 // tabs를 넘기면 그 탭(페이지 안 섹션)을, 없으면 같은 메뉴의 하위 페이지를 탭으로 보여준다.
 // image를 넘기면 그룹 공용 대신 그 이미지를 쓴다 (예: "visuals/certification-organization").
 // hideTitle이면 상단 타이틀(라벨 + 페이지명)이 스크롤할 때 작아져 남지 않고 사라진다.
-export default function SubIntro({ label, supertitle, title, subtitle, tabs, image, hideTitle, children }) {
+export default function SubIntro({ label, role, supertitle, title, subtitle, tabs, image, hideTitle, children }) {
   const pathname = usePathname();
   const group = findActiveGroup(pathname);
   if (!group) return null;
@@ -37,6 +37,7 @@ export default function SubIntro({ label, supertitle, title, subtitle, tabs, ima
       <PinIntro
         key={pathname}
         label={label}
+        role={role}
         heading={heading}
         slides={slides}
         hideTitle={hideTitle}

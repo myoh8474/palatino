@@ -2,6 +2,7 @@ import SubIntro from "../../components/SubIntro";
 import SubSec from "../../components/SubSec";
 import Reveal from "../../components/Reveal";
 import Media from "../../components/Media";
+import JudgeList from "../../components/JudgeList";
 
 export const metadata = { title: "인증조직 | 팔라티노 멤버스" };
 
@@ -74,14 +75,45 @@ const PRINCIPLES = [
   { img: "투명성 대표 이미지 · 4:3", t: "투명성", d: "심사 기준과 배점, 선정 조건을 모두 공개합니다.", action: { label: "심사 기준서 받기", tbd: "[확정 필요: 공개용 심사 기준서 파일·배점표]" } },
 ];
 
-// 소속 명칭은 피드백 제안안 — 확정 필요
-const JUDGE_ORG = "팔라티노 멤버스 심사위원회 [확정 필요: 명칭]";
+// 심사위원 — 2026-10-26 기획 피드백: 위원장(학력·약력) + 위원 1~4(이름·학력·약력). 항목: [기간, 내용]. 화면은 JudgeList
+const CHAIR = {
+  role: "심사위원장",
+  name: "권태신",
+  photo: "certification/organization/04_judge-chair",
+  // 대표 경력 3줄 (2026-10-26 사용자 선택 시안)
+  summary: ["전 전국경제인연합회 상근부회장", "전 국무총리실 실장", "전 경제협력개발기구(OECD) 대한민국 대표부 대사"],
+  edu: [
+    ["~2001", "카스비즈니스스쿨 경영학 석사"],
+    ["~1982", "밴더빌트대학교 대학원 경제학 석사"],
+    ["~1975", "서울대학교 대학원 경제학 석사"],
+    ["~1972", "서울대학교 경제학 학사"],
+    ["~1968", "경북고등학교"],
+  ],
+  career: [
+    ["2017.02.~2023.02.", "전국경제인연합회 상근부회장"],
+    ["2014.03.~", "한국경제연구원 원장"],
+    ["2011~2013", "국가경쟁력강화위원회 부위원장"],
+    ["2009.01.~2010.08.", "국무총리실 실장"],
+    ["2006.05.", "주 경제협력개발기구(OECD) 대한민국 대표부 대사"],
+    ["2005.07.", "재정경제부 차관"],
+    ["2004.06.", "대통령비서실 정책기획수석실 정책기획비서관"],
+    ["2003", "재정경제부 국제업무정책관"],
+    ["2002", "재정경제부 국제금융국장"],
+    ["2001", "대통령비서실 산업통신비서관"],
+    ["1998", "주영국 대사관 재경관"],
+    ["1998", "재정경제부 국제금융심의관"],
+    ["1998", "재정경제부 부총리 겸 재정경제부장관 비서실장"],
+    ["1997", "대통령비서실 경쟁력기획단 부이사관"],
+    ["1994", "재정경제원 증권제도담당관"],
+    ["1976", "제19회 행정고시 합격"],
+  ],
+};
+// 위원 1~4: 이름·학력·약력 확정 전 — 사진은 기존 임시 이미지
 const JUDGES = [
-  { name: "심사위원 1", org: JUDGE_ORG, field: "브랜드 전략" },
-  { name: "심사위원 2", org: JUDGE_ORG, field: "경영 평가" },
-  { name: "심사위원 3", org: JUDGE_ORG, field: "품질 인증" },
-  { name: "심사위원 4", org: JUDGE_ORG, field: "법무·컴플라이언스" },
-];
+  CHAIR,
+  ...[1, 2, 3, 4].map((n) => ({ role: "심사위원", name: "[확정 필요: 이름]", photo: `certification/organization/04_judge-${n}`, summary: [], edu: [], career: [] })),
+].map((j, i) => ({ ...j, role: i === 0 ? j.role : `${j.role} ${i}` }));
+
 
 export default function CertificationOrganizationPage() {
   return (
@@ -161,26 +193,9 @@ export default function CertificationOrganizationPage() {
       </SubSec>
 
       <SubSec id="judges" center label="심사위원 소개" title="브랜드의 시간을 심사하는 사람들">
-        {/* 2열: 왼쪽 프로필 사진 + 오른쪽 이름·소속·분야 */}
-        <Reveal stagger className="judgeList">
-          {JUDGES.map((judge, i) => (
-            <div className="judgeItem" key={judge.name}>
-              <Media className="photo" src={`certification/organization/04_judge-${i + 1}`} label={`${judge.name} 프로필 사진`} ratio="5:6" />
-              <div className="info">
-                <h4>{judge.name}</h4>
-                <dl>
-                  <div>
-                    <dt>소속</dt>
-                    <dd>{judge.org}</dd>
-                  </div>
-                  <div>
-                    <dt>분야</dt>
-                    <dd>{judge.field}</dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
-          ))}
+        {/* 리스트: 한 사람이 한 줄, "약력 보기"로 학력·약력 펼침/닫힘 (2026-10-26 사용자 선택 시안) */}
+        <Reveal>
+          <JudgeList judges={JUDGES} />
         </Reveal>
       </SubSec>
     </>

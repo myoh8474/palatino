@@ -34,6 +34,11 @@ export const ENTRIES = CATEGORIES.flatMap((cat) =>
 // 선정 브랜드만 (캐러셀·상세 이전/다음)
 export const BRANDS = ENTRIES.filter((e) => !e.vacant);
 
+// 상세 페이지 주소. 브랜드 slug가 없으면 업종 순서로 만든 영문 주소(member-분야번호-업종번호)를 쓴다.
+// (2026-10-21 한글 인코딩 주소 → 영문: HTML 내보내기로 만든 폴더 이름이 윈도우 서버에서도 안전하도록)
 export function getBrandSlug(b) {
-  return b.slug ?? `${encodeURIComponent(b.industry)}-${encodeURIComponent(b.sub)}`;
+  if (b.slug) return b.slug;
+  const c = CATEGORIES.findIndex((cat) => cat.label === b.industry);
+  const s = CATEGORIES[c]?.subs.indexOf(b.sub) ?? -1;
+  return `member-${c + 1}-${s + 1}`;
 }

@@ -8,18 +8,22 @@
 import { useRef } from "react";
 import { gsap, useIsoLayoutEffect } from "./gsap";
 import { staticMotion } from "./config";
+import { splitEmphasis, plainText } from "../emphasis";
 
+// {중괄호} 부분은 강조 글자(.em) — app/components/emphasis.js
 function Chars({ text }) {
-  return Array.from(text).map((ch, i) => (
-    <span className="revealCopy-char" key={i}>
-      {ch}
-    </span>
-  ));
+  return splitEmphasis(text).flatMap((part, j) =>
+    Array.from(part.text).map((ch, i) => (
+      <span className={`revealCopy-char${part.em ? " em" : ""}`} key={`${j}-${i}`}>
+        {ch}
+      </span>
+    ))
+  );
 }
 
-export default function ScrollRevealCopy({ label, phases }) {
+export default function ScrollRevealCopy({ label, phases, className = "" }) {
   const ref = useRef(null);
-  const fullText = phases.map((lines) => lines.join(" ")).join(" ");
+  const fullText = plainText(phases.map((lines) => lines.join(" ")).join(" "));
 
   useIsoLayoutEffect(() => {
     const el = ref.current;
@@ -50,7 +54,7 @@ export default function ScrollRevealCopy({ label, phases }) {
   }, []);
 
   return (
-    <div className="revealCopy" ref={ref}>
+    <div className={`revealCopy${className ? ` ${className}` : ""}`} ref={ref}>
       <h3 className="revealCopy-sr">{fullText}</h3>
       <div className="revealCopy-inner" aria-hidden="true">
         {phases.map((lines, i) => (

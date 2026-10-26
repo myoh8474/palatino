@@ -5,7 +5,7 @@ import WidenImage from "../../components/motion/WidenImage";
 import ImageMarquee from "../../components/motion/ImageMarquee";
 import PinnedEssay from "../../components/motion/PinnedEssay";
 
-export const metadata = { title: "한국프리미엄브랜드진흥원 | 팔라티노 멤버스" };
+export const metadata = { title: "한국 프리미엄브랜드 진흥원 | 팔라티노 멤버스" };
 
 // 특징 설명 d는 2026-10-19 피드백 문구
 const FEATURES = [
@@ -35,8 +35,11 @@ export default function PremiumInstitutePage() {
         hideTitle
         tabs={[]}
         label="Partners"
-        subtitle={<>한국프리미엄브랜드진흥원은 팔라티노 멤버스의 선정 기준을 만들고, <br />그 기준으로 심사하며, 선정 이후의 활동까지 책임집니다.</>}
-      />
+        // 2026-10-26 기획 시안 문구·줄바꿈 (기관명 띄어쓰기는 사이트 표기 "한국 프리미엄브랜드 진흥원")
+        subtitle={<>&apos;한국 프리미엄브랜드 진흥원&apos;은 <br /><span className="nowrap">&apos;팔라티노 멤버스&apos;</span>의 선정 기준을 만들고, <br />그 기준으로 심사하며, 선정 이후의 활동까지 책임집니다.</>}
+      >
+        <p className="subtitle">또한, 최종 목표인 공동의 <span className="nowrap">K-브랜드(팔라티노 멤버스)</span>로 <br />세계진출을 주관합니다.</p>
+      </SubIntro>
 
       {/* 기관 소개 — 좁은 이미지가 본문 폭으로 넓어지고 문장이 떠오름 */}
       <section className="subSec" id="about">
@@ -45,7 +48,7 @@ export default function PremiumInstitutePage() {
             title={<>기준을 만들고,<br />그 기준을 지킵니다.</>}
             // 기존 역할 범위를 풀어 쓴 초안 (2026-10-16 사용자 선택 A안), 용어는 2026-10-19 피드백대로 — 실제 운영 방식과 맞는지 확인 필요
             lines={[
-              "한국프리미엄브랜드진흥원은 팔라티노 멤버스의 사업을 주관하고 실행하는 조직입니다.",
+              "한국 프리미엄브랜드 진흥원은 팔라티노 멤버스의 사업을 주관하고 실행하는 조직입니다.",
               "팔라티노 멤버스 선정이 일관된 기준 위에서 운영되도록 심사 기준과 절차를 설계하고, 심사 과정 전반을 운영합니다.",
               "선정된 기업멤버의 회원 관리부터 브랜드 콘텐츠 제작, 프로모션 운영까지",
               "선정 이후의 활동이 실제 브랜드 가치로 이어지도록 만듭니다.",
@@ -64,7 +67,7 @@ export default function PremiumInstitutePage() {
           <Reveal className="roleHead">
             <p className="roleEn">주요 특징</p>
             {/* 아래 세 특징(자문단·정량·정성 기준·매년 재검토)을 받는 제목 — 특징 확정 시 함께 확인 (2026-10-16 사용자 선택 A안) */}
-            <h2 className="roleTitle">업종의 차이를 이해하고, 시간이 지나도 흔들리지 않는<br />기준을 만드는 방식</h2>
+            <h2 className="roleTitle">업종의 차이를 이해하고,<br />시간이 지나도 흔들리지 않는<br />기준을 만드는 방식</h2>
           </Reveal>
           <Reveal as="ol" stagger className="roleCards">
             {FEATURES.map((f, i) => (

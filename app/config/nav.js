@@ -19,8 +19,9 @@ export const NAV_GROUPS = [
     label: "주최·주관",
     image: null,
     children: [
-      { label: "한국프리미엄브랜드진흥원", href: "/partners/premium-institute", image: null },
-      { label: "탑브랜드협회", href: "/partners/topbrand", image: null },
+      { label: "한국 프리미엄브랜드 진흥원", href: "/partners/premium-institute", image: null },
+      { label: "한국경제인협회 국제경영원", href: "/partners/international-management", image: null }, // 2026-10-26 추가 (주관)
+      { label: "대한민국 탑브랜드협회", href: "/partners/topbrand", image: null },
     ],
   },
   {
@@ -54,8 +55,14 @@ export function groupHref(group) {
   return group.children[0].href;
 }
 
+// 주소 비교: HTML 내보내기(trailingSlash)에서는 주소 끝에 / 가 붙으므로("/apply/") 끝의 / 를 빼고 비교한다
+export function samePath(a, b) {
+  const trim = (s) => (s.length > 1 ? s.replace(/\/$/, "") : s);
+  return trim(a) === trim(b);
+}
+
 export function isChildActive(pathname, child) {
-  return pathname === child.href || pathname.startsWith(child.href + "/");
+  return samePath(pathname, child.href) || pathname.startsWith(child.href + "/");
 }
 
 export function isGroupActive(pathname, group) {

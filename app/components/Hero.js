@@ -1,7 +1,8 @@
 "use client";
-// 메인 히어로 — 풀스크린 이미지/영상 + 가운데 큰 헤드라인(줄 단위 등장) + 배경이 느리게 움직임(켄 번스) + 스크롤 시 배경 이동·문구 흐려짐
+// 메인 히어로 — lines·sub의 {중괄호}는 강조 글자. 풀스크린 이미지/영상 + 가운데 큰 헤드라인(줄 단위 등장) + 배경이 느리게 움직임(켄 번스) + 스크롤 시 배경 이동·문구 흐려짐
 import { useRef } from "react";
 import Media from "./Media";
+import { Emph } from "./emphasis";
 import { gsap, useIsoLayoutEffect } from "./motion/gsap";
 import { prefersReducedMotion } from "./motion/config";
 
@@ -57,11 +58,21 @@ export default function Hero({ lines, sub, children, media }) {
         <h1 className="sec1Title split-lines">
           {lines.map((line, i) => (
             <span className="split-line" key={i}>
-              <span className="split-line-inner">{line}</span>
+              <span className="split-line-inner"><Emph text={line} /></span>
             </span>
           ))}
         </h1>
-        {sub && <p className="sub">{sub}</p>}
+        {/* sub의 "\n"은 휴대폰에서만 줄바꿈 (.br-m) */}
+        {sub && (
+          <p className="sub">
+            {sub.split("\n").map((part, i) => (
+              <span key={i}>
+                {i > 0 && <br className="br-m" />}
+                <Emph text={part} />
+              </span>
+            ))}
+          </p>
+        )}
         {children && <div className="hero-ctas">{children}</div>}
       </div>
       <span className="scrollDown" aria-hidden="true">

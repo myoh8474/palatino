@@ -5,7 +5,7 @@
 - 팔라티노 멤버스 소개 사이트를 실제 서비스로 개발하고 운영 가능한 품질로 완성한다.
 - 이미 구현된 화면과 기능은 출발점이다. 유지보수에 한정하지 말고, 사용자 요구와 합의된 범위에 따라 필요한 기능을 구현한다.
 - 기술 구성: Next.js 16 App Router, React 19, JavaScript. 스타일은 `app/globals.css`, 모션은 GSAP/ScrollTrigger와 Lenis를 사용한다.
-- 명령: `npm run dev`, `npm run build`, `npm run lint`.
+- 명령: `npm run dev`, `npm run build`, `npm run lint`, `npm run build:static`(회사 윈도우 서버용 HTML 내보내기 → `out/`, 안내는 `docs/deploy-iis.md`).
 
 ## 주요 경로
 
