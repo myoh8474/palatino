@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV_GROUPS, groupHref, isGroupActive, samePath } from "../config/nav";
+const GNB_ROWS = Math.max(...NAV_GROUPS.map((g) => g.children.length));
 import { staticMotion } from "./motion/config";
 
 // 헤더 상태
@@ -67,6 +68,8 @@ export default function Header() {
       {/* 메뉴에 마우스를 올리거나 포커스하면 전체 하위메뉴 패널이 열리고, 헤더(패널 포함)를 벗어나면 닫힌다 */}
       <header
         className={cls}
+        // 하위메뉴 패널 높이: 가장 많은 하위메뉴 수에 맞춤 (globals.css --gnb-rows)
+        style={{ "--gnb-rows": GNB_ROWS }}
         onMouseLeave={() => setNavHover(false)}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) setNavHover(false);

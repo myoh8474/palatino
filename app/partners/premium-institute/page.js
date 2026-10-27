@@ -34,7 +34,8 @@ export default function PremiumInstitutePage() {
       <SubIntro
         hideTitle
         tabs={[]}
-        label="Partners"
+        image="visuals/partners-premium-institute"
+        role="주관"
         // 2026-10-26 기획 시안 문구·줄바꿈 (기관명 띄어쓰기는 사이트 표기 "한국 프리미엄브랜드 진흥원")
         subtitle={<>&apos;한국 프리미엄브랜드 진흥원&apos;은 <br /><span className="nowrap">&apos;팔라티노 멤버스&apos;</span>의 선정 기준을 만들고, <br />그 기준으로 심사하며, 선정 이후의 활동까지 책임집니다.</>}
       >

@@ -38,7 +38,8 @@
     --header-h: 80px;
     --origin-m-bg:#2F313B; /* 탄생배경 휴대폰 이미지(about/02_origin-mobile) 아래쪽 색 — 글 영역을 같은 색으로 이어 칠한다 */
     --mc-card-w: 420px; /* 메인 캐러셀 카드 폭 (반응형 구역에서 다시 정의) */
-    --gnb-panel-h: 132px; /* 전체 하위메뉴 패널 높이 (하위메뉴 최대 2줄 기준) */
+    --gnb-drop-pad: 22px; /* 하위메뉴 패널 위·아래 여백 (같게) */
+    --gnb-item-h: 34px; /* 하위메뉴 한 줄 높이 (.gnb-drop a: 글자 14px·행간 1.3 + 위아래 8px) */
     /* 모션 */
     --ease-out: cubic-bezier(.22,1,.36,1);
     --ease: cubic-bezier(.22,.61,.36,1);
@@ -86,14 +87,14 @@
 
   /* 전체 하위메뉴 패널 — 메뉴에 올리면 헤더 아래 흰 패널이 내려오고, 각 대메뉴 아래에 하위메뉴가 모두 보인다 */
   .gnb-panel{ position:absolute; z-index:1; left:0; right:0; top:100%; height:0; background:var(--bg); border-bottom:1px solid var(--line); overflow:hidden; pointer-events:none; transition:height .35s var(--ease-out); }
-  .site-header.nav-open .gnb-panel{ height:var(--gnb-panel-h); pointer-events:auto; }
+  .site-header.nav-open .gnb-panel{ height:calc(var(--gnb-rows, 2) * var(--gnb-item-h) + var(--gnb-drop-pad) * 2); pointer-events:auto; } /* 2026-10-27: 가장 많은 하위메뉴 수(Header가 --gnb-rows로 넘김)에 맞춰 높이 자동, 위·아래 여백 같게 */
   .gnb-drop{
-    position:absolute; top:100%; left:50%; padding:28px 0 0; text-align:center; color:var(--text);
+    position:absolute; top:100%; left:50%; padding:var(--gnb-drop-pad) 0 0; text-align:center; color:var(--text);
     opacity:0; visibility:hidden; transform:translate(-50%,8px);
     transition:opacity .3s var(--ease-out), transform .3s var(--ease-out), visibility .3s;
   }
   .site-header.nav-open .gnb-drop{ opacity:1; visibility:visible; transform:translate(-50%,0); }
-  .gnb-drop a{ display:block; padding:8px 0; font-size:var(--t-caption); line-height:1.3; white-space:nowrap; color:var(--text-muted); transition:color .2s ease; }
+  .gnb-drop a{ display:block; padding:8px 0; font-size:var(--t-caption); line-height:18px; white-space:nowrap; color:var(--text-muted); transition:color .2s ease; }
   .gnb-drop a:hover, .gnb-drop a.on{ color:var(--accent); }
 
   .header-right{ display:flex; align-items:center; gap:22px; }
@@ -1710,6 +1711,12 @@
   /* 서브 인트로 영문 라벨 옆 역할 표시 (예: Partners 주최) — 한글이라 고딕 */
   .intro-role{ display:inline-block; margin-left:12px; padding:4px 10px; border:1px solid currentColor; font:600 var(--t-caption)/1 var(--sans); font-style:normal; letter-spacing:.2em; vertical-align:middle; }
   .intro-role:first-child{ margin-left:0; } /* 영문 라벨 없이 역할만 있을 때 */
+
+  /* 제목 행간 넓힘 (2026-10-27 가독성 지적) — 여러 줄 한글 제목이 답답해 보여 1.15~1.25 → 1.35~1.5. 원래 규칙보다 뒤에 두어 덮어씀 */
+  .hero h1.sec1Title{ line-height:1.38; }
+  .sub-page-header-inner .title, .apply-benefit-title, .news-page-title, .intro-label h1, .stackHero h1{ line-height:1.35; }
+  .containerSubTitle, .revealCopy-line, .splitShow-tit, .linkCards h4, .roleTitle, .pinnedEssay-title, .emblemReveal-title, .sec-title, .judgeRow h4{ line-height:1.42; }
+  .bigCopy, .stackIntro h2, .stackCard h3, .intro-text h2{ line-height:1.5; }
 
   /* =====================================================================
      반응형 (2026-10-21) — 데스크톱 기본 위에 덮어쓴다. 기준: 태블릿 ≤1024px, 휴대폰 ≤767px

@@ -19,9 +19,9 @@ export const NAV_GROUPS = [
     label: "주최·주관",
     image: null,
     children: [
+      { label: "대한민국 탑브랜드협회", href: "/partners/topbrand", image: null }, // 2026-10-27 순서 변경: 주최(탑브랜드) → 주관 2곳 (메인 주최·주관과 같은 순서)
+      { label: "한국경제인협회 국제경영원", href: "/partners/international-management", image: null },
       { label: "한국 프리미엄브랜드 진흥원", href: "/partners/premium-institute", image: null },
-      { label: "한국경제인협회 국제경영원", href: "/partners/international-management", image: null }, // 2026-10-26 추가 (주관)
-      { label: "대한민국 탑브랜드협회", href: "/partners/topbrand", image: null },
     ],
   },
   {
