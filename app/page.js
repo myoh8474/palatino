@@ -23,7 +23,7 @@ const BENEFITS = [
     lead: "자사 브랜드의 지위와 명성을 새로운 시장 창출로.",
     desc: "선정된 탑브랜드는 업종이 다른 브랜드들로 코마케팅 등 공동 프로모션으로 고객들을 공유하고 새로운 시장을 창출합니다.",
     href: "/benefit/corporate",
-    more: "자세히 보기",
+    more: "기업멤버 혜택 바로가기", // 2026-10-28 사용자 요청 (라인 박스 버튼)
     media: <Media src="main/05_benefit-corporate" label="기업멤버 혜택 배경" ratio="16:9" />,
   },
   {
@@ -32,7 +32,7 @@ const BENEFITS = [
     lead: "선정 이후, 고객을 만나는 곳.",
     desc: "국내 명품 브랜드를 찾는 고객이라면 {팔라티노} 플랫폼",
     href: "/benefit/individual",
-    more: "자세히 보기",
+    more: "팔라티노 플랫폼 바로가기", // 2026-10-28 사용자 요청 (라인 박스 버튼)
     media: <Media src="main/05_benefit-club" label="팔라티노 플랫폼 배경" ratio="16:9" />,
   },
 ];
@@ -50,7 +50,7 @@ const PARTNERS = [
   {
     role: "주관",
     title: "한국경제인협회 국제경영원",
-    desc: "한경협 산하 경영·경제교육기관으로\n한국 프리미엄브랜드 진흥원과 함께\n선정 기준을 만들고 심사합니다.", // 3줄 (2026-10-26 사용자 지정)
+    desc: "한경협 산하 경영·경제교육기관으로 한국 프리미엄브랜드 진흥원과 함께\n선정 기준을 만들고 심사합니다.", // PC 2줄 (2026-10-28 사용자 지정)
     href: "/partners/international-management",
     more: "자세히 보기",
     media: <Media src="visuals/partners-international-management" label="한국경제인협회 국제경영원 이미지" ratio="16:10" />,
@@ -58,7 +58,7 @@ const PARTNERS = [
   {
     role: "주관",
     title: "한국 프리미엄브랜드 진흥원",
-    desc: "팔라티노 멤버스의 선정 기준을 만들고, 그 기준으로 심사하며, 선정 이후의 활동까지 책임집니다.",
+    desc: "팔라티노 멤버스의 선정 기준을 만들고, 그 기준으로 심사하며,\n선정 이후의 활동까지 책임집니다.", // PC 2줄 (2026-10-28 사용자 지정)
     href: "/partners/premium-institute",
     more: "자세히 보기",
     media: <Media src="visuals/partners-premium-institute" label="한국 프리미엄브랜드 진흥원 이미지" ratio="16:10" />,
@@ -103,7 +103,7 @@ export default function HomePage() {
         emblem={{ src: "/images/brand/emblem.png", width: 600, height: 801, alt: "팔라티노 멤버스 엠블럼" }}
         title="팔라티노 멤버스란?"
         // 2026-10-26 기획 피드백 문구
-        lines={["팔라티노 멤버스는 국내 브랜드로서\n중소·중견기업 브랜드 중 엄격한 심사를 통과한\n업종별 단 하나의 탑 브랜드들에게 주어지는\n{명품 K-브랜드}를 의미합니다."]} // 줄바꿈은 2026-10-26 사용자 지정
+        lines={["팔라티노 멤버스는 국내 브랜드로서 |중소·중견기업 브랜드 중 엄격한 심사를 통과한\n업종별 단 하나의 탑 브랜드들에게 주어지는 |{명품 K-브랜드}를 의미합니다."]} // 줄바꿈: PC 2줄(2026-10-28), 휴대폰은 "|"까지 4줄(2026-10-26)
         more={
           <Link className="moreBtn" href="/about/intro">
             팔라티노 소개 자세히 보기
@@ -137,7 +137,7 @@ export default function HomePage() {
         <ScrollRevealCopy
           className="is-long"
           label="팔라티노 멤버스 탄생 이유?"
-          phases={[["팔라티노 멤버스의 최종 목표는", "'팔라티노 멤버스'라는 공동의 K-브랜드로"], ["한국제품의 우수성을 알리고", "{세계시장을 제패}하는 것입니다."]]} // 4줄 (2026-10-26 사용자 지정)
+          phases={[["팔라티노 멤버스의 최종 목표는 |'팔라티노 멤버스'라는 ^공동의 K-브랜드로 |한국제품의 우수성을 알리고 ^|{세계시장을 제패}하는 것입니다."]]} // PC 3줄("^", 2026-10-28), 휴대폰 4줄("|", 2026-10-26)
         />
         {/* 아래: 화면 높이의 좌우 분할 혜택 배너 */}
         <SplitShowcase items={BENEFITS} />

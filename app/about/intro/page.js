@@ -17,7 +17,6 @@ export default function AboutIntroPage() {
   return (
     <>
       <SubIntro
-        hideTitle
         label="Introduction"
         title="팔라티노 소개"
         // 정의 문장: 팔라티노 멤버스 = 자격 (2026-10-19 피드백), 문구·강조는 2026-10-26 기획 피드백

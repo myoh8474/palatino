@@ -8,10 +8,11 @@ import PanelAccordion from "../../components/motion/PanelAccordion";
 
 export const metadata = { title: "인증개요 | 팔라티노 멤버스" };
 
+// 줄바꿈은 기획 문구 그대로 (2026-10-28 사용자 요청) — PC에서 한 문단이 한 줄, 셋째 문단은 두 줄
 const INTRO_PARAGRAPHS = [
   "팔라티노 멤버스의 선정 기준은 매출 규모나 가격이 아닙니다.",
   "소비자가 납득할 수 있는 품질·인지도·경영 이력을 가진 탑클래스 브랜드 중 업종별 한 곳을 선정합니다.",
-  "선정은 연 1회 진행되며 유효기간은 1년입니다. 자격 요건이 변경되거나 기준을 충족하지 못할 경우 자격이 취소됩니다.",
+  <>선정은 연 1회 진행되며 유효기간은 1년입니다. <br />자격 요건이 변경되거나 기준을 충족하지 못할 경우 자격이 취소됩니다.</>,
 ];
 
 
@@ -59,12 +60,12 @@ export default function CertificationOverviewPage() {
   return (
     <>
       <SubIntro
-        hideTitle
         tabs={[]}
+        wide
         label="Certification"
       >
-        {INTRO_PARAGRAPHS.map((p) => (
-          <p key={p} className="subtitle">{p}</p>
+        {INTRO_PARAGRAPHS.map((p, i) => (
+          <p key={i} className="subtitle">{p}</p>
         ))}
       </SubIntro>
 

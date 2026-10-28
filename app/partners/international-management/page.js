@@ -16,7 +16,6 @@ export default function InternationalManagementPage() {
   return (
     <>
       <SubIntro
-        hideTitle
         image="visuals/partners-international-management"
         tabs={[]}
         role="주관"

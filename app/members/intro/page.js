@@ -7,7 +7,6 @@ export default function MembersIntroPage() {
   return (
     <>
       <SubIntro
-        hideTitle
         label="Members"
         title="기업멤버 소개"
         // 2026-10-26 기획 시안 문구

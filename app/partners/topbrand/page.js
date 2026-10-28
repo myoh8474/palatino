@@ -23,7 +23,6 @@ export default function TopbrandPage() {
   return (
     <>
       <SubIntro
-        hideTitle
         image="visuals/partners-topbrand"
         tabs={[]}
         role="주최"

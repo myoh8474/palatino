@@ -1,54 +1,49 @@
 "use client";
-// 스크롤 카피 — 화면 높이의 빈 화면 가운데에서, 스크롤에 따라 글자가 한 자씩 나타난다.
-// 1단계 문구가 다 나타나면 위로 밀려 올라가고, 그 아래에 2단계 문구가 한 자씩 나타난다 (스크롤 연동, 고정 없음).
-// 지금까지 나타난 문구가 늘 화면 가운데에 오도록 묶음 전체를 옮기므로, 마지막에는 전체 문구가 한 화면에 함께 보인다.
+// 큰 카피 — 화면 높이의 빈 화면 가운데에 라벨과 문구.
+// 2026-10-28: 스크롤에 따라 글자가 한 자씩 나타나던 효과를 없애고, 섹션이 보이면 라벨·문구가 한 번에 살짝 아래에서 올라온다.
 // <ScrollRevealCopy label="멤버스 혜택" phases={[["첫 줄", "둘째 줄"], ["마지막 문장"]]} />
-// 화면 읽기 프로그램에는 전체 문장을 한 번에 읽어 주고, 글자 조각은 숨긴다.
-// 동작 줄이기 설정이거나 휴대폰 폭이면(staticMotion) 애니메이션 없이 마지막 상태(전체 문구)를 그대로 보여 준다.
+// 줄 안의 "|"는 휴대폰에서만, "^"는 PC·태블릿에서만 줄바꿈(.br-m / .br-pc). 화면 읽기 프로그램에는 전체 문장을 한 번에 읽어 주고, 글자 조각은 숨긴다.
+// CSS 기본 상태가 마지막 상태라, 동작 줄이기 설정이면 처음부터 모두 보인다.
 import { useRef } from "react";
 import { gsap, useIsoLayoutEffect } from "./gsap";
-import { staticMotion } from "./config";
+import { MOTION, prefersReducedMotion } from "./config";
 import { splitEmphasis, plainText } from "../emphasis";
 
 // {중괄호} 부분은 강조 글자(.em) — app/components/emphasis.js
 function Chars({ text }) {
   return splitEmphasis(text).flatMap((part, j) =>
-    Array.from(part.text).map((ch, i) => (
-      <span className={`revealCopy-char${part.em ? " em" : ""}`} key={`${j}-${i}`}>
-        {ch}
-      </span>
-    ))
+    Array.from(part.text).map((ch, i) =>
+      ch === "|" || ch === "^" ? (
+        <br className={ch === "|" ? "br-m" : "br-pc"} key={`${j}-${i}`} />
+      ) : (
+        <span className={`revealCopy-char${part.em ? " em" : ""}`} key={`${j}-${i}`}>
+          {ch}
+        </span>
+      )
+    )
   );
 }
 
 export default function ScrollRevealCopy({ label, phases, className = "" }) {
   const ref = useRef(null);
-  const fullText = plainText(phases.map((lines) => lines.join(" ")).join(" "));
+  const fullText = plainText(phases.map((lines) => lines.join(" ")).join(" ")).replace(/[|^]/g, "");
 
   useIsoLayoutEffect(() => {
     const el = ref.current;
-    if (!el || staticMotion()) return;
+    if (!el || prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
-      const phaseEls = gsap.utils.toArray(".revealCopy-phase");
-      gsap.set(".revealCopy-char, .revealCopy-label", { opacity: 0 });
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: el, start: "center bottom", end: "bottom+=25% bottom", scrub: true, invalidateOnRefresh: true },
-      });
-      const inner = el.querySelector(".revealCopy-inner");
-      // k단계까지 나타났을 때 그 부분이 가운데 오도록 하는 이동 거리 (묶음 전체는 CSS로 가운데 정렬되어 있다)
-      const offsetUntil = (k) => {
-        const last = phaseEls[k];
-        const shown = last.offsetTop + last.offsetHeight;
-        return (inner.offsetHeight - shown) / 2;
-      };
-      // CSS의 가운데 정렬(translateY -50%)을 yPercent로 유지하고, 그 위에 y 이동을 더한다
-      gsap.set(inner, { yPercent: -50, y: () => offsetUntil(0) });
-      phaseEls.forEach((phase, i) => {
-        const chars = phase.querySelectorAll(".revealCopy-char, .revealCopy-label");
-        // 2단계부터는 앞 문구가 위로 올라가며 자리를 내준다
-        if (i > 0) tl.to(inner, { y: () => offsetUntil(i), duration: 0.6, ease: "power2.inOut" });
-        tl.to(chars, { opacity: 1, stagger: 0.05 }, i > 0 ? "<0.2" : undefined);
-      });
+      gsap.fromTo(
+        gsap.utils.toArray(".revealCopy-label, .revealCopy-line"),
+        { autoAlpha: 0, y: MOTION.distance },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: MOTION.duration,
+          ease: MOTION.ease,
+          stagger: MOTION.stagger,
+          scrollTrigger: { trigger: ".revealCopy-inner", start: MOTION.start, once: true },
+        }
+      );
     }, el);
     return () => ctx.revert();
   }, []);

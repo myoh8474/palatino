@@ -7,7 +7,7 @@ export const metadata = { title: "팔라티노 멤버스 소식 | 팔라티노 �
 export default function MembersNewsPage() {
   return (
     <>
-      <SubIntro hideTitle label="News" title={<>팔라티노 멤버스의<br />새로운 소식을 알려드립니다.</>} />
+      <SubIntro label="News" title="팔라티노 멤버스의 새로운 소식을 알려드립니다." />
       <SubSec id="news">
         <NewsList />
       </SubSec>

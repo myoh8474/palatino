@@ -40,7 +40,7 @@ export default function SplitShowcase({ items, label }) {
               <div className="splitShow-more">
                 {item.desc && <p><Emph text={item.desc} /></p>}
                 {item.href && (
-                  <Link href={item.href} className="moreBtn">
+                  <Link href={item.href} className={`moreBtn${(item.more ?? "자세히 보기") === "자세히 보기" ? " is-plain" : ""}`}>
                     {item.more ?? "자세히 보기"}
                     <i className="arr" />
                   </Link>

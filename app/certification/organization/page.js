@@ -71,8 +71,8 @@ const PRINCIPLES = [
   // 02·04 설명은 2026-10-19 피드백 문구
   { img: "독립성 대표 이미지 · 4:3", t: "독립성", d: "심사 담당자와 승인자를 분리하고, 이해관계자는 심사에서 빠집니다." },
   { img: "전문성 대표 이미지 · 4:3", t: "전문성", d: "업종별 전문 위원이 심사에 참여합니다." },
-  // [심사 기준서 받기] — 배포할 기준서 파일이 아직 없어 누를 수 없는 텍스트 버튼으로 둔다. 파일이 생기면 href를 연결
-  { img: "투명성 대표 이미지 · 4:3", t: "투명성", d: "심사 기준과 배점, 선정 조건을 모두 공개합니다.", action: { label: "심사 기준서 받기", tbd: "[확정 필요: 공개용 심사 기준서 파일·배점표]" } },
+  // [심사 기준서 받기] — 배포할 기준서 파일·배점표가 아직 없어 누를 수 없는 텍스트 버튼으로 둔다(2026-10-28 화면의 확정 필요 안내 문구는 삭제). 파일이 생기면 href를 연결
+  { img: "투명성 대표 이미지 · 4:3", t: "투명성", d: "심사 기준과 배점, 선정 조건을 모두 공개합니다.", action: { label: "심사 기준서 받기" } },
 ];
 
 // 심사위원 — 2026-10-26 기획 피드백: 위원장(학력·약력) + 위원 1~4(이름·학력·약력). 항목: [기간, 내용]. 화면은 JudgeList
@@ -119,7 +119,6 @@ export default function CertificationOrganizationPage() {
   return (
     <>
       <SubIntro
-        hideTitle
         image="visuals/certification-organization"
         tabs={[]}
         label="Organization"
@@ -179,13 +178,10 @@ export default function CertificationOrganizationPage() {
               <h4>{p.t}</h4>
               <p>{p.d}</p>
               {p.action && (
-                <>
-                  <span className="moreBtn cardAction is-disabled" aria-disabled="true">
-                    {p.action.label}
-                    <i className="arr" />
-                  </span>
-                  <p className="cardAction-note">{p.action.tbd}</p>
-                </>
+                <span className="moreBtn cardAction is-disabled" aria-disabled="true">
+                  {p.action.label}
+                  <i className="arr" />
+                </span>
               )}
             </div>
           ))}

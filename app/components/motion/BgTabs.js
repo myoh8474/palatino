@@ -1,7 +1,7 @@
 "use client";
 // 블랙 배경 탭 — 왼쪽에 기관 목록(설명은 모두 펼침), 오른쪽 위 이미지 + 오른쪽 아래 큰 영문 글자.
 // 마우스를 올리거나 포커스한 항목만 밝아지고 나머지는 흐려지며, 오른쪽 이미지가 그 항목의 사진으로 서서히 바뀐다(2026-10-26).
-// items: [{ role?, title, desc, href, more, media? }] — media가 있는 항목이 하나라도 있으면 이미지 영역을 보인다 (태블릿·휴대폰은 숨김)
+// items: [{ role?, title, desc, href, more, media? }] — desc의 "\n"은 PC·태블릿에서만 줄바꿈(휴대폰은 화면 폭에 맞춰 흐름) — media가 있는 항목이 하나라도 있으면 이미지 영역을 보인다 (태블릿·휴대폰은 숨김)
 import Link from "next/link";
 import { useState } from "react";
 
@@ -23,10 +23,10 @@ export default function BgTabs({ title, big, items }) {
               <div className="desc" onMouseEnter={() => setActive(i)}>
                 <p>
                   {String(item.desc).split("\n").map((line, j, arr) => (
-                    <span key={j}>{line}{j < arr.length - 1 && <br />}</span>
+                    <span key={j}>{line}{j < arr.length - 1 && <> <br className="br-pc" /></>}</span>
                   ))}
                 </p>
-                <Link href={item.href} className="moreBtn" onFocus={() => setActive(i)}>
+                <Link href={item.href} className={`moreBtn${item.more === "자세히 보기" ? " is-plain" : ""}`} onFocus={() => setActive(i)}>
                   {item.more}
                   <i className="arr" />
                 </Link>
