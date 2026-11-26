@@ -78,6 +78,14 @@ export function generateStaticParams() {
 }
 export const dynamicParams = false;
 
+// 지금 상세 페이지는 예시 브랜드라 검색엔진에 노출하지 않는다(noindex, 사이트 지도에도 없음).
+// 실제 선정 결과로 바꾸면 robots 줄을 지우고 app/config/seo.js 의 SITEMAP_PAGES 에 주소를 추가한다.
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const name = BRANDS.find((b) => getBrandSlug(b) === slug)?.name ?? "기업멤버";
+  return { title: `${name} | 팔라티노 멤버스`, robots: { index: false, follow: true } };
+}
+
 export default async function BrandDetailPage({ params }) {
   const { slug } = await params;
   const brand = BRAND_DB[slug] ?? FALLBACK;

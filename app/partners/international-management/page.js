@@ -2,10 +2,11 @@ import SubIntro from "../../components/SubIntro";
 import SubSec from "../../components/SubSec";
 import Reveal from "../../components/Reveal";
 import Media from "../../components/Media";
+import { pageMeta } from "../../config/seo";
 
 // 한국경제인협회 국제경영원 — 주관 기관 (2026-10-26 사용자 요청으로 신설). 구성은 대한민국 탑브랜드협회 페이지와 같음.
 // 인트로는 시안 문구를 두 줄로 줄이고, 원문은 기관 소개에. 주요 특징·주요 활동은 [내용 필요]. 이미지는 사용자 제공 사진 중에서 임시 배정.
-export const metadata = { title: "한국경제인협회 국제경영원 | 팔라티노 멤버스" };
+export const metadata = pageMeta({ title: "한국경제인협회 국제경영원 | 팔라티노 멤버스", description: "한국경제인협회 국제경영원은 한경협 산하 경영·경제교육기관으로, 한국 프리미엄브랜드 진흥원과 함께 선정 기준을 만들고 심사합니다.", path: "/partners/international-management/" });
 
 const TBD = "[내용 필요]";
 

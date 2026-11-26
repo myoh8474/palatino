@@ -5,10 +5,16 @@ import ScrollToTop from "./components/ScrollToTop";
 import MobileDock from "./components/MobileDock";
 import GridOverlay from "./components/GridOverlay";
 import SmoothScroll from "./components/motion/SmoothScroll";
+import SiteOnly from "./components/SiteOnly";
+import { SITE_NAME, SITE_URL, pageMeta, verificationMeta } from "./config/seo";
 
+// 검색엔진·공유 기본값 (app/config/seo.js). 페이지마다 pageMeta()로 제목·설명·대표 주소를 덮어쓴다.
 export const metadata = {
-  title: "팔라티노 멤버스",
-  description: "업종마다, 단 하나의 자리. 그 이름, 팔라티노 멤버스.",
+  metadataBase: new URL(SITE_URL),
+  ...pageMeta({ title: SITE_NAME }),
+  applicationName: SITE_NAME,
+  formatDetection: { telephone: false, email: false, address: false },
+  ...verificationMeta(),
 };
 
 export default function RootLayout({ children }) {
@@ -26,13 +32,17 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" />
       </head>
       <body>
-        <SmoothScroll />
-        <Header />
+        <SiteOnly>
+          <SmoothScroll />
+          <Header />
+        </SiteOnly>
         {children}
-        <Footer />
-        <ScrollToTop />
-        <MobileDock />
-        <GridOverlay />
+        <SiteOnly>
+          <Footer />
+          <ScrollToTop />
+          <MobileDock />
+          <GridOverlay />
+        </SiteOnly>
       </body>
     </html>
   );

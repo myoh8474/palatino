@@ -4,8 +4,9 @@ import CycleInfographic from "../../components/CycleInfographic";
 import Reveal from "../../components/Reveal";
 import Media from "../../components/Media";
 import Accordion from "../../components/motion/Accordion";
+import { pageMeta } from "../../config/seo";
 
-export const metadata = { title: "팔라티노 소개 | 팔라티노 멤버스" };
+export const metadata = pageMeta({ title: "팔라티노 소개 | 팔라티노 멤버스", path: "/about/intro/" });
 
 const PILLARS = [
   { title: "심사를 통과해야만 들어올 수 있습니다", desc: "누구나 가입하는 조직이 아니라, 심사를 통과한 브랜드만 자리를 얻습니다." },

@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="ftTop">
           <div className="brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="brand-logo" src="/images/brand/logo-white.png" alt="팔라티노 멤버스" width="526" height="160" />
+            <img className="brand-logo" src="/images/brand/logo-white.png" alt="팔라티노 멤버스" width="1000" height="240" />
           </div>
           <FamilySiteDrop />
         </div>

@@ -5,8 +5,9 @@ import Media from "../../components/Media";
 import { CERT_PROCESS } from "../../data/process";
 import { CRITERIA } from "../../data/criteria";
 import PanelAccordion from "../../components/motion/PanelAccordion";
+import { pageMeta } from "../../config/seo";
 
-export const metadata = { title: "인증개요 | 팔라티노 멤버스" };
+export const metadata = pageMeta({ title: "인증개요 | 팔라티노 멤버스", description: "팔라티노 멤버스의 선정 기준은 매출 규모나 가격이 아닙니다. 소비자가 납득할 수 있는 품질·인지도·경영 이력을 가진 탑클래스 브랜드 중 업종별 한 곳을 선정합니다. 선정은 연 1회 진행되며 유효기간은 1년입니다.", path: "/certification/overview/" });
 
 // 줄바꿈은 기획 문구 그대로 (2026-10-28 사용자 요청) — PC에서 한 문단이 한 줄, 셋째 문단은 두 줄
 const INTRO_PARAGRAPHS = [

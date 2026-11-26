@@ -3,8 +3,9 @@ import SubSec from "../../components/SubSec";
 import Reveal from "../../components/Reveal";
 import Media from "../../components/Media";
 import JudgeList from "../../components/JudgeList";
+import { pageMeta } from "../../config/seo";
 
-export const metadata = { title: "인증조직 | 팔라티노 멤버스" };
+export const metadata = pageMeta({ title: "인증조직 | 팔라티노 멤버스", description: "선정의 신뢰는 누가, 어떻게 판단하는지에서 시작됩니다. 팔라티노 멤버스를 심사하는 조직과 그 원칙을 소개합니다.", path: "/certification/organization/" });
 
 // 조직도 — 임시안(2026-10-16). 기획서 인증 절차(신청 → 서류·평판 검증 → 대표자 인터뷰 → 전문위원 평가 → 최종 선정) 기준으로 구성.
 // 실제 조직 구성은 확정 필요. 독립성·외부 위원 등 확인되지 않은 표현은 쓰지 않는다.

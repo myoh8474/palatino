@@ -16,6 +16,8 @@
 # next.js
 /.next/
 /out/
+/dist/
+/server/api/config.php
 
 # production
 /build
@@ -42,3 +44,6 @@ next-env.d.ts
 
 .vercel
 
+
+# 로컬 시험 환경 실행 파일 (개인 PC 전용)
+/시험 서버 켜기.bat

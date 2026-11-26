@@ -16,3 +16,4 @@ paths:
 - 텍스트 대비는 WCAG 4.5:1 이상.
 - 반응형(2026-10-21 시작): 기준은 태블릿 `(max-width:1024px)`, 휴대폰 `(max-width:767px)` 두 개만 쓴다. 반응형 규칙은 `app/globals.css` 맨 끝 "반응형" 구역에 모으고, 먼저 `:root` 토큰(여백·글자·헤더 높이)을 다시 정의해 해결한 뒤 남는 것만 개별 규칙으로 덮어쓴다. 다른 폭의 미디어쿼리를 새로 만들지 않는다. `prefers-reduced-motion`은 예외.
 - 휴대폰 폭에서는 화면 고정(pin)·스냅 모션을 끈다(`motion/config.js`의 `staticMotion()`). 고정형 컴포넌트의 정지 상태 CSS는 `@media (prefers-reduced-motion: reduce), (max-width:767px)`로 함께 쓴다.
+- 관리자 화면(.adm-*, 담당자 PC 전용)은 예외(2026-11-24 사용자 요청): 사이트 브랜드와 별개인 일반 업무용 스타일 — :root의 --adm-* 토큰(회색 바탕·흰 카드·파란 주요 버튼·색 상태 배지)만 쓰고, 작은 모서리(--adm-radius)·옅은 그림자(--adm-shadow)를 허용한다. 사이트 화면에는 --adm-* 토큰을 쓰지 않는다.

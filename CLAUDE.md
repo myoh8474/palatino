@@ -5,7 +5,7 @@
 - 팔라티노 멤버스 소개 사이트를 실제 서비스로 개발하고 운영 가능한 품질로 완성한다.
 - 이미 구현된 화면과 기능은 출발점이다. 유지보수에 한정하지 말고, 사용자 요구와 합의된 범위에 따라 필요한 기능을 구현한다.
 - 기술 구성: Next.js 16 App Router, React 19, JavaScript. 스타일은 `app/globals.css`, 모션은 GSAP/ScrollTrigger와 Lenis를 사용한다.
-- 명령: `npm run dev`, `npm run build`, `npm run lint`, `npm run build:static`(회사 윈도우 서버용 HTML 내보내기 → `out/`, 안내는 `docs/deploy-iis.md`).
+- 명령: `npm run dev`, `npm run build`, `npm run lint`, `npm run build:static`(회사 윈도우 서버용 HTML 내보내기 + `/api` PHP → `out/`, 안내는 `docs/deploy-iis.md`), `npm run build:admin`(담당자 PC용 관리자 화면 → `dist/palatino-admin/`), `npm run dev:admin`.
 
 ## 주요 경로
 
@@ -15,7 +15,8 @@
 - `/partners/premium-institute`, `/partners/topbrand` 주최·주관 기관
 - `/benefit/corporate`, `/benefit/individual` 멤버스 혜택
 - `/members/intro`, `/members/[slug]` 기업멤버 목록·상세
-- `/members/news`, `/members/news/[slug]` 멤버스 소식 목록·상세
+- `/members/news`, `/members/news/view/?id=글번호` 멤버스 소식 목록·상세
+- `/admin` 관리자 화면 (신청서·공지·계정·활동 기록) — 공개 사이트에는 없고 담당자 PC에서만 실행
 - `/apply` 멤버스 신청
 
 메뉴 설정은 `app/config/nav.js`, 콘텐츠 데이터는 `app/data/`에서 관리한다. 공통 UI와 동작은 `app/components/` 및 `app/components/motion/`의 구현을 우선 살핀다.
@@ -50,8 +51,11 @@
 
 ## 서비스 기능과 현재 구현 범위
 
-- 신청·문의 화면은 `/api/apply-corporate`, `/api/apply-individual`, `/api/inquiry`에 요청을 보내며 입력 검증을 수행한다.
-- 현재 API는 접수 데이터를 서버 로그에 기록한다. 영속 저장소나 외부 알림과 연결되어 있지 않으므로 실제 접수 보관·알림 기능으로 간주하지 않는다.
+- (2026-11-24) 데이터는 회사 서버(IIS)의 MySQL에 두고, 같은 도메인의 데이터 창구 `/api`(PHP, 코드 `server/api/`)를 거쳐 읽고 쓴다. 사이트는 정적 HTML로 내보내므로 Next.js 서버 기능(API 라우트, 서버 컴포넌트에서 DB 읽기)을 새로 만들지 않는다. 브라우저 코드는 `lib/api.js`(공개)·`lib/adminApi.js`(관리자)로만 부른다. DB 변경은 `server/sql/`에 번호 붙인 SQL로 남긴다. PHP는 7.2 이상에서 돌도록 PHP 8 전용 문법을 쓰지 않는다. 서버 설치 안내는 `docs/server-setup.md`. (2026-11-20의 Supabase 구성은 폐기 — `supabase/migrations/`는 기록용)
+- 관리자 화면은 공개 사이트에 넣지 않는다. 관리자 페이지 파일은 `app/admin/**/*.admin.js`로 두며 관리자 빌드(`ADMIN_BUILD=1`)에서만 페이지가 된다. 관리자 요청은 POST form-data + `token` 칸(사전 확인 요청 없음), 서버는 항상 HTTP 200 + `{ok, error, code}`로 답한다.
+- 사용 중인 신청 폼(`/apply`의 ApplyTabs, 푸터 FooterInquiry)은 `lib/applications.js`의 `submitApplication()` → `/api/submit.php`로 저장한다. 관리자 운영 안내는 `docs/admin.md`.
+- `app/api/*`(*.server.js, Next.js 라우트 — 회사 서버의 PHP `/api`와 다름)와 CorporateApplyForm·IndividualJoinForm·InquiryForm은 이전 구조로 현재 화면에서 쓰지 않는다. 신청 알림 메일은 아직 없다.
+- 개인정보 동의 문구·보유 기간은 [확정 필요]. 확정 전에는 실제 접수 운영을 시작한 것처럼 안내하지 않는다.
 - 작업할 기능의 완료 조건과 운영상 요구사항을 분명히 하고, 외부 서비스 연동이나 데이터 보관 방식을 임의로 선택하지 않는다. 정책 선택이 필요하면 사용자에게 확인한다.
 
 ## 개발·검증 원칙

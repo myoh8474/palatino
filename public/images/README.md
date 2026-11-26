@@ -14,8 +14,9 @@
 ## 브랜드 (`brand/`)
 | 파일 | 용도 | 크기 |
 |---|---|---|
-| brand/logo.png | 헤더 로고 (밝은 바탕, 검은 글씨) — 원본 `img/originals/brand/logo.png` | 526×160 (표시 높이 40px) |
-| brand/logo-white.png | 히어로 위 투명 헤더·전체메뉴·푸터 로고 (어두운 바탕, 글씨만 흰색으로 변환) | 526×160 |
+| brand/logo.png | 헤더 로고 (밝은 바탕: 검은 엠블럼·PALATINO + 골드 MEMBERS, 2026-11-26 새 로고) — 원본 `img/originals/brand/logo.png`(1782×496, 투명 배경), 여백을 잘라 높이 240px로 줄임. 이전 로고 원본 `img/originals/brand/logo_old-2026-10.png` | 1000×240 (표시 높이 PC 52px · 휴대폰 40px) |
+| brand/logo-white.png | 히어로 위 투명 헤더·전체메뉴·푸터 로고 (어두운 바탕: 검은 부분 → 흰색, 골드 MEMBERS → 밝은 골드 --accent-light #D4B27C, logo.png에서 변환) | 1000×240 |
+| brand/og.jpg | 카카오톡·SNS 공유 미리보기 (브라운 바탕 + 흰 로고, `node scripts/make-seo-images.cjs`로 생성 — 탭 아이콘 `app/icon.png`·`app/favicon.ico`·`app/apple-icon.png`도 같은 스크립트) | 1200×630 |
 | brand/emblem.png | 엠블럼 (PALATINO MEMBERS · 왕관 기둥) — 원본 `img/originals/brand/emblem.png` | 600×801 |
 
 ## 메인 (`/`)

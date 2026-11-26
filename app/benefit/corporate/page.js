@@ -1,6 +1,7 @@
 import BenefitPage from "../../components/BenefitPage";
+import { pageMeta } from "../../config/seo";
 
-export const metadata = { title: "기업멤버 혜택 | 팔라티노 멤버스" };
+export const metadata = pageMeta({ title: "기업멤버 혜택 | 팔라티노 멤버스", description: "선정은 끝이 아니라, 증명의 시작입니다. 선정서와 상패, 합동 선정식과 보도자료, 대한민국 탑브랜드협회 회원사 자격, 팔라티노 멤버스 인증마크 사용 등 기업멤버 혜택을 소개합니다.", path: "/benefit/corporate/" });
 
 // 본문 desc는 2026-10-26 기획 시안 문구(\n은 줄바꿈). 약속 범위는 사업개념 v2 기본 혜택과 같음
 const BENEFITS = [

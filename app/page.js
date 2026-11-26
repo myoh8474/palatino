@@ -9,10 +9,9 @@ import SplitShowcase from "./components/motion/SplitShowcase";
 import ScrollRevealCopy from "./components/motion/ScrollRevealCopy";
 import BgTabs from "./components/motion/BgTabs";
 import { CRITERIA } from "./data/criteria";
+import { pageMeta } from "./config/seo";
 
-export const metadata = {
-  title: "팔라티노 멤버스",
-};
+export const metadata = pageMeta({ title: "팔라티노 멤버스", path: "/" });
 
 // sec4 — 멤버스 혜택. 멤버스 홈페이지는 기업회원 전용 — 클럽 혜택 카드는 팔라티노 플랫폼 링크로 바꿈 (2026-10-19 피드백)
 // lead·desc는 2026-10-26 기획 피드백 문구. desc의 {중괄호}는 강조 글자

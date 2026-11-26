@@ -4,8 +4,9 @@ import Media from "../../components/Media";
 import WidenImage from "../../components/motion/WidenImage";
 import ImageMarquee from "../../components/motion/ImageMarquee";
 import PinnedEssay from "../../components/motion/PinnedEssay";
+import { pageMeta } from "../../config/seo";
 
-export const metadata = { title: "한국 프리미엄브랜드 진흥원 | 팔라티노 멤버스" };
+export const metadata = pageMeta({ title: "한국 프리미엄브랜드 진흥원 | 팔라티노 멤버스", description: "한국 프리미엄브랜드 진흥원은 팔라티노 멤버스의 선정 기준을 만들고, 그 기준으로 심사하며, 선정 이후의 활동까지 책임집니다.", path: "/partners/premium-institute/" });
 
 // 특징 설명 d는 2026-10-19 피드백 문구
 const FEATURES = [

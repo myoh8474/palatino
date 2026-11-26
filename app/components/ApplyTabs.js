@@ -3,13 +3,15 @@
 // 개인회원(클럽) 가입은 이 사이트에서 받지 않고 팔라티노 플랫폼으로 보낸다.
 // 순서(2026-10-26 사용자 지정): PC 타이틀 → 심사 절차 → 입력폼 → 제출 자료·약속, 휴대폰은 이탈을 줄이려 입력폼을 절차보다 위로(CSS order).
 // 폼은 표준 형태(라벨 위·입력칸 아래, 이메일 한 칸, 동의는 제출 버튼 바로 위). 2026-10-26: 브랜드명·업종 칸 추가, 버튼 "신청하기",
-// "온라인 접수는 준비 중입니다." 안내 삭제 — 접수 연결 전이라 버튼은 여전히 비활성.
+// "온라인 접수는 준비 중입니다." 안내 삭제.
+// 2026-11-20: 접수 연결 — 첨부 파일은 Supabase 비공개 저장소, 신청 내용은 applications 표에 저장되고 관리자(/admin)에서 본다.
 
 import { useId, useState } from "react";
 import Link from "next/link";
 import { CERT_PROCESS } from "../data/process";
 import { CATEGORIES } from "../data/brands";
 import Media from "./Media";
+import { submitApplication } from "@/lib/applications";
 
 // 기업 심사 절차는 인증개요와 같은 데이터를 쓴다 (app/data/process.js)
 const CORP_STEPS = CERT_PROCESS.map((s, i) => ({ n: `0${i + 1}`, ...s }));
@@ -31,7 +33,7 @@ const CUSTOM = "직접입력";
 const ETC = "기타";
 
 // 업종: 기업멤버 소개와 같은 분류(app/data/brands.js)에서 선택, "기타"면 직접 입력 (2026-10-26 사용자 요청)
-// 첨부 서류 — 화면 구성만 (2026-10-26). 실제 업로드·보관 방식이 정해지기 전이라 파일은 브라우저에서 이름·크기만 확인하고 어디에도 보내지 않는다.
+// 첨부 서류 — 신청하기를 누르면 비공개 저장소(application-files)에 올라간다. 관리자만 내려받을 수 있다.
 const MAX_MB = 10;
 const ATTACHMENTS = [
   { key: "bizLicense", label: "사업자등록증 사본", accept: ".pdf,.jpg,.jpeg,.png", hint: "PDF · JPG · PNG" },
@@ -77,6 +79,54 @@ export default function ApplyTabs() {
   const [files, setFiles] = useState({}); // { key: File }
   const [fileErrors, setFileErrors] = useState({});
   const [fileResetKey, setFileResetKey] = useState(0); // 취소하기 때 파일 입력을 비우기 위해 다시 그림
+  const [status, setStatus] = useState("idle"); // idle | submitting | success | error
+  const [submitError, setSubmitError] = useState("");
+  const [website, setWebsite] = useState(""); // 숨김 칸 — 사람은 비워 두고 자동 입력 프로그램만 채운다
+
+  function resetAll() {
+    setForm(initial);
+    setAgreed(false);
+    setPrivacyOpen(false);
+    setFiles({});
+    setFileErrors({});
+    setFileResetKey((n) => n + 1);
+    setSubmitError("");
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const missingFile = ATTACHMENTS.find((att) => !files[att.key]);
+    if (missingFile) {
+      setFileErrors((m) => ({ ...m, [missingFile.key]: `${missingFile.label}을(를) 첨부해 주세요.` }));
+      return;
+    }
+    const domain = form.emailDomain === CUSTOM ? form.emailCustom : form.emailDomain;
+    setStatus("submitting");
+    setSubmitError("");
+    try {
+      await submitApplication(
+        "corporate",
+        {
+          company: form.company,
+          brand: form.brand,
+          industry: form.industry === ETC ? `${ETC}: ${form.industryEtc}` : form.industry,
+          name: form.name,
+          dept: form.dept,
+          position: form.position,
+          phone: form.phone,
+          email: `${form.emailId}@${domain}`,
+          message: form.message,
+          website,
+        },
+        ATTACHMENTS.map((att) => ({ key: att.key, label: att.label, file: files[att.key] }))
+      );
+      resetAll();
+      setStatus("success");
+    } catch (err) {
+      setStatus("error");
+      setSubmitError(err.message);
+    }
+  }
 
   const pickFile = (key) => (file, input) => {
     if (file && file.size > MAX_MB * 1024 * 1024) {
@@ -141,9 +191,16 @@ export default function ApplyTabs() {
           </div>
         </div>
       </div>
-      {/* 접수 연결 전: 저장·알림 방식이 정해지지 않아 제출을 막아 둔다 (CLAUDE.md 서비스 기능 기준) */}
-      <form className="apply-form" onSubmit={e => e.preventDefault()}>
+      {status === "success" ? (
+        <div className="apply-form apply-done" role="status">
+          <h3 className="apply-form-title">신청이 접수되었습니다</h3>
+          <p>보내 주신 내용과 서류를 검토한 뒤, 입력하신 연락처로 안내드리겠습니다.</p>
+          <button type="button" className="apply-cancel" onClick={() => setStatus("idle")}>새 신청서 작성하기</button>
+        </div>
+      ) : (
+      <form className="apply-form" onSubmit={handleSubmit}>
         <h3 className="apply-form-title">기업 심사 요청</h3>
+        <input className="hp-field" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={website} onChange={(e) => setWebsite(e.target.value)} />
 
         <div className="apply-fields">
           <div className="apply-field">
@@ -240,8 +297,8 @@ export default function ApplyTabs() {
               </thead>
               <tbody>
                 <tr>
-                  <td>이름, 연락처, 이메일, 회사명, 문의 내용</td>
-                  <td>문의 접수 및 답변 제공</td>
+                  <td>회사명, 브랜드명, 업종, 담당자 이름·부서·직책, 연락처, 이메일, 신청 내용, 첨부 서류</td>
+                  <td>기업 심사 신청 접수 및 결과 안내</td>
                   <td>[확정 필요: 보유 기간]</td>
                 </tr>
               </tbody>
@@ -250,27 +307,19 @@ export default function ApplyTabs() {
           </div>
         )}
 
-        {/* 버튼 줄: 취소하기(입력 내용 비우기) · 신청하기(접수 연결 전 비활성) — 2026-10-26 사용자 요청으로 작게 */}
+        {status === "error" && <p className="form-error" role="alert">{submitError}</p>}
+
+        {/* 버튼 줄: 취소하기(입력 내용 비우기) · 신청하기 — 2026-10-26 사용자 요청으로 작게 */}
         <div className="apply-actions">
-          <button
-            type="button"
-            className="apply-cancel"
-            onClick={() => {
-              setForm(initial);
-              setAgreed(false);
-              setPrivacyOpen(false);
-              setFiles({});
-              setFileErrors({});
-              setFileResetKey((n) => n + 1);
-            }}
-          >
+          <button type="button" className="apply-cancel" onClick={resetAll} disabled={status === "submitting"}>
             취소하기
           </button>
-          <button type="submit" className="apply-submit" disabled>
-            신청하기
+          <button type="submit" className="apply-submit" disabled={status === "submitting"}>
+            {status === "submitting" ? "접수 중…" : "신청하기"}
           </button>
         </div>
       </form>
+      )}
 
       <aside className="apply-side" aria-label="신청 안내">
         <dl className="apply-notice">

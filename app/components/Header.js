@@ -29,24 +29,22 @@ export default function Header() {
     setNavHover(false);
   }
 
-  useEffect(() => {
-    // 서브페이지 인트로(.pinIntro)는 처음부터 어두운 사진이 화면을 채운다 (2026-10-28 고정 효과 제거)
-    setOverDark(!!document.querySelector(".sec1, .subVisual, .stackHero, .pinIntro"));
-  }, [pathname]);
-
+  // 화면 상태(스크롤 위치, 페이지 맨 위 어두운 비주얼 여부)를 읽어 헤더 모양을 맞춘다 — 페이지가 바뀔 때와 스크롤할 때
   useEffect(() => {
     let lastY = window.scrollY;
-    const onScroll = () => {
+    const syncWithPage = () => {
       const y = window.scrollY;
+      // 서브페이지 인트로(.pinIntro)는 처음부터 어두운 사진이 화면을 채운다 (2026-10-28 고정 효과 제거)
+      setOverDark(!!document.querySelector(".sec1, .subVisual, .stackHero, .pinIntro"));
       setScrolled(y > 40);
       // 서브페이지는 탭이 헤더 바로 아래에 붙어 있어 헤더를 숨기지 않는다
       setHidden(!document.querySelector(".subTab") && y > lastY && y > 200);
       lastY = y;
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    syncWithPage();
+    window.addEventListener("scroll", syncWithPage, { passive: true });
+    return () => window.removeEventListener("scroll", syncWithPage);
+  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -76,9 +74,9 @@ export default function Header() {
         <div className="header-inner">
           <Link className="brand" href="/" aria-label="팔라티노 멤버스 홈">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="brand-logo brand-logo-dark" src="/images/brand/logo.png" alt="" width="526" height="160" />
+            <img className="brand-logo brand-logo-dark" src="/images/brand/logo.png" alt="" width="1000" height="240" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="brand-logo brand-logo-light" src="/images/brand/logo-white.png" alt="" width="526" height="160" />
+            <img className="brand-logo brand-logo-light" src="/images/brand/logo-white.png" alt="" width="1000" height="240" />
           </Link>
           <nav className="gnb" onMouseEnter={() => setNavHover(true)} onFocus={() => setNavHover(true)}>
             {NAV_GROUPS.map((group) => (
@@ -112,7 +110,7 @@ export default function Header() {
           <div className="sitemap-top">
             <Link className="brand" href="/" tabIndex={menuOpen ? 0 : -1} aria-label="팔라티노 멤버스 홈">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="brand-logo" src="/images/brand/logo-white.png" alt="" width="526" height="160" />
+              <img className="brand-logo" src="/images/brand/logo-white.png" alt="" width="1000" height="240" />
             </Link>
             <button className="sitemap-close" type="button" aria-label="전체메뉴 닫기" tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)} />
           </div>

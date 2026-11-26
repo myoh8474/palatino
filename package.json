@@ -9,7 +9,9 @@
     "lint": "eslint",
     "images:png": "node scripts/convert-png.mjs",
     "build:static": "node scripts/build-static.mjs",
-    "preview:static": "node scripts/preview-static.cjs"
+    "preview:static": "node scripts/preview-static.cjs",
+    "build:admin": "node scripts/build-static.mjs admin",
+    "dev:admin": "node -e \"process.env.ADMIN_BUILD=1;require('child_process').spawn('npx next dev',{stdio:'inherit',shell:true})\""
   },
   "dependencies": {
     "@google/genai": "^2.29.1",

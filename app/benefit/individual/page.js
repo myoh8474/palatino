@@ -1,10 +1,11 @@
 import BenefitPage from "../../components/BenefitPage";
 import { PLATFORM_URL } from "../../config/links";
+import { pageMeta } from "../../config/seo";
 
 // 메뉴 "클럽 혜택" → "팔라티노 플랫폼" (2026-10-19 피드백). URL은 그대로 둔다.
 // 개인회원 가입을 이 사이트에서 받지 않고, 플랫폼으로 가는 길과 기업에게 플랫폼의 가치를 함께 보여 준다.
 // 문구는 피드백 예시 그대로. 플랫폼 주소 안내 문구(note)는 2026-10-21 사용자 요청으로 삭제 — 주소가 정해지면 링크로 다시 넣는다.
-export const metadata = { title: "팔라티노 플랫폼 | 팔라티노 멤버스" };
+export const metadata = pageMeta({ title: "팔라티노 플랫폼 | 팔라티노 멤버스", description: "팔라티노 플랫폼은 엄격한 심사를 통과한 업종별 탑브랜드를 클럽회원에게 소개하고, 클럽회원은 나와 가족을 위한 현명한 선택을 발견하는 공간입니다.", path: "/benefit/individual/" });
 
 const BENEFITS = [
   {

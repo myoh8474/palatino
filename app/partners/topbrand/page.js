@@ -2,9 +2,10 @@ import SubIntro from "../../components/SubIntro";
 import SubSec from "../../components/SubSec";
 import Reveal from "../../components/Reveal";
 import Media from "../../components/Media";
+import { pageMeta } from "../../config/seo";
 
 // 2026-10-26 기획 피드백: 기관명 "대한민국 탑브랜드협회", 상단에 "주최" 표시, "K브랜드" → "K-브랜드"
-export const metadata = { title: "대한민국 탑브랜드협회 | 팔라티노 멤버스" };
+export const metadata = pageMeta({ title: "대한민국 탑브랜드협회 | 팔라티노 멤버스", description: "탑브랜드 기업 대표들의 모임이자 팔라티노 멤버스 프로젝트의 주최 조직입니다.", path: "/partners/topbrand/" });
 
 const FEATURES = [
   { img: "프로젝트 주최", t: "K-브랜드 결집의 취지를 제시하는 주최 조직", d: "개별 기업의 경쟁이 아닌, K-브랜드 전체의 신뢰를 높이는 방향을 이끕니다." },
