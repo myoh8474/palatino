@@ -47,3 +47,10 @@ next-env.d.ts
 
 # 로컬 시험 환경 실행 파일 (개인 PC 전용)
 /시험 서버 켜기.bat
+
+# 서버 FTP 접속 정보 (비밀번호 포함 — 저장소에 올리지 않음)
+/.vscode/sftp.json
+
+# 로컬 AI 스킬 파일 (개인 PC 전용)
+/.agents/
+/skills-lock.json

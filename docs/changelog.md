@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-27 — 메인 히어로 이미지 교체
+
+- `public/images/main/01_hero.jpg`를 대리석 갤러리 사진으로 교체(2200×1760, 약 630KB, 원본 `img/originals/main/01_hero_gallery.jpg` 보관). 코드 변경 없음, `public/images/README.md` 갱신
+- 사진 사용 권한·출처는 [확정 필요]
+
 ## 2026-11-26 — 검색엔진·공유 설정(SEO) · 새 로고
 
 - 공통 설정 `app/config/seo.js`: 대표 주소 https://www.palatinomembers.kr(canonical), 사이트 이름, 기본 설명(기존 확정 문구), 공유 미리보기 이미지, 사이트 지도 페이지 목록, 네이버·구글 사이트 소유 확인 코드 칸(비어 있으면 태그 없음)
