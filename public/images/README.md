@@ -22,7 +22,7 @@
 ## 메인 (`/`)
 | 파일 | 용도 | 비율 | 권장 크기 |
 |---|---|---|---|
-| main/01_hero.jpg (+ .mp4) | 히어로 메인 비주얼 (2026-11-27 교체: 원본 `img/originals/main/01_hero_gallery.jpg` 2500×2000 대리석 갤러리 → 2200×1760 최적화. 가로 화면에서는 위아래가 잘림. [확정 필요: 이 사진의 사용 권한·출처] `.png`는 불러오지 않으니 `.jpg`로 넣을 것) | 16:9 이상 | 2560×1086 |
+| main/01_hero.jpg (+ .mp4) | 히어로 메인 비주얼 (2026-11-30 교체: 해 질 녘 유리 외벽 건물을 올려다본 사진, 원본 `img/originals/main/01_hero_building.jpg` 6000×3360 → 2560×1434 최적화. 화면 비율에 따라 위아래 또는 좌우가 잘림. 이전 대리석 갤러리 원본 `01_hero_gallery.jpg` 보관. [확정 필요: 이 사진의 사용 권한·출처] `.png`는 불러오지 않으니 `.jpg`로 넣을 것) | 16:9 이상 | 2560×1086 |
 | main/02_about-bg.jpg | 팔라티노 멤버스란? 배경 — 연한 베이지 바탕의 흰 물결 선 (사용자 제공, 원본 `img/originals/main/02_about-bg_wave.jpg` 1000×707. 위 왼쪽의 샘플 제목·로고는 잘라냄, 원본이 작아 확대 시 선이 깨져 흐림 처리. 출처: [확정 필요: 출처·라이선스 — 스톡 미리보기 이미지로 보임]) | 16:9 | 1920×1080 |
 | main/03_brand-band.jpg | (현재 미사용) 이전 팔라티노 멤버스란? 배경 — 어두운 갤러리의 업종별 오브제 (AI 생성(Gemini), 원본 `img/originals/main/03_brand-band_gallery.png`) | 16:9 | 1920×1080 |
 | main/04_member-1.jpg ~ 04_member-8.jpg | 기업회원 캐러셀 — 업종 이미지 (1~8 모두 AI 생성 업종 분위기 이미지(Gemini), 회원사 실제 이미지로 교체 예정. 원본 `img/originals/main/members/`. 높이는 화면 높이의 36%로 맞춰 잘림) | 1:1 | 840×840 |
@@ -42,17 +42,17 @@
 | visuals/about-intro.jpg | 팔라티노 소개 상단 비주얼 — 중후한 회의실 (13번 = 인증조직 심사위원회 카드와 같은 사진, 원본 `img/originals/2026-10-21/`, 사용자 제공 2026-10-21, 출처: [확정 필요: 출처·라이선스]) | 16:9 | 1920×1080 |
 | visuals/certification-overview.jpg | 인증개요 인트로 — 돋보기로 서류를 살펴보는 정장 차림 (메인 원칙 카드 1과 같은 사진) | 1920×1080 |
 | visuals/certification-organization.jpg | 인증조직 페이지 전용 인트로 (`SubIntro image` 속성, 원본 `img/certification_organization.jpg` 중앙 크롭, 출처: [확정 필요: 출처·라이선스]) | 1920×1080 |
-| visuals/partners-premium-institute.jpg | 주최·주관 (한국프리미엄브랜드진흥원 인트로) | 1920×720 |
-| visuals/partners-topbrand.jpg | 탑브랜드협회 페이지 전용 인트로 (`SubIntro image` 속성) — 나무 블록 BRAND 글자, 흐린 배경 (원본 `img/originals/visuals/partners-topbrand_src.jpg`, 출처: [확정 필요: 출처·라이선스]) | 1920×1080 |
-| visuals/partners-international-management.jpg | 한국경제인협회 국제경영원 상단 비주얼 — 빛 드는 빈 복도 (4번, 사용자 제공 2026-10-21 사진 중 임시 배정, 원본 `img/originals/2026-10-21/`, 출처: [확정 필요: 출처·라이선스]) | 16:9 | 1920×1080 |
+| visuals/partners-premium-institute.jpg | 한국프리미엄브랜드진흥원 상단 비주얼 — 회의 테이블과 검은 의자들, 흐린 배경 (2026-11-30 교체, 사용자 제공, 원본 `img/originals/visuals/partners-premium-institute_meeting-chairs.jpg` 7799×4387, 출처: [확정 필요: 출처·라이선스]) | 1920×1080 |
+| visuals/partners-topbrand.jpg | 탑브랜드협회 페이지 전용 인트로 (`SubIntro image` 속성) — 흰 콘크리트 아트리움, 곡선 난간과 간접 조명 (2026-11-30 교체, 사용자 제공, 원본 `img/originals/visuals/partners-topbrand_white-atrium.jpg` 5756×3837, 출처: [확정 필요: 출처·라이선스]. 이전 원본 `partners-topbrand_src.jpg` 보관) | 1920×1080 |
+| visuals/partners-international-management.jpg | 한국경제인협회 국제경영원 상단 비주얼 — 저녁 무렵 불 켜진 사무실 건물 외벽 (2026-11-30 교체. 촬영 Davide Cantelli, **CC0**(Unsplash 2016년 게시분, 출처 표기 의무 없음), 위키미디어 공용 https://commons.wikimedia.org/wiki/File:Warm_light_in_office_building_(Unsplash).jpg , 원본 `img/originals/visuals/partners-international-management_warm-light-office.jpg`) | 16:9 | 1920×1080 |
 | partners/international-management/02_about.jpg | 국제경영원 기관 소개 배너 — 전구를 둘러싼 나무 인형들 (51번, 2026-10-26 사용자 제공, 사용자 제공 2026-10-21 사진 중 임시 배정, 원본 `img/originals/2026-10-21/`, 출처: [확정 필요: 출처·라이선스]) | 21:9 | 2100×900 |
 | partners/international-management/03_feature-1~3.jpg | 국제경영원 주요 특징 카드 — 1 태블릿에 펜으로 쓰는 손(17번) · 2 햇살 드는 책상(6번) · 3 액자 갤러리(12번, AI 표시 잘라냄). 사용자 제공 2026-10-21 사진 중 임시 배정, 원본 `img/originals/2026-10-21/`, 출처: [확정 필요: 출처·라이선스] | 4:3 | 1200×900 |
 | partners/international-management/04_activity-1~3.jpg | 국제경영원 주요 활동 카드 — 1 금색 트로피(10번, WINNER 명판 잘라냄) · 2 서류에 서명하는 손(9번) · 3 라운지(7번). 사용자 제공 2026-10-21 사진 중 임시 배정, 원본 `img/originals/2026-10-21/`, 출처: [확정 필요: 출처·라이선스] | 4:3 | 1200×900 |
-| visuals/benefit-corporate.jpg | 멤버스 혜택 | 1920×720 |
+| visuals/benefit-corporate.jpg | 기업멤버 혜택 상단 비주얼 (`heroSrc`) — 정장 차림으로 금색 인장 문서에 서명하는 손 (2026-11-30 교체, 사용자 제공, AI 생성으로 보임 — 왼쪽 아래 폴더의 'BUSINESS AGREEMENT' 글자·문서 글자는 실제 문구 아님. 원본 `img/originals/visuals/benefit-corporate_signing.jpg` 1536×1024 → 1920×1080 확대(약간 흐릴 수 있음), 출처: [확정 필요: 출처·라이선스]) | 1920×1080 |
 | visuals/benefit-platform.jpg | 팔라티노 플랫폼 상단 비주얼 — 조명 비친 라운지 (7번, 원본 `img/originals/2026-10-21/`, 사용자 제공 2026-10-21, 출처: [확정 필요: 출처·라이선스]) | 16:9 | 1920×1080 |
 | visuals/members-intro.jpg | 기업멤버 소개 — PALATINO MEMBERS 액자가 걸린 갤러리. 오른쪽 아래 AI 생성 표시는 잘라냄. 액자 속 로고는 시안 — 실제 엠블럼과 다르면 교체 (12번, 원본 `img/originals/2026-10-21/`, 사용자 제공 2026-10-21, 출처: [확정 필요: 출처·라이선스]) | 16:9 | 1920×1080 |
 | visuals/members-news.jpg | 멤버스 소식 | 1920×720 |
-| visuals/apply.jpg | 멤버스 신청 | 1920×720 |
+| visuals/apply.jpg | 기업 심사 요청(/apply) 상단 비주얼 — 정장 차림으로 서류에 펜을 대는 손, 흰 책상 (2026-11-30 교체, 사용자 제공, 원본 `img/originals/visuals/apply_document-writing.jpg` 6016×4016, 출처: [확정 필요: 출처·라이선스]). 같은 날 잠시 넣었던 계단·도시 일출 이미지(현재 미사용)는 원본 `img/originals/visuals/apply_stairs-skyline.jpg`로 보관 | 1920×1080 |
 
 ## 서브 배너 (하위 메뉴별, 페이지 제목 아래 가로 띠)
 | 파일 | 페이지 | 권장 크기 |
