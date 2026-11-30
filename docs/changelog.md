@@ -12,7 +12,8 @@
   - 국제경영원 `visuals/partners-international-management.jpg`: 저녁 무렵 불 켜진 사무실 외벽(Davide Cantelli)
   - 프리미엄브랜드진흥원 `visuals/partners-premium-institute.jpg`: 처음엔 석조 대계단(CC0)으로 넣었다가 사용자 요청으로 사용자 제공 회의실 의자 사진으로 다시 교체(원본 `partners-premium-institute_meeting-chairs.jpg`, 출처 [확정 필요])
 - 기업멤버 혜택 상단 비주얼 `visuals/benefit-corporate.jpg`를 사용자 제공 서명 장면 사진으로 교체(원본 1536×1024 → 1920×1080 확대, `img/originals/visuals/benefit-corporate_signing.jpg`, 출처 [확정 필요])
-- 기업 심사 요청(/apply) 상단 비주얼 `visuals/apply.jpg`를 사용자 제공 서류 작성 사진으로 교체(원본 6016×4016 → 1920×1080, `img/originals/visuals/apply_document-writing.jpg`, 출처 [확정 필요]). 먼저 넣었던 계단·도시 일출 이미지는 원본만 보관(`apply_stairs-skyline.jpg`, 미사용)
+- 기업 심사 요청(/apply) 상단 비주얼 `visuals/apply.jpg`를 사용자 제공 서류 작성 사진으로 교체(원본 6016×4016 → 1920×1080, `img/originals/visuals/apply_document-writing.jpg`, 출처 [확정 필요]). 먼저 넣었던 계단·도시 일출 이미지는 멤버스 소식 상단 비주얼 `visuals/members-news.jpg`로 옮김(원본 이름 `members-news_stairs-skyline.jpg`로 변경, 출처 [확정 필요])
+- 팔라티노 소개 상단 비주얼 `visuals/about-intro.jpg`를 사용자 제공 석조 대계단 사진으로 교체(원본 `img/originals/visuals/about-intro_grand-staircase.jpg`). 루브르 다뤼 계단으로 보여 사용 권한 확인 필요 [확정 필요]
 - `public/images/README.md`에 촬영자·원본 링크·라이선스 기록. 각 기관이 공식 이미지를 제공·허락하면 그 이미지로 교체 예정
 
 ## 2026-11-30 — 메인 히어로 이미지 교체

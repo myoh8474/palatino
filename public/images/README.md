@@ -39,7 +39,7 @@
 ## 서브페이지 상단 비주얼 (메뉴 그룹별)
 | 파일 | 메뉴 | 권장 크기 |
 |---|---|---|
-| visuals/about-intro.jpg | 팔라티노 소개 상단 비주얼 — 중후한 회의실 (13번 = 인증조직 심사위원회 카드와 같은 사진, 원본 `img/originals/2026-10-21/`, 사용자 제공 2026-10-21, 출처: [확정 필요: 출처·라이선스]) | 16:9 | 1920×1080 |
+| visuals/about-intro.jpg | 팔라티노 소개 상단 비주얼 — 크림색 석조 아치와 둥근 천창, 대계단 위 날개 달린 조각상 (2026-11-30 교체, 사용자 제공, 원본 `img/originals/visuals/about-intro_grand-staircase.jpg` 1920×1080. 파리 루브르 박물관 다뤼 계단·사모트라케의 니케로 보임 — 전문 사진일 가능성이 높아 **사용 권한 확인 필수**, 출처: [확정 필요: 출처·라이선스]. 이전 회의실 사진은 `img/originals/2026-10-21/` 13번) | 16:9 | 1920×1080 |
 | visuals/certification-overview.jpg | 인증개요 인트로 — 돋보기로 서류를 살펴보는 정장 차림 (메인 원칙 카드 1과 같은 사진) | 1920×1080 |
 | visuals/certification-organization.jpg | 인증조직 페이지 전용 인트로 (`SubIntro image` 속성, 원본 `img/certification_organization.jpg` 중앙 크롭, 출처: [확정 필요: 출처·라이선스]) | 1920×1080 |
 | visuals/partners-premium-institute.jpg | 한국프리미엄브랜드진흥원 상단 비주얼 — 회의 테이블과 검은 의자들, 흐린 배경 (2026-11-30 교체, 사용자 제공, 원본 `img/originals/visuals/partners-premium-institute_meeting-chairs.jpg` 7799×4387, 출처: [확정 필요: 출처·라이선스]) | 1920×1080 |
@@ -51,8 +51,8 @@
 | visuals/benefit-corporate.jpg | 기업멤버 혜택 상단 비주얼 (`heroSrc`) — 정장 차림으로 금색 인장 문서에 서명하는 손 (2026-11-30 교체, 사용자 제공, AI 생성으로 보임 — 왼쪽 아래 폴더의 'BUSINESS AGREEMENT' 글자·문서 글자는 실제 문구 아님. 원본 `img/originals/visuals/benefit-corporate_signing.jpg` 1536×1024 → 1920×1080 확대(약간 흐릴 수 있음), 출처: [확정 필요: 출처·라이선스]) | 1920×1080 |
 | visuals/benefit-platform.jpg | 팔라티노 플랫폼 상단 비주얼 — 조명 비친 라운지 (7번, 원본 `img/originals/2026-10-21/`, 사용자 제공 2026-10-21, 출처: [확정 필요: 출처·라이선스]) | 16:9 | 1920×1080 |
 | visuals/members-intro.jpg | 기업멤버 소개 — PALATINO MEMBERS 액자가 걸린 갤러리. 오른쪽 아래 AI 생성 표시는 잘라냄. 액자 속 로고는 시안 — 실제 엠블럼과 다르면 교체 (12번, 원본 `img/originals/2026-10-21/`, 사용자 제공 2026-10-21, 출처: [확정 필요: 출처·라이선스]) | 16:9 | 1920×1080 |
-| visuals/members-news.jpg | 멤버스 소식 | 1920×720 |
-| visuals/apply.jpg | 기업 심사 요청(/apply) 상단 비주얼 — 정장 차림으로 서류에 펜을 대는 손, 흰 책상 (2026-11-30 교체, 사용자 제공, 원본 `img/originals/visuals/apply_document-writing.jpg` 6016×4016, 출처: [확정 필요: 출처·라이선스]). 같은 날 잠시 넣었던 계단·도시 일출 이미지(현재 미사용)는 원본 `img/originals/visuals/apply_stairs-skyline.jpg`로 보관 | 1920×1080 |
+| visuals/members-news.jpg | 멤버스 소식 상단 비주얼 — 해 뜨는 도시를 향한 넓은 계단 앞의 서류가방 든 뒷모습 (2026-11-30 교체, 사용자 제공, 3D 렌더 이미지로 보임. 원본 `img/originals/visuals/members-news_stairs-skyline.jpg` 8000×4000(2:1) → 16:9로 좌우를 잘라 1920×1080, 출처: [확정 필요: 출처·라이선스]) | 1920×1080 |
+| visuals/apply.jpg | 기업 심사 요청(/apply) 상단 비주얼 — 정장 차림으로 서류에 펜을 대는 손, 흰 책상 (2026-11-30 교체, 사용자 제공, 원본 `img/originals/visuals/apply_document-writing.jpg` 6016×4016, 출처: Pexels(받은 파일 이름 `pexels-kampus-8815849.jpg` — 촬영 Kampus Production으로 보임, Pexels 라이선스는 상업적 사용 가능·출처 표기 의무 없음. 원본 페이지 확인은 [확정 필요]) | 1920×1080 |
 
 ## 서브 배너 (하위 메뉴별, 페이지 제목 아래 가로 띠)
 | 파일 | 페이지 | 권장 크기 |
