@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+
+Host: https://www.palatinomembers.kr
+Sitemap: https://www.palatinomembers.kr/sitemap.xml
