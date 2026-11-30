@@ -1,3 +1,5 @@
+import { MALL_URL } from "./links";
+
 // Shared GNB / sub-page menu configuration.
 // Each top-level group's own href is always its first child's href,
 // so "click the top-level menu -> go to its first sub-menu page" holds by construction.
@@ -50,6 +52,9 @@ export const NAV_GROUPS = [
     ],
   },
 ];
+
+// GNB 오른쪽(기업 심사 요청 옆) 바깥 사이트 버튼 — 새 창으로 연다. 전체메뉴(휴대폰)에도 같은 링크가 나온다. (2026-11-30 사용자 요청)
+export const MALL_LINK = { label: "팔라티노몰 바로가기", href: MALL_URL };
 
 export function groupHref(group) {
   return group.children[0].href;

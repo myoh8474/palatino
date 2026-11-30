@@ -80,7 +80,7 @@ const PRINCIPLES = [
 const CHAIR = {
   role: "심사위원장",
   name: "권태신",
-  photo: "certification/organization/04_judge-chair",
+  photo: null, // 2026-11-30 사용자 요청: 사진·사진 자리 일단 뺌 (다시 넣을 때 "certification/organization/04_judge-chair")
   // 대표 경력 3줄 (2026-10-26 사용자 선택 시안)
   summary: ["전 전국경제인연합회 상근부회장", "전 국무총리실 실장", "전 경제협력개발기구(OECD) 대한민국 대표부 대사"],
   edu: [
@@ -110,10 +110,13 @@ const CHAIR = {
   ],
 };
 // 위원 1~4: 이름·학력·약력 확정 전 — 사진은 기존 임시 이미지
+// 2026-11-30 사용자 요청: 화면에는 위원장(권태신)만 보이고 위원 1~4는 숨김. 확정되면 hidden을 지우면 다시 보인다
 const JUDGES = [
   CHAIR,
-  ...[1, 2, 3, 4].map((n) => ({ role: "심사위원", name: "[확정 필요: 이름]", photo: `certification/organization/04_judge-${n}`, summary: [], edu: [], career: [] })),
-].map((j, i) => ({ ...j, role: i === 0 ? j.role : `${j.role} ${i}` }));
+  ...[1, 2, 3, 4].map((n) => ({ role: "심사위원", name: "", photo: `certification/organization/04_judge-${n}`, summary: [], edu: [], career: [], hidden: true })),
+]
+  .map((j, i) => ({ ...j, role: i === 0 ? j.role : `${j.role} ${i}` }))
+  .filter((j) => !j.hidden);
 
 
 export default function CertificationOrganizationPage() {
@@ -151,7 +154,6 @@ export default function CertificationOrganizationPage() {
               </div>
             </div>
           </div>
-          <p className="org2-note">[확정 필요: 조직 구성 — 임시안]</p>
         </Reveal>
       </SubSec>
 

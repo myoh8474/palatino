@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { MALL_URL } from "../config/links";
 
 const SITES = [
   { label: "한국프리미엄 진흥원", url: "https://www.kpbrand.kr/" },
   { label: "탑브랜드", url: "https://www.top-brand.kr/" },
-  { label: "팔라티노 쇼핑몰", url: null },
+  { label: "팔라티노몰", url: MALL_URL }, // 2026-11-30 링크 연결, 이름 "팔라티노 쇼핑몰" → "팔라티노몰" (사용자 요청)
 ];
 
 export default function FamilySiteDrop() {

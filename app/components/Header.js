@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { NAV_GROUPS, groupHref, isGroupActive, samePath } from "../config/nav";
+import { NAV_GROUPS, MALL_LINK, groupHref, isGroupActive, samePath } from "../config/nav";
 const GNB_ROWS = Math.max(...NAV_GROUPS.map((g) => g.children.length));
 
 // 헤더 상태
@@ -95,6 +95,9 @@ export default function Header() {
             ))}
           </nav>
           <div className="header-right">
+            <a className="header-mall" href={MALL_LINK.href} target="_blank" rel="noopener noreferrer">
+              {MALL_LINK.label}
+            </a>
             <button className="all-menu-btn" type="button" aria-label="전체메뉴" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
               {Array.from({ length: 9 }, (_, i) => (
                 <span key={i} />
@@ -126,6 +129,9 @@ export default function Header() {
               </div>
             ))}
           </div>
+          <a className="sitemap-mall" href={MALL_LINK.href} target="_blank" rel="noopener noreferrer" tabIndex={menuOpen ? 0 : -1}>
+            {MALL_LINK.label}
+          </a>
         </div>
       </div>
     </>

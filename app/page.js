@@ -10,6 +10,7 @@ import ScrollRevealCopy from "./components/motion/ScrollRevealCopy";
 import BgTabs from "./components/motion/BgTabs";
 import { CRITERIA } from "./data/criteria";
 import { pageMeta } from "./config/seo";
+import { PLATFORM_URL } from "./config/links";
 
 export const metadata = pageMeta({ title: "팔라티노 멤버스", path: "/" });
 
@@ -30,8 +31,9 @@ const BENEFITS = [
     title: "팔라티노 플랫폼",
     lead: "선정 이후, 고객을 만나는 곳.",
     desc: "국내 명품 브랜드를 찾는 고객이라면 {팔라티노} 플랫폼",
-    href: "/benefit/individual",
-    more: "팔라티노 플랫폼 바로가기", // 2026-10-28 사용자 요청 (라인 박스 버튼)
+    href: PLATFORM_URL, // 2026-11-30 사용자 요청: 팔라티노 플랫폼 사이트로 바로 연결(새 창)
+    external: true,
+    more: "팔라티노몰 바로가기", // 2026-10-28 라인 박스 버튼, 2026-11-30 문구 변경(사용자 요청)
     media: <Media src="main/05_benefit-club" label="팔라티노 플랫폼 배경" ratio="16:9" />,
   },
 ];

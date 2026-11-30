@@ -106,6 +106,10 @@
   .header-right{ display:flex; align-items:center; gap:22px; }
   .all-menu-btn{ display:grid; grid-template-columns:repeat(3,4px); gap:4px; padding:8px; margin-right:-8px; background:none; border:0; color:inherit; cursor:pointer; }
   .all-menu-btn span{ width:4px; height:4px; background:currentColor; border-radius:0; }
+  /* 팔라티노몰 바로가기 (2026-11-30) — GNB 오른쪽 작은 라인 버튼. 글자·선은 헤더 글자색(투명 헤더 위 흰색, 흰 배경 위 진한색) */
+  .header-mall{ display:inline-flex; align-items:center; height:36px; padding:0 12px; border:1px solid currentColor; font-size:var(--t-caption); font-weight:600; line-height:1; white-space:nowrap; color:inherit; transition:color .2s, border-color .2s; }
+  .header-mall:hover{ color:var(--accent); }
+  .site-header.on-hero:not(.is-solid) .header-mall:hover{ color:var(--accent-light); }  .sitemap-mall{ display:none; }
 
   /* 전체메뉴 (사이트맵 오버레이) */
   .sitemap{ position:fixed; inset:0; z-index:300; background:var(--bg-deep); color:var(--on-dark); opacity:0; visibility:hidden; transition:opacity .45s var(--ease-out), visibility .45s; overflow:auto; }
@@ -1675,6 +1679,9 @@
   .judgeRow{ border-bottom:1px solid var(--line); }
   .judgeRow-main{ display:grid; grid-template-columns:minmax(0,160px) minmax(0,1fr) auto; gap:40px; align-items:center; padding:32px 0; } /* 사진 240 → 160px (사용자 요청) */
   .judgeRow-main .photo{ width:100%; }
+  /* 사진 없는 줄 (2026-11-30) — 사진 칸을 빼고 글 · 약력 보기 두 칸. 태블릿·휴대폰도 같음 */
+  .judgeRow.no-photo .judgeRow-main{ grid-template-columns:minmax(0,1fr) auto; }
+  .judgeRow.no-photo .judgeToggle{ grid-column:auto; }
   .judgeRole{ margin:0 0 8px; font-size:var(--t-eyebrow); font-weight:600; color:var(--accent); }
   .judgeRow h4{ margin:0; font-size:var(--t-h2); font-weight:800; line-height:1.25; letter-spacing:-.02em; color:var(--text); }
   .judgeSum{ margin:16px 0 0; padding:0; list-style:none; }
@@ -1886,6 +1893,9 @@
     /* 전체메뉴 */
     .sitemap-list{ grid-template-columns:minmax(0,1fr); gap:32px; padding:24px 0 64px; }
     .sitemap-col h3{ margin-bottom:16px; padding-bottom:14px; }
+    /* 휴대폰: 헤더 폭이 좁아 팔라티노몰 버튼은 전체메뉴 아래로 */
+    .header-mall{ display:none; }
+    .sitemap-mall{ display:inline-flex; align-items:center; height:44px; padding:0 18px; margin-bottom:64px; border:1px solid currentColor; font-size:var(--t-caption); font-weight:600; color:var(--on-dark); }
 
     /* 메인 히어로 */
     .sec1{ height:100svh; min-height:560px; }

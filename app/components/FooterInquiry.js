@@ -24,7 +24,6 @@ const FIELDS = [
 export default function FooterInquiry() {
   const pathname = usePathname();
   const id = useId();
-  const [showPolicy, setShowPolicy] = useState(false);
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
   const [error, setError] = useState("");
   if (samePath(pathname, "/apply")) return null;
@@ -92,11 +91,8 @@ export default function FooterInquiry() {
             <input type="checkbox" name="agree" required />
             개인정보 수집 · 이용에 동의
           </label>
-          <button type="button" className="ftInquiry-more" aria-expanded={showPolicy} onClick={() => setShowPolicy((v) => !v)}>
-            자세히 보기
-          </button>
+          {/* "자세히 보기"(동의 문구 펼침)는 문구가 확정되지 않아 [확정 필요] 표시와 함께 뺌 (2026-11-30 사용자 요청). 문구가 정해지면 버튼·.ftInquiry-policy를 다시 넣는다 */}
         </div>
-        {showPolicy && <p className="ftInquiry-policy">[확정 필요: 개인정보 수집·이용 동의 문구 (수집 항목 · 목적 · 보유 기간)]</p>}
         {status === "error" && <p className="form-error is-dark" role="alert">{error}</p>}
         <button type="submit" className="ftInquiry-submit" disabled={status === "submitting"}>
           {status === "submitting" ? "접수 중…" : "접수하기"}

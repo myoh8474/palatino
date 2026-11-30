@@ -39,7 +39,7 @@
 ## 서브페이지 상단 비주얼 (메뉴 그룹별)
 | 파일 | 메뉴 | 권장 크기 |
 |---|---|---|
-| visuals/about-intro.jpg | 팔라티노 소개 상단 비주얼 — 크림색 석조 아치와 둥근 천창, 대계단 위 날개 달린 조각상 (2026-11-30 교체, 사용자 제공, 원본 `img/originals/visuals/about-intro_grand-staircase.jpg` 1920×1080. 파리 루브르 박물관 다뤼 계단·사모트라케의 니케로 보임 — 전문 사진일 가능성이 높아 **사용 권한 확인 필수**, 출처: [확정 필요: 출처·라이선스]. 이전 회의실 사진은 `img/originals/2026-10-21/` 13번) | 16:9 | 1920×1080 |
+| visuals/about-intro.jpg | 팔라티노 소개 상단 비주얼 — 크림색 석조 아치, 둥근 천창 세 개, 가운데 대계단과 양옆 계단·금색 손잡이 (2026-11-30 다시 교체, 사용자 제공, 원본 `img/originals/visuals/about-intro_arch-skylights.png` 2730×1536 → 가운데 2300×1294로 잘라 1920×1080. 원본 오른쪽 아래의 ✦ 표시(생성형 AI 이미지 표시로 보임)는 잘라서 뺌. 출처: [확정 필요: 생성 도구·사용 조건]. 이전 루브르 계단 사진은 `about-intro_grand-staircase.jpg`) | 16:9 | 1920×1080 |
 | visuals/certification-overview.jpg | 인증개요 인트로 — 돋보기로 서류를 살펴보는 정장 차림 (메인 원칙 카드 1과 같은 사진) | 1920×1080 |
 | visuals/certification-organization.jpg | 인증조직 페이지 전용 인트로 (`SubIntro image` 속성, 원본 `img/certification_organization.jpg` 중앙 크롭, 출처: [확정 필요: 출처·라이선스]) | 1920×1080 |
 | visuals/partners-premium-institute.jpg | 한국프리미엄브랜드진흥원 상단 비주얼 — 회의 테이블과 검은 의자들, 흐린 배경 (2026-11-30 교체, 사용자 제공, 원본 `img/originals/visuals/partners-premium-institute_meeting-chairs.jpg` 7799×4387, 출처: [확정 필요: 출처·라이선스]) | 1920×1080 |
@@ -87,7 +87,7 @@
 |---|---|---|---|
 | certification/organization/02_role-1~3.jpg | 조직별 역할 카드 상단 이미지 — 1 심사위원회: 중후한 회의실(11번, 원본 `img/originals/2026-10-21/`, 사용자 제공 2026-10-21, 출처: [확정 필요: 출처·라이선스]) · 2 심사팀 · 3 사무국(파일 없음, 자리만 있음) | 3:2 | 1200×800 |
 | certification/organization/principle-1~4.jpg | 운영 원칙(공정성·독립성·전문성·투명성) | 4:3 | 1200×900 |
-| certification/organization/04_judge-chair.jpg | 심사위원장(권태신) 프로필 사진 — 파일 없음, 자리만 (2026-10-26 추가). 본인 사진 확보 후 같은 이름으로 넣기 | 5:6 | 600×720 |
+| certification/organization/04_judge-chair.jpg | (2026-11-30부터 화면에서 뺌 — 사진 자리 없음, 다시 쓸 때 page.js의 photo에 연결) 심사위원장(권태신) 프로필 사진 — 파일 없음, 자리만 (2026-10-26 추가). 본인 사진 확보 후 같은 이름으로 넣기 | 5:6 | 600×720 |
 | certification/organization/04_judge-1~4.jpg | 심사위원 소개 프로필 사진. 현재 4장 모두 AI 생성 임시 인물 — 실제 위원 사진(본인 사용 동의 받은 사진)으로 교체 필수. 원본 `img/originals/certification/organization/` | 5:6 | 600×720 |
 
 ## 주최·주관

@@ -5,13 +5,24 @@ import Media from "../../components/Media";
 import { pageMeta } from "../../config/seo";
 
 // 한국경제인협회 국제경영원 — 주관 기관 (2026-10-26 사용자 요청으로 신설). 구성은 대한민국 탑브랜드협회 페이지와 같음.
-// 인트로는 시안 문구를 두 줄로 줄이고, 원문은 기관 소개에. 주요 특징·주요 활동은 [내용 필요]. 이미지는 사용자 제공 사진 중에서 임시 배정.
+// 인트로는 시안 문구를 두 줄로 줄이고, 원문은 기관 소개에. 주요 특징·주요 활동은 2026-11-30 임시 문구. 이미지는 사용자 제공 사진 중에서 임시 배정.
 export const metadata = pageMeta({ title: "한국경제인협회 국제경영원 | 팔라티노 멤버스", description: "한국경제인협회 국제경영원은 한경협 산하 경영·경제교육기관으로, 한국 프리미엄브랜드 진흥원과 함께 선정 기준을 만들고 심사합니다.", path: "/partners/international-management/" });
 
-const TBD = "[내용 필요]";
+// 주요 특징·주요 활동: 2026-11-30 임시 문구(사용자 요청) — 기관 소개(시안 원문)에 있는 사실만 풀어 씀. 기관 확인 후 교체.
+// 근거가 없는 항목은 화면에 [확정 필요]로 표시한다.
+const FEATURES_TITLE = "기업의 내일을 이끌 사람을 키웁니다";
+const FEATURES = [
+  { img: "경영·경제교육기관", t: "한경협 산하 경영·경제교육기관", d: "대한민국 대표 경제단체인 한경협(전경련)의 산하기관으로, 기업 현장에 필요한 경영·경제교육을 이어 갑니다." },
+  { img: "전문경영인 양성", t: "초일류 기업을 위한 전문경영인 양성", d: "초일류 기업이 필요로 하는 전문경영인을 길러, 기업 경영의 다음 단계를 준비합니다." },
+  { img: "핵심 인재 육성", t: "핵심역량을 갖춘 인재 육성", d: "핵심역량을 갖춘 인재를 양성해 한국경제(K-브랜드)의 도약을 선도합니다." },
+];
 
-const FEATURES = [1, 2, 3].map((n) => ({ img: `주요 특징 ${n}`, t: `${TBD} 주요 특징 ${n} 제목`, d: `${TBD} 주요 특징 ${n} 설명` }));
-const ACTIVITIES = [1, 2, 3].map((n) => ({ img: `주요 활동 ${n}`, t: `${TBD} 주요 활동 ${n} 제목`, d: `${TBD} 주요 활동 ${n} 설명` }));
+const ACTIVITIES_TITLE = "팔라티노 멤버스의 기준을 함께 세웁니다";
+const ACTIVITIES = [
+  { img: "선정 기준 수립", t: "팔라티노 멤버스 선정 기준 수립", d: "한국 프리미엄브랜드 진흥원과 함께 팔라티노 멤버스의 선정 기준을 만듭니다." },
+  { img: "기업 심사", t: "신청 기업 심사", d: "함께 만든 기준에 따라 신청 기업을 심사합니다." },
+  // 활동 03 "선정 기업 경영 교육 연계"는 근거가 없어 [확정 필요] 표시와 함께 뺌 (2026-11-30). 확인되면 다시 추가
+];
 
 export default function InternationalManagementPage() {
   return (
@@ -46,7 +57,7 @@ export default function InternationalManagementPage() {
         </div>
       </section>
 
-      <SubSec id="feature" center label="주요 특징" title={`${TBD} 주요 특징 제목`}>
+      <SubSec id="feature" center label="주요 특징" title={FEATURES_TITLE}>
         <Reveal stagger className="cardGrid">
           {FEATURES.map((f, i) => (
             <div className="card" key={f.t}>
@@ -59,7 +70,7 @@ export default function InternationalManagementPage() {
         </Reveal>
       </SubSec>
 
-      <SubSec id="activity" gray center label="주요 활동" title={`${TBD} 주요 활동 제목`}>
+      <SubSec id="activity" gray center label="주요 활동" title={ACTIVITIES_TITLE}>
         <Reveal stagger className="cardGrid">
           {ACTIVITIES.map((a, i) => (
             <div className="card" key={a.t}>

@@ -15,8 +15,8 @@ const ITEMS = INDUSTRIES.map((industry) => {
   return {
     industry,
     href: brand ? `/members/${getBrandSlug(brand)}` : "/members/intro",
-    name: brand?.name ?? "[확정 필요: 브랜드명]",
-    desc: "[확정 필요: 브랜드 한 줄 소개]",
+    name: brand?.name ?? "",
+    desc: "", // 브랜드 한 줄 소개 미정 — 비어 있으면 표시하지 않음 (2026-11-30 [확정 필요] 표시 삭제)
   };
 });
 
@@ -80,8 +80,8 @@ export default function MembersCarousel({ footerLink }) {
             />
             <div className="textArea">
               <p className="cat">{item.industry}</p>
-              <h6 className="contentTitle">{item.name}</h6>
-              <p className="contentText">{item.desc}</p>
+              {item.name && <h6 className="contentTitle">{item.name}</h6>}
+              {item.desc && <p className="contentText">{item.desc}</p>}
             </div>
           </Link>
         ))}
