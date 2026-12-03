@@ -54,3 +54,6 @@ next-env.d.ts
 # 로컬 AI 스킬 파일 (개인 PC 전용)
 /.agents/
 /skills-lock.json
+
+# 바뀐 파일만 배포할 때 모으는 폴더 (npm run deploy:diff)
+/deploy-changes/

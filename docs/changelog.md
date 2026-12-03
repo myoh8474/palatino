@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-03 — 바뀐 파일만 배포하는 도구
+
+- `scripts/deploy-diff.mjs` + `npm run deploy:diff`(바뀐·새 파일만 `deploy-changes/`로 모음), `deploy:mark`(배포 후 기록), `deploy:server-baseline`(실제 사이트와 비교해 기록 재생성). 기록 파일 `deploy/last-deployed.json`, `deploy-changes/`는 커밋 제외. 안내는 `docs/deploy-iis.md`
+- 첫 기록은 실제 사이트(11/30 빌드가 올라가 있음)에서 받아 만듦
+
+## 2026-12-03 — 푸터 패밀리 사이트에서 탑브랜드 삭제
+
+- 푸터 패밀리 사이트 목록에서 "탑브랜드"(https://www.top-brand.kr/) 항목 삭제(사용자 요청). 남은 항목: 한국프리미엄 진흥원, 팔라티노몰
+
 ## 2026-11-30 — 화면의 [확정 필요] 표시 전부 삭제
 
 - 사용자 요청으로 사이트 화면에 보이던 [확정 필요] 표시를 모두 지움(코드 주석·문서의 표시는 그대로). 빌드한 HTML에서 남은 표시 없음 확인

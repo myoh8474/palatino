@@ -11,7 +11,10 @@
     "build:static": "node scripts/build-static.mjs",
     "preview:static": "node scripts/preview-static.cjs",
     "build:admin": "node scripts/build-static.mjs admin",
-    "dev:admin": "node -e \"process.env.ADMIN_BUILD=1;require('child_process').spawn('npx next dev',{stdio:'inherit',shell:true})\""
+    "dev:admin": "node -e \"process.env.ADMIN_BUILD=1;require('child_process').spawn('npx next dev',{stdio:'inherit',shell:true})\"",
+    "deploy:diff": "node scripts/deploy-diff.mjs",
+    "deploy:mark": "node scripts/deploy-diff.mjs mark",
+    "deploy:server-baseline": "node scripts/deploy-diff.mjs server-baseline"
   },
   "dependencies": {
     "@google/genai": "^2.29.1",
