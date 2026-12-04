@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-04 — 데이터 저장을 Supabase로 다시 (회사 서버 PHP 불가)
+
+- 회사 서버(윈도우 IIS)에서 PHP 운영이 어렵다는 답을 받아, 사이트 HTML은 회사 서버 그대로 두고 데이터만 Supabase 프로젝트 `palatino-members`(서울 리전, 무료 요금제)에 두기로 함(사용자 결정). 접수가 늘면 PHP 호스팅으로 옮길 예정 — PHP 버전(`server/`)은 보관
+- `lib/supabase.js` 추가(주소·공개 키), `lib/news.js`·`lib/applications.js`·`lib/api.js`(mediaUrl) Supabase로 교체. 신청 첨부는 비공개 저장소 `application-files`에 올린 뒤 DB 함수 `submit_application()`이 입력값·도배 방지·첨부 확인 후 저장
+- `lib/adminApi.js`: 관리자 화면 코드가 바뀌지 않도록 예전 `adminCall(endpoint, action, fields)` 이름·응답 모양 그대로 Supabase 요청으로 바꿈. 30분 미사용·12시간 자동 로그아웃(브라우저 저장), 활동 기록은 DB 함수 `log_action()`
+- 관리자 계정 만들기·사용 중지·비밀번호 재설정·첫 관리자 만들기: Edge Function `supabase/functions/admin-accounts`(서비스 키는 함수 안에만, 설치 열쇠는 비밀 값 `SETUP_KEY`)
+- DB 변경 `supabase/migrations/20261204000001_admin_v2.sql`: 관리자 로그인 계정 연결·사용 중지·마지막 로그인, 활동 기록 표, 같은 접속지 10분 10건 제한, 첨부가 실제로 올라온 파일인지 확인, 첫 관리자 여부 확인, 11/20 시험용 관리자 줄 정리
+- 빌드: `out/api`(PHP)를 더 넣지 않음, 관리자 묶음 `admin-config.json`은 사이트 주소만. `@supabase/supabase-js` 다시 설치
+- 달라지는 점: 로그인 5회 실패 15분 잠금 → Supabase 기본 시도 횟수 제한, 로그인 실패는 활동 기록에 남지 않음
+- 문서: CLAUDE.md 데이터 항목, `docs/admin.md`(구성·무료 요금제 주의·PHP 버전 보관), `docs/deploy-iis.md`, `docs/server-setup.md`(보관 표시), 관리자 묶음 사용 안내
+- 적용(사용자 확인 후): DB 변경 `admin_v2` + `admin_v2_anon_grants`(관리자 전용 함수 anon 실행 권한 제거), Edge Function `admin-accounts` v1(verify_jwt 끔, 함수 안에서 로그인 확인). 연결 도구가 삭제 문장(`delete`·`drop`·`on delete cascade`)이 든 변경을 막아, 11/20 시험용 관리자 줄은 지우지 않고 무시하도록 바꿈(같은 이메일로 첫 관리자를 만들면 덮어씀)
+- 확인: 보안 점검에서 접근 규칙(RLS) 빠진 표 없음. 방문자(공개 키)로 공개 소식 읽기 됨, 신청서·활동 기록은 빈 결과, 관리자 함수는 권한 없음, 계정 함수는 로그인 없이 거절·틀린 설치 열쇠 거절
+- 남은 일: 설치 열쇠 `SETUP_KEY`를 Supabase 대시보드(Edge Functions → Secrets)에 직접 등록(연결 도구로는 등록 창이 열리지 않음) → 관리자 화면에서 첫 관리자 만들기 → 시험 접수 → 새 out 배포
+
+## 2026-12-04 — 멤버스 소식 상세 화면 개편 (저장소에 다시 반영)
+
+- 다른 곳에서 만들어 배포 묶음(`palatino_deploy_20261204`)으로만 있던 개편을 이 저장소에 다시 만듦(원본 코드 없음 — 사용자 요청). 다시 빌드한 결과를 묶음과 비교해 스타일 규칙·페이지 문구·`api/news.php`가 같음을 확인
+- `/members/news/view/?id=`: 상단 배너(SubPageHeader) 없이 가운데 정렬 머리(분류 · 날짜 · 제목), 본문(빈 줄 = 문단, 줄바꿈 유지), 이전 글·다음 글 줄, "목록으로" 라인 버튼. 없는 글은 "글을 찾을 수 없습니다" 안내
+- `server/api/news.php`: 글 하나를 줄 때 이전 글(번호가 작은 공개 글)·다음 글(번호가 큰 공개 글)의 id·제목도 함께. `lib/news.js` `fetchNews()`는 `{ item, prev, next }`를 돌려줌
+- `globals.css`: 예전 `.news-detail*`·`.news-back-link` 규칙을 `.news-view*`로 교체(휴대폰 규칙 포함)
+
 ## 2026-12-03 — 바뀐 파일만 배포하는 도구
 
 - `scripts/deploy-diff.mjs` + `npm run deploy:diff`(바뀐·새 파일만 `deploy-changes/`로 모음), `deploy:mark`(배포 후 기록), `deploy:server-baseline`(실제 사이트와 비교해 기록 재생성). 기록 파일 `deploy/last-deployed.json`, `deploy-changes/`는 커밋 제외. 안내는 `docs/deploy-iis.md`

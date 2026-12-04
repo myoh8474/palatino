@@ -47,13 +47,11 @@ console.log(`미리 불러오기 파일 ${n}개 점 이름 사본 생성`);
 
 if (!ADMIN) {
   fs.copyFileSync(path.join(root, "deploy/iis/web.config"), path.join(out, "web.config"));
-  // 데이터 창구(PHP) — 설정 파일(config.php)은 넣지 않는다. 서버에는 사이트 폴더 바깥 palatino-private/config.php 로 둔다.
-  fs.cpSync(path.join(root, "server/api"), path.join(out, "api"), {
-    recursive: true,
-    filter: (src) => path.basename(src) !== "config.php",
-  });
+  // 데이터는 Supabase(2026-12-04~) — 회사 서버에 PHP를 둘 수 없어 out/api(PHP)는 더 넣지 않는다.
+  // PHP 버전(server/api)은 보관 중. PHP 호스팅으로 옮기면 아래를 되살린다(설정 파일 config.php 는 넣지 않음):
+  // fs.cpSync(path.join(root, "server/api"), path.join(out, "api"), { recursive: true, filter: (src) => path.basename(src) !== "config.php" });
   if (fs.existsSync(path.join(out, "admin"))) throw new Error("공개 사이트 빌드에 관리자 화면(/admin)이 들어갔습니다.");
-  console.log("\n완료: out/ 폴더 안의 내용을 서버 사이트 폴더에 올리세요 (web.config, api 폴더 포함).");
+  console.log("\n완료: out/ 폴더 안의 내용을 서버 사이트 폴더에 올리세요 (web.config 포함). 데이터는 Supabase.");
 } else {
   // 관리자 화면 묶음: site/(화면 파일) + 관리자 열기.bat + server.ps1 + admin-config.json
   const dist = path.join(root, "dist/palatino-admin");
@@ -64,11 +62,9 @@ if (!ADMIN) {
   fs.cpSync(out, path.join(dist, "site"), { recursive: true });
   fs.rmSync(out, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
   fs.cpSync(path.join(root, "deploy/admin-app"), dist, { recursive: true });
-  const config = {
-    apiBase: process.env.PALATINO_API_BASE || "https://www.palatinomembers.kr/api",
-    siteUrl: process.env.PALATINO_SITE_URL || "https://www.palatinomembers.kr",
-  };
+  // 데이터 연결(Supabase)은 화면 코드에 들어 있다(lib/supabase.js). 여기서는 "사이트 보기" 주소만
+  const config = { siteUrl: process.env.PALATINO_SITE_URL || "https://www.palatinomembers.kr" };
   fs.writeFileSync(path.join(dist, "site/admin-config.json"), JSON.stringify(config, null, 2) + "\n");
-  console.log(`\n완료: dist/palatino-admin 폴더를 담당자 PC에 복사하고 '관리자 열기.bat'을 실행하세요. (서버 주소: ${config.apiBase})`);
+  console.log(`\n완료: dist/palatino-admin 폴더를 담당자 PC에 복사하고 '관리자 열기.bat'을 실행하세요. (데이터: Supabase)`);
 }
 process.exit(0);

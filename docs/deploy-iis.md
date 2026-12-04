@@ -1,6 +1,6 @@
 # 팔라티노 멤버스 — 윈도우 서버(IIS) 배포 안내
 
-화면은 HTML·CSS·JS·이미지 파일(정적 사이트)이고, 신청 접수·멤버스 소식은 같은 서버의 데이터 창구(`/api`, PHP + MySQL)를 씁니다(2026-11-24). Node.js는 필요 없습니다. PHP·MySQL 설치는 `docs/server-setup.md`.
+화면은 HTML·CSS·JS·이미지 파일(정적 사이트)입니다. 신청 접수·멤버스 소식 데이터는 Supabase(인터넷 데이터 저장소)에 있고 브라우저가 직접 접속하므로, 회사 서버에는 PHP·Node.js가 필요 없습니다(2026-12-04). (PHP 버전 안내 `docs/server-setup.md`는 나중에 PHP 호스팅으로 옮길 때용)
 
 관리자 화면은 서버에 올리지 않습니다. 담당자 PC에서 실행합니다(`docs/admin.md`).
 
@@ -11,7 +11,7 @@ npm run build:static
 ```
 
 - 끝나면 프로젝트 안에 `out` 폴더가 생깁니다. **`out` 폴더 안의 내용 전체**가 올릴 파일입니다. 크기는 약 13MB입니다.
-- `out/web.config`(IIS 설정)과 `out/api`(데이터 창구 PHP)가 함께 들어 있습니다. 지우지 마세요.
+- `out/web.config`(IIS 설정)이 함께 들어 있습니다. 지우지 마세요. (2026-12-04부터 `out/api` PHP는 없음 — 서버에 남은 `api` 폴더는 지워도 됩니다)
 - **`out/index.html`을 더블클릭해서 열면 디자인·이미지가 깨져 보입니다(정상).** 웹서버에서만 제대로 보입니다. PC에서 미리 보려면 `npm run preview:static` 실행 후 http://localhost:4100 을 엽니다.
 
 ## 2. IIS 사이트 만들기 (서버, 처음 한 번)
@@ -23,7 +23,7 @@ npm run build:static
    - 바인딩: `http` · 포트 80 · 호스트 이름 `palatinomembers.kr`, 같은 방식으로 `www.palatinomembers.kr` 추가
 4. https(443) 바인딩을 추가하고 SSL 인증서를 연결합니다.
    - 애드포시스 SSL 부가서비스 인증서를 쓰거나, 무료 인증서(Let's Encrypt)를 자동 발급·갱신하는 win-acme 같은 도구를 씁니다.
-5. 응용 프로그램 풀은 **관리 코드 없음**으로 두면 됩니다(.NET 불필요). `/api`의 PHP는 IIS FastCGI로 실행합니다(`docs/server-setup.md`).
+5. 응용 프로그램 풀은 **관리 코드 없음**으로 두면 됩니다(.NET 불필요).
 
 `web.config`에 들어 있는 설정은 아래와 같습니다. 서버 정책상 web.config를 쓸 수 없으면 IIS 관리자에서 같은 내용을 직접 설정합니다.
 
@@ -73,5 +73,5 @@ DNS 레코드 관리에서 아래처럼 입력합니다. 네임서버는 바꾸�
 - 메뉴로 다른 페이지로 이동되는지
 - 주소를 직접 입력했을 때 열리는지 (예: `https://palatinomembers.kr/about/intro/`)
 - 없는 주소에서 404 페이지가 나오는지
-- `/api/news.php`가 `{"ok":true,...}`를 돌려주는지, 멤버스 소식 목록이 보이는지
+- 멤버스 소식 목록·상세가 보이는지, 하단 상담 폼으로 테스트 접수가 되는지(관리자 화면에서 확인)
 - `/admin/`이 404인지(공개 사이트에 관리자 화면이 없어야 함)

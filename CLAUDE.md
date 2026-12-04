@@ -5,7 +5,7 @@
 - 팔라티노 멤버스 소개 사이트를 실제 서비스로 개발하고 운영 가능한 품질로 완성한다.
 - 이미 구현된 화면과 기능은 출발점이다. 유지보수에 한정하지 말고, 사용자 요구와 합의된 범위에 따라 필요한 기능을 구현한다.
 - 기술 구성: Next.js 16 App Router, React 19, JavaScript. 스타일은 `app/globals.css`, 모션은 GSAP/ScrollTrigger와 Lenis를 사용한다.
-- 명령: `npm run dev`, `npm run build`, `npm run lint`, `npm run build:static`(회사 윈도우 서버용 HTML 내보내기 + `/api` PHP → `out/`, 안내는 `docs/deploy-iis.md`), `npm run build:admin`(담당자 PC용 관리자 화면 → `dist/palatino-admin/`), `npm run dev:admin`.
+- 명령: `npm run dev`, `npm run build`, `npm run lint`, `npm run build:static`(회사 윈도우 서버용 HTML 내보내기 → `out/`, 안내는 `docs/deploy-iis.md`. 바뀐 파일만 올릴 때 `npm run deploy:diff`), `npm run build:admin`(담당자 PC용 관리자 화면 → `dist/palatino-admin/`), `npm run dev:admin`.
 
 ## 주요 경로
 
@@ -51,10 +51,11 @@
 
 ## 서비스 기능과 현재 구현 범위
 
-- (2026-11-24) 데이터는 회사 서버(IIS)의 MySQL에 두고, 같은 도메인의 데이터 창구 `/api`(PHP, 코드 `server/api/`)를 거쳐 읽고 쓴다. 사이트는 정적 HTML로 내보내므로 Next.js 서버 기능(API 라우트, 서버 컴포넌트에서 DB 읽기)을 새로 만들지 않는다. 브라우저 코드는 `lib/api.js`(공개)·`lib/adminApi.js`(관리자)로만 부른다. DB 변경은 `server/sql/`에 번호 붙인 SQL로 남긴다. PHP는 7.2 이상에서 돌도록 PHP 8 전용 문법을 쓰지 않는다. 서버 설치 안내는 `docs/server-setup.md`. (2026-11-20의 Supabase 구성은 폐기 — `supabase/migrations/`는 기록용)
-- 관리자 화면은 공개 사이트에 넣지 않는다. 관리자 페이지 파일은 `app/admin/**/*.admin.js`로 두며 관리자 빌드(`ADMIN_BUILD=1`)에서만 페이지가 된다. 관리자 요청은 POST form-data + `token` 칸(사전 확인 요청 없음), 서버는 항상 HTTP 200 + `{ok, error, code}`로 답한다.
-- 사용 중인 신청 폼(`/apply`의 ApplyTabs, 푸터 FooterInquiry)은 `lib/applications.js`의 `submitApplication()` → `/api/submit.php`로 저장한다. 관리자 운영 안내는 `docs/admin.md`.
-- `app/api/*`(*.server.js, Next.js 라우트 — 회사 서버의 PHP `/api`와 다름)와 CorporateApplyForm·IndividualJoinForm·InquiryForm은 이전 구조로 현재 화면에서 쓰지 않는다. 신청 알림 메일은 아직 없다.
+- (2026-12-04) 데이터는 **Supabase** 프로젝트 `palatino-members`(서울 리전, 무료 요금제)에 둔다. 회사 서버(IIS)에 PHP를 둘 수 없어 사용자가 결정(사이트 HTML은 회사 서버 그대로). 브라우저가 Supabase에 직접 접속하며 코드는 `lib/supabase.js`(접속·공개 키), `lib/news.js`·`lib/applications.js`(공개), `lib/adminApi.js`(관리자)로만 부른다. 권한은 DB 규칙(RLS)·DB 함수로 막고, DB 변경은 `supabase/migrations/`에 날짜 붙인 SQL로 남긴다. 서비스 키는 화면 코드에 넣지 않는다 — 관리자 계정 만들기·사용 중지·비밀번호 재설정·첫 관리자는 Edge Function `supabase/functions/admin-accounts`. 사이트는 정적 HTML로 내보내므로 Next.js 서버 기능(API 라우트, 서버 컴포넌트에서 DB 읽기)을 새로 만들지 않는다.
+- 무료 요금제: 오래 쓰지 않으면 프로젝트가 일시 정지되고 자동 백업이 없다. 접수가 늘면 PHP 호스팅으로 옮길 예정 — 그때 쓸 PHP + MySQL 버전(`server/api/`, `server/sql/`, `docs/server-setup.md`)은 보관 중(2026-11-24 작성, 지금은 빌드에 넣지 않음).
+- 관리자 화면은 공개 사이트에 넣지 않는다. 관리자 페이지 파일은 `app/admin/**/*.admin.js`로 두며 관리자 빌드(`ADMIN_BUILD=1`)에서만 페이지가 된다. 화면은 `adminCall(endpoint, action, fields)` 형태로 부르고, `lib/adminApi.js`가 Supabase 요청으로 바꾼다(예전 PHP 창구와 같은 이름·응답 모양).
+- 사용 중인 신청 폼(`/apply`의 ApplyTabs, 푸터 FooterInquiry)은 `lib/applications.js`의 `submitApplication()` → 첨부는 비공개 저장소 `application-files`, 입력값은 DB 함수 `submit_application()`으로 저장한다. 관리자 운영 안내는 `docs/admin.md`.
+- `app/api/*`(*.server.js, Next.js 라우트 — 보관 중인 PHP `server/api`와 다름)와 CorporateApplyForm·IndividualJoinForm·InquiryForm은 이전 구조로 현재 화면에서 쓰지 않는다. 신청 알림 메일은 아직 없다.
 - 개인정보 동의 문구·보유 기간은 [확정 필요]. 확정 전에는 실제 접수 운영을 시작한 것처럼 안내하지 않는다.
 - 작업할 기능의 완료 조건과 운영상 요구사항을 분명히 하고, 외부 서비스 연동이나 데이터 보관 방식을 임의로 선택하지 않는다. 정책 선택이 필요하면 사용자에게 확인한다.
 

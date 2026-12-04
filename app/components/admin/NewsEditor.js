@@ -141,7 +141,7 @@ export default function NewsEditor() {
             <span>대표 이미지 (본문 위에 보임, 선택 · JPG/PNG/WEBP 5MB 이하)</span>
             {form.cover_path && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img className="adm-cover" src={mediaUrl(form.cover_path, config?.apiBase)} alt="대표 이미지 미리보기" />
+              <img className="adm-cover" src={mediaUrl(form.cover_path)} alt="대표 이미지 미리보기" />
             )}
             <div className="adm-actions">
               <label className="adm-btn">

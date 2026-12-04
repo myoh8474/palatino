@@ -618,13 +618,28 @@
   .news-page-btn{ background:none; border:1px solid var(--line); font-family:var(--sans); font-size:15px; color:var(--text-muted); width:40px; height:40px; cursor:pointer; transition:all .15s; }
   .news-page-btn:hover{ border-color:var(--text); color:var(--text); }
   .news-page-btn.active{ background:var(--bg-deep); border-color:var(--bg-deep); color:var(--on-dark); font-weight:700; }
-  .news-detail{ max-width:780px; }
-  .news-detail-meta{ display:flex; gap:16px; align-items:center; margin-bottom:40px; }
-  .news-detail-body{ border-top:1px solid var(--line); padding-top:40px; }
-  .news-detail-body p{ font-size:var(--t-body); line-height:1.85; color:var(--text); margin-bottom:20px; }
-  .news-detail-back{ margin-top:60px; border-top:1px solid var(--line); padding-top:28px; }
-  .news-back-link{ font-size:15px; color:var(--text-muted); text-decoration:none; }
-  .news-back-link:hover{ color:var(--text); }
+  /* 멤버스 소식 상세 (2026-12-04 개편) — 상단 배너 없이 가운데 정렬 제목 · 본문 · 이전 글/다음 글 · 목록으로 */
+  .news-view{ padding:var(--sec-v) 0; min-height:70vh; }
+  .news-view-inner{ max-width:880px; margin:0 auto; }
+  .news-view-head{ text-align:center; padding-bottom:56px; border-bottom:1px solid var(--text); }
+  .news-view-meta{ display:flex; justify-content:center; align-items:center; gap:14px; margin:0 0 24px; }
+  .news-view-cat{ font-size:var(--t-eyebrow); font-weight:600; color:var(--accent); }
+  .news-view-date{ font:400 var(--t-caption)/1 var(--en); color:var(--text-muted); }
+  .news-view-meta .news-view-cat + .news-view-date::before{ content:""; display:inline-block; width:1px; height:11px; margin-right:14px; background:var(--line); vertical-align:-1px; }
+  .news-view-title{ margin:0; font-size:var(--t-h1); font-weight:700; line-height:1.35; letter-spacing:-.02em; color:var(--text); word-break:keep-all; }
+  .news-view-missing{ margin:20px 0 0; font-size:var(--t-body); color:var(--text-muted); }
+  .news-view-body{ padding:64px 0 80px; }
+  .news-view-cover{ display:block; width:100%; height:auto; margin:0 0 56px; }
+  .news-view-body p{ margin:0 0 1.6em; font-size:var(--t-body); line-height:1.9; color:var(--text); word-break:keep-all; }
+  .news-view-body p:last-child{ margin-bottom:0; }
+  .news-view-nav{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+  .news-view-nav-row{ display:grid; grid-template-columns:120px minmax(0,1fr); align-items:center; gap:24px; padding:24px 0; border-bottom:1px solid var(--line); }
+  .news-view-nav-label{ font-size:var(--t-caption); font-weight:600; color:var(--text-muted); }
+  .news-view-nav-link{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:var(--t-body); color:var(--text); text-decoration:none; transition:color .2s; }
+  .news-view-nav-link:hover, .news-view-nav-link:focus-visible{ color:var(--accent); }
+  .news-view-nav-empty{ font-size:var(--t-body); color:var(--text-muted); }
+  .news-view-actions{ display:flex; justify-content:center; margin-top:64px; }
+  .news-view-actions .btn{ min-width:200px; }
 
   /* ---------- 조직별 역할 카드 ---------- */
   /* 역할 박스 */
@@ -1740,7 +1755,6 @@
   /* ---------- 멤버스 소식: DB 연결 (2026-11-20) ---------- */
   .news-empty{ padding:40px 0; font-size:var(--t-body); color:var(--text-muted); }
   .news-pin{ font:600 var(--t-caption)/1 var(--sans); font-style:normal; color:var(--accent); }
-  .news-detail-cover{ width:100%; height:auto; margin-bottom:40px; }
 
   /* ---------- 관리자 화면 (2026-11-24 일반 업무용 스타일로 변경, 사용자 요청) ----------
      사이트 브랜드(크림·브라운·골드, 직각)와 별개: 회색 바탕 · 흰 카드 · 어두운 사이드바 · 파란 주요 버튼 · 색 상태 배지.
@@ -2303,6 +2317,12 @@
   }
 
   @media (max-width:767px){
+    /* 멤버스 소식 상세 (2026-12-04) */
+    .news-view-head{ padding-bottom:36px; }
+    .news-view-body{ padding:40px 0 56px; }
+    .news-view-cover{ margin-bottom:36px; }
+    .news-view-nav-row{ grid-template-columns:64px minmax(0,1fr); gap:12px; padding:18px 0; }
+    .news-view-actions{ margin-top:44px; }
     .stackHero-sub{ font-size:calc(var(--t-body) + 2px); padding:0 var(--wrap-px); }
     .stackIntro-desc > span{ white-space:normal; }
     .venn{ margin-top:40px; }

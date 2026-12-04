@@ -5,8 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { adminCall, adminConfig, getToken, onAuthLost, setToken } from "@/lib/adminApi";
 
-// 관리자 화면 틀 — 로그인 확인(회사 서버 /api/admin) → 왼쪽 메뉴 + 본문.
-// 화면을 숨기는 것은 편의일 뿐이고, 실제 데이터 권한은 서버가 요청마다 로그인 토큰으로 확인한다.
+// 관리자 화면 틀 — 로그인 확인(Supabase, lib/adminApi.js) → 왼쪽 메뉴 + 본문.
+// 화면을 숨기는 것은 편의일 뿐이고, 실제 데이터 권한은 DB 규칙(RLS)이 요청마다 로그인 정보로 확인한다.
 const NAV = [
   { href: "/admin", label: "대시보드" },
   { href: "/admin/applications", label: "신청서 관리" },
@@ -175,7 +175,7 @@ function SetupForm({ onDone, notice }) {
       <form className="adm-login" onSubmit={handleSubmit}>
         <LoginLogo />
         <h1>첫 관리자 계정 만들기</h1>
-        <p className="adm-muted">아직 관리자 계정이 없습니다. 서버 담당자에게 받은 설치 열쇠를 넣고 계정을 만드세요.</p>
+        <p className="adm-muted">아직 관리자 계정이 없습니다. 개발 담당자에게 받은 설치 열쇠를 넣고 계정을 만드세요.</p>
         {notice && !error && <p className="adm-muted" role="status">{notice}</p>}
         <label className="adm-field">
           <span>설치 열쇠</span>

@@ -1,5 +1,7 @@
 # 팔라티노 멤버스 — 데이터 창구(PHP + MySQL) 서버 설치 안내
 
+> **2026-12-04: 지금은 쓰지 않습니다.** 회사 서버에 PHP를 둘 수 없어 데이터는 Supabase에 둡니다(`docs/admin.md`). 이 문서는 나중에 PHP 호스팅으로 옮길 때를 위해 보관합니다.
+
 대상: 회사 서버(IIS) 담당자. 사이트 `palatinomembers.kr`가 이미 IIS에 올라가 있다는 전제입니다.
 
 ## 구성
@@ -26,6 +28,36 @@ data 폴더 (사이트 폴더 바깥)              신청서 첨부 서류, 공�
 | https | 적용 필요 (관리자 비밀번호·신청자 개인정보가 오가므로). http로 들어오면 https로 이동되게 설정 |
 
 ## 설치 순서 (처음 한 번)
+
+### 0. PHP 설치 (IIS, 서버에 PHP가 없을 때)
+
+먼저 서버에 PHP가 있는지 확인합니다: 명령 프롬프트에서 `php -v`, 또는 IIS 관리자 → 서버 → **처리기 매핑**에 `*.php`가 있는지. 같은 서버의 다른 사이트(예: palatino.co.kr)가 PHP를 쓰고 있다면 이미 설치되어 있을 수 있습니다 — 그때는 4번(처리기 매핑)만 이 사이트에 적용되는지 확인합니다.
+
+1. **CGI 기능 켜기**: 서버 관리자 → 역할 및 기능 추가 → 웹 서버(IIS) → 웹 서버 → 응용 프로그램 개발 → **CGI** 체크 (FastCGI가 함께 설치됨)
+2. **Visual C++ 재배포 패키지(x64)** 설치: Microsoft 공식 "최신 지원 Visual C++ 재배포 가능 패키지"
+3. **PHP 받기**: https://windows.php.net/download 에서 **VS16/VS17 x64 Non Thread Safe** zip (8.2 또는 8.3 권장) → `C:\PHP`에 압축 풀기
+4. **IIS에 연결**: IIS 관리자 → 서버(맨 위) → **처리기 매핑** → **모듈 매핑 추가**
+   - 요청 경로 `*.php` · 모듈 `FastCgiModule` · 실행 파일 `C:\PHP\php-cgi.exe` · 이름 `PHP`
+   - "FastCGI 응용 프로그램을 만드시겠습니까?" → 예
+   - (대신 "PHP Manager for IIS"를 설치해 화면에서 등록해도 됩니다)
+5. **php.ini 만들기**: `C:\PHP\php.ini-production`을 복사해 `C:\PHP\php.ini`로 이름을 바꾸고 아래를 찾아 고칩니다(앞의 `;` 지우기)
+   ```
+   extension_dir = "C:\PHP\ext"
+   extension=pdo_mysql
+   extension=fileinfo
+   extension=mbstring
+   cgi.fix_pathinfo = 0
+   fastcgi.impersonate = 1
+   date.timezone = Asia/Seoul
+   upload_max_filesize = 12M
+   post_max_size = 26M
+   display_errors = Off
+   log_errors = On
+   ```
+6. IIS 다시 시작(명령 프롬프트 관리자 권한 `iisreset`)
+7. 확인: 사이트 폴더에 `phpinfo.php`(내용 `<?php phpinfo();`)를 잠깐 올려 열어 보고, `pdo_mysql`이 보이면 **바로 지웁니다**(서버 정보가 노출되므로).
+
+MySQL이 없으면 MySQL Community Server 8.0(또는 MariaDB)을 설치하고 **외부 접속은 막아 둡니다**(같은 서버의 PHP만 `localhost`로 접속).
 
 ### 1. DB 만들기
 
